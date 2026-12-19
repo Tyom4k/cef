@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animations</title>
+    <link rel="stylesheet" href="style.css?theme=20261018legacy2&cefstyle=20261018legacy2">
+    <script src="vue.global.prod.js?theme=20261018legacy2&cefstyle=20261018legacy2"></script>
+<link rel="stylesheet" href="/Hud/dray-u4.css?v=20261018u4-dialog-old1&theme=20261018legacy2&cefstyle=20261018legacy2"></head>
+<body>
+
+<div id="app"><div v-if="visible" class="zenettany__wrapper">
+    <div class="zenettany__overlay" @click="closeMenu"></div>
+
+    <div class="zenettany__container">
+        
+        <div class="zenettany__esc-block">
+            <div class="zenettany__esc-key">Esc</div>
+            <span class="zenettany__esc-text">Закрыть</span>
+        </div>
+
+        <div class="zenettany__header">
+            <div class="zenettany__titles">
+                <span class="zenettany__subtitle">СПИСОК АНИМАЦИЙ</span>
+                <h1 class="zenettany__title">{{ currentCategory.name.toUpperCase() }}</h1>
+            </div>
+            <div class="zenettany__search">
+                <input type="text" v-model="searchQuery" placeholder="Поиск..." />
+            </div>
+        </div>
+
+        <div class="zenettany__body">
+            
+            <div class="zenettany__sidebar">
+                <div 
+                    v-for="cat in categories" 
+                    :key="cat.id" 
+                    class="zenettany__category-item"
+                    :class="{ 'zenettany__category-item--active': currentCategory.id === cat.id }"
+                    @click="selectCategory(cat)"
+                >
+                    <div class="zenettany__cat-icon-wrap">
+                        <div 
+                            class="zenettany__cat-icon" 
+                            :style="{ 
+                                maskImage: `url(img/${cat.icon})`, 
+                                WebkitMaskImage: `url(img/${cat.icon})`,
+                                backgroundColor: currentCategory.id === cat.id ? cat.color : '#5f636b'
+                            }"
+                        ></div>
+                    </div>
+                    <span class="zenettany__cat-name" :style="{ color: currentCategory.id === cat.id ? cat.color : '#5f636b' }">
+                        {{ cat.name.toUpperCase() }}
+                    </span>
+                </div>
+            </div>
+
+            <div class="zenettany__content">
+                
+                <div v-if="currentCategory.id === 'favorite' && filteredAnimations.length === 0" class="zenettany__empty">
+                    <h3>У ВАС НЕТ ИЗБРАННЫХ АНИМАЦИЙ</h3>
+                    <p>НАЖМИТЕ НА <span class="zenettany__heart-sym">♥</span> , ЧТОБЫ ДОБАВИТЬ АНИМАЦИЮ В СПИСОК ИЗБРАННЫХ</p>
+                </div>
+
+                <div v-else-if="filteredAnimations.length === 0" class="zenettany__empty">
+                    <h3>НИЧЕГО НЕ НАЙДЕНО</h3>
+                </div>
+
+                <div v-else class="zenettany__list">
+                    <div 
+                        v-for="anim in filteredAnimations" 
+                        :key="anim.id" 
+                        class="zenettany__card"
+                        :class="{ 'zenettany__card--disabled': !anim.available }"
+                        @click="playAnimation(anim)"
+                    >
+                        <div class="zenettany__card-left-col">
+                            <span v-if="currentCategory.id === 'exclusive'" class="zenettany__card-star">★</span>
+                            <div class="zenettany__card-id">{{ anim.id }}</div>
+                        </div>
+
+                        <div class="zenettany__card-icon">
+                            <img v-if="anim.image" :src="`img/emoji/${anim.image}`" alt="" />
+                            <span v-else class="zenettany__dot"></span>
+                        </div>
+
+                        <div class="zenettany__card-name">{{ anim.name }}</div>
+
+                        <div class="zenettany__card-actions" @click.stop>
+                            <button class="zenettany__action-btn">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+                            </button>
+                            <button class="zenettany__action-btn">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                            </button>
+                            <button 
+                                class="zenettany__fav-btn" 
+                                :class="{ 'zenettany__fav-btn--active': isFavorite(anim.id) }"
+                                @click="toggleFavorite(anim.id)"
+                            >
+                                ♥
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="zenettany__footer-hint" v-if="currentCategory.id === 'exclusive'">
+                    <span class="zenettany__info-circle">i</span>
+                    <span>Эксклюзивные анимации доступны владельцам подписки Dray Plus</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+</div>
+<script src="app.js?v=2&theme=20261018legacy2&cefstyle=20261018legacy2"></script>
+</body>
+</html>
