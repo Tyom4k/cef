@@ -6,7 +6,7 @@
    game:HideBizInfo() */
 (function () {
   if (window.__drayBizInfo) return; window.__drayBizInfo = 1;
-  var IMG = '/Hud/propinfo/img/';
+  var IMG = '/cef/Hud/propinfo/img/';
   var css = '' +
     '#propInfo{display:none;position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:50;pointer-events:none;align-items:center;justify-content:center;font-family:Montserrat,"Inter",Arial,sans-serif;user-select:none}' +
     '#propInfo.show{animation:piIn .35s ease-out}#propInfo.hide{animation:piOut .35s ease-in forwards}' +

@@ -1,15 +1,15 @@
 /* DRAY: persistent case prizes + focused store UI. No client-side reward rolls. */
 (function(){'use strict';
- const A='/dray-assets/inventory/items/';let list=[],claimPending=0;
+ const A='/cef/dray-assets/inventory/items/';let list=[],claimPending=0;
  IT[18]=['💉','Адреналин','Самореанимация с 30 HP. Продаётся в аптеке.'];IT[19]=['💉','Адреналин S','Самореанимация со 160 HP. Продаётся в аптеке.'];
  IT[21]=['🌿','Зелёный чай','Наркотик: +6 зависимости, до +30 HP. Предел HP: 100 + целая часть зависимости / 30.'];
  IT[22]=['✦','Мятная пудра','Наркотик: +8 зависимости, до +40 HP. Предел HP: 100 + целая часть зависимости / 30.'];
  IT[20]=['♫','Музыкальный центр','Используйте, чтобы поставить на землю. /music — управление, /pickmusic — убрать.'];
- const baseStoreArt=shImg;shImg=function(s){const map={0:16,1:2,2:3,3:4,4:6,5:9,6:9,7:10,8:12,9:13,10:14,11:5};if(s.i===-8)return ['/Hud/amazing/shop/catalog/items/product-'+map[s.m]+'.png','#303030'];if(s.i===-5&&s.m===1)return ['/Hud/amazing/shop/catalog/items/product-1.png','#353535'];if(s.i===-3)return ['/Hud/amazing/shop/catalog/items/product-11.png','#2e2e2e'];return baseStoreArt(s)};
+ const baseStoreArt=shImg;shImg=function(s){const map={0:16,1:2,2:3,3:4,4:6,5:9,6:9,7:10,8:12,9:13,10:14,11:5};if(s.i===-8)return ['/cef/Hud/amazing/shop/catalog/items/product-'+map[s.m]+'.png','#303030'];if(s.i===-5&&s.m===1)return ['/cef/Hud/amazing/shop/catalog/items/product-1.png','#353535'];if(s.i===-3)return ['/cef/Hud/amazing/shop/catalog/items/product-11.png','#2e2e2e'];return baseStoreArt(s)};
  const oldImg=itImg;itImg=function(i,d){if(+i===20)return A+'music-center-20261017g1.png';if(+i===21)return A+'green-tea-20261017g1.png';if(+i===22)return A+'mint-powder-20261017g1.png';if(+i===18)return A+'adrenaline.png';if(+i===19)return A+'adrenaline-s.png';return oldImg(i,d)};
  const coin='<span class="dr-coin" aria-label="Dray Coins">D</span>';
  const shopBase=shop;shop=function(){shopBase();document.querySelectorAll('#shtop .gem').forEach(e=>{if(SHC!==5)e.innerHTML=coin});
-  if(SHC===0){const g=$('shr').querySelector('.sgrid');if(g){const promo=document.createElement('button');promo.className='dr-promo';promo.onclick=()=>{SHC=2;shop()};promo.innerHTML='<span>DRAY COINS → РУБЛИ</span><h3>Больше возможностей.<br>Твой ритм игры.</h3><p>Мгновенный обмен · бонус до 40%</p><b>Открыть обмен ↗</b><img src="/Hud/amazing/shop/about/coin-4.png" alt="">';g.prepend(promo)}}
+  if(SHC===0){const g=$('shr').querySelector('.sgrid');if(g){const promo=document.createElement('button');promo.className='dr-promo';promo.onclick=()=>{SHC=2;shop()};promo.innerHTML='<span>DRAY COINS → РУБЛИ</span><h3>Больше возможностей.<br>Твой ритм игры.</h3><p>Мгновенный обмен · бонус до 40%</p><b>Открыть обмен ↗</b><img src="/cef/Hud/amazing/shop/about/coin-4.png" alt="">';g.prepend(promo)}}
   if(SHC===1){const bar=document.createElement('div');bar.className='dr-subnav';bar.innerHTML=['Все наборы','Предметы','С транспортом'].map((t,i)=>'<button data-filter="'+i+'" class="'+(!i?'active':'')+'">'+t+'</button>').join('');$('shr').prepend(bar);bar.onclick=e=>{const b=e.target.closest('button');if(!b)return;bar.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));const products=SHOP.filter(s=>s.c===1);$('shr').querySelectorAll('.pc').forEach((x,i)=>x.hidden=+b.dataset.filter===1?products[i].i===-6:+b.dataset.filter===2?products[i].i!==-6:false)}}
   const top=$('shtop').querySelector('.tup');if(top)top.onclick=()=>toast('Пополнить Dray Coins: drayonline.online → Магазин');
  };

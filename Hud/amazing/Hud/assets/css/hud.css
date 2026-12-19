@@ -1,4 +1,4 @@
-@font-face{font-family:"Gilroy-Bold";src:url("/Hud/amazing/css/fonts/Gilroy-Bold.woff") format("woff"),url("/Hud/amazing/css/fonts/Gilroy-Bold.woff2") format("woff2"), url("/Hud/amazing/css/fonts/Gilroy-Bold.ttf");font-weight:700;font-display:swap}@font-face{font-family:"Gilroy";src:url("/Hud/amazing/css/fonts/Gilroy-Bold.woff") format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:"Gilroy-Bold";src:url("/cef/Hud/amazing/css/fonts/Gilroy-Bold.woff") format("woff"),url("/cef/Hud/amazing/css/fonts/Gilroy-Bold.woff2") format("woff2"), url("/cef/Hud/amazing/css/fonts/Gilroy-Bold.ttf");font-weight:700;font-display:swap}@font-face{font-family:"Gilroy";src:url("/cef/Hud/amazing/css/fonts/Gilroy-Bold.woff") format("woff");font-weight:700;font-display:swap}
 
 * {
   box-sizing: border-box;

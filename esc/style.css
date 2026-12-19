@@ -1,5 +1,5 @@
-@import url('/lib/c_4a9b2f02127c.css');
-@import url('/lib/g_b1d9cee5b776.css');
+@import url('/cef/lib/c_4a9b2f02127c.css');
+@import url('/cef/lib/g_b1d9cee5b776.css');
 
 * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; user-select: none; -webkit-user-select: none; }
 
@@ -936,7 +936,7 @@ body {
 }
 
 
-@import url('/lib/c_4a9b2f02127c.css');
+@import url('/cef/lib/c_4a9b2f02127c.css');
 
 .esc-footer {
   width: min(1400px, 96vw);

@@ -1,6 +1,6 @@
 /* Dray store additions: item art, confirmation and server-decided case results. */
 (function(){'use strict';
- const A='/dray-assets/inventory/items/',caseNames=['Кейс припасов','Кейс механика','Кейс одежды','Кейс «Гонщик»','Кейс «Кладоискатель»','Автомобильный кейс','Боевой кейс','Кейс «DRAY I»','Кейс «Сталкер»','Кейс «Comet»','Кейс «Nightmare»'],caseArt=['case-combat','case-racer','case-staff','case-racer','case-treasure-hunter','case-cars-1','case-desert-eagle','case-amazing-1','case-stalker','case-porsche-911','case-nightmare'];
+ const A='/cef/dray-assets/inventory/items/',caseNames=['Кейс припасов','Кейс механика','Кейс одежды','Кейс «Гонщик»','Кейс «Кладоискатель»','Автомобильный кейс','Боевой кейс','Кейс «DRAY I»','Кейс «Сталкер»','Кейс «Comet»','Кейс «Nightmare»'],caseArt=['case-combat','case-racer','case-staff','case-racer','case-treasure-hunter','case-cars-1','case-desert-eagle','case-amazing-1','case-stalker','case-porsche-911','case-nightmare'];
  IT[17]=['📦','Кейс','Одна случайная награда. Шансы групп: 35%, 25%, 20%, 15%, 5%. Награда определяется сервером и сохраняется до анимации.'];
  SHS.push([5,'Кейсы','<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/>']);SHN[5]='Кейсы';
  const oldItemName=itemName;itemName=x=>x.i===17?(caseNames[x.d]||'Кейс'):oldItemName(x);

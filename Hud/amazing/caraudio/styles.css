@@ -60,7 +60,7 @@ body {
     top: 0;
     width: 100%;
     height: min(64.8148148148vh, 36.4583333333vw);
-    background-image: url('/assets/images/device-settings/background.svg');
+    background-image: url('/cef/assets/images/device-settings/background.svg');
     background-repeat: no-repeat;
     background-size: 100%;
     z-index: 0;
@@ -72,7 +72,7 @@ body {
     bottom: 0;
     width: 105%;
     height: min(64.8148148148vh, 36.4583333333vw);
-    background-image: url('/assets/images/backgrounds/music-player-off.png');
+    background-image: url('/cef/assets/images/backgrounds/music-player-off.png');
     background-repeat: no-repeat;
     background-size: 100%;
     z-index: 0;
@@ -80,7 +80,7 @@ body {
 }
 
 .status-bg.on {
-    background-image: url('/assets/images/backgrounds/music-player-on.png');
+    background-image: url('/cef/assets/images/backgrounds/music-player-on.png');
 }
 
 .no-songs {

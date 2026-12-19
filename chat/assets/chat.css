@@ -1,9 +1,9 @@
 /* ===== Локальные шрифты ===== */
-@font-face { font-family: 'Gotham Pro'; src: url('/Hud/assets/css/fonts/gothampro.woff2') format("woff2"), url('/Hud/assets/css/fonts/gothampro.ttf') format('truetype'); font-weight: 400 900; }
-@font-face { font-family: 'Gilroy'; src: url('/Hud/assets/css/fonts/Gilroy-SemiBold.woff2') format("woff2"), url('/Hud/assets/css/fonts/Gilroy-SemiBold.ttf') format('truetype'); font-weight: 400 900; }
-@font-face { font-family: 'Montserrat'; src: url('/Hud/assets/css/fonts/Montserrat-Bold.woff2') format("woff2"), url('/Hud/assets/css/fonts/Montserrat-Bold.ttf') format('truetype'); font-weight: 400 900; }
-@font-face { font-family: 'Bebas Neue'; src: url('/Hud/assets/css/fonts/BebasNeue-Regular.woff2') format("woff2"), url('/Hud/assets/css/fonts/BebasNeue-Regular.ttf') format('truetype'); }
-@font-face { font-family: 'Proxima Nova'; src: url('/Hud/assets/css/fonts/ProximaNova-Regular.woff2') format("woff2"), url('/Hud/assets/css/fonts/ProximaNova-Regular.ttf') format('truetype'); font-weight: 400 900; }
+@font-face { font-family: 'Gotham Pro'; src: url('/cef/Hud/assets/css/fonts/gothampro.woff2') format("woff2"), url('/cef/Hud/assets/css/fonts/gothampro.ttf') format('truetype'); font-weight: 400 900; }
+@font-face { font-family: 'Gilroy'; src: url('/cef/Hud/assets/css/fonts/Gilroy-SemiBold.woff2') format("woff2"), url('/cef/Hud/assets/css/fonts/Gilroy-SemiBold.ttf') format('truetype'); font-weight: 400 900; }
+@font-face { font-family: 'Montserrat'; src: url('/cef/Hud/assets/css/fonts/Montserrat-Bold.woff2') format("woff2"), url('/cef/Hud/assets/css/fonts/Montserrat-Bold.ttf') format('truetype'); font-weight: 400 900; }
+@font-face { font-family: 'Bebas Neue'; src: url('/cef/Hud/assets/css/fonts/BebasNeue-Regular.woff2') format("woff2"), url('/cef/Hud/assets/css/fonts/BebasNeue-Regular.ttf') format('truetype'); }
+@font-face { font-family: 'Proxima Nova'; src: url('/cef/Hud/assets/css/fonts/ProximaNova-Regular.woff2') format("woff2"), url('/cef/Hud/assets/css/fonts/ProximaNova-Regular.ttf') format('truetype'); font-weight: 400 900; }
 
 @font-face {
     font-family: 'Proxima Nova ExtraBold';

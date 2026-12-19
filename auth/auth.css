@@ -1,6 +1,6 @@
-@font-face { font-family: "Gilroy"; font-weight: 400; src: url("/Hud/amazing/css/fonts/Gilroy-Regular.woff2") format("woff2"), url("/Hud/amazing/css/fonts/Gilroy-Regular.ttf") format("truetype"); }
-@font-face { font-family: "Gilroy"; font-weight: 600; src: url("/Hud/amazing/css/fonts/Gilroy-SemiBold.woff2") format("woff2"), url("/Hud/amazing/css/fonts/Gilroy-SemiBold.ttf") format("truetype"); }
-@font-face { font-family: "Gilroy"; font-weight: 700; src: url("/Hud/amazing/css/fonts/Gilroy-Bold.woff2") format("woff2"), url("/Hud/amazing/css/fonts/Gilroy-Bold.ttf") format("truetype"); }
+@font-face { font-family: "Gilroy"; font-weight: 400; src: url("/cef/Hud/amazing/css/fonts/Gilroy-Regular.woff2") format("woff2"), url("/cef/Hud/amazing/css/fonts/Gilroy-Regular.ttf") format("truetype"); }
+@font-face { font-family: "Gilroy"; font-weight: 600; src: url("/cef/Hud/amazing/css/fonts/Gilroy-SemiBold.woff2") format("woff2"), url("/cef/Hud/amazing/css/fonts/Gilroy-SemiBold.ttf") format("truetype"); }
+@font-face { font-family: "Gilroy"; font-weight: 700; src: url("/cef/Hud/amazing/css/fonts/Gilroy-Bold.woff2") format("woff2"), url("/cef/Hud/amazing/css/fonts/Gilroy-Bold.ttf") format("truetype"); }
 
 :root {
   --accent: #1e90ef;

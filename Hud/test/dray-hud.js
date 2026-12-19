@@ -1,7 +1,7 @@
 /* DRAY: CEF-миникарта (квадрат), индикатор голосового чата, мост настроек */
 (function () {
   if (typeof cef === 'undefined') return;
-  var MAP = '/Hud/amazing/map/map_veg.jpg?v=1', LEG = '/Hud/amazing/map/legend/';
+  var MAP = '/cef/Hud/amazing/map/map_veg.jpg?v=1', LEG = '/cef/Hud/amazing/map/legend/';
   var st = document.createElement('style');
   st.textContent =
     '#drMini{position:fixed;left:28px;bottom:70px;width:236px;height:236px;border-radius:14px;overflow:hidden;background:#5a7f9a;box-shadow:0 0 0 3px rgba(12,13,17,.75),0 10px 30px rgba(0,0,0,.45);display:none;pointer-events:none;z-index:5}' +
@@ -154,7 +154,7 @@
   // DRAY: звук рации (фракционный канал)
   var RS = {}, myRadio = 0;
   function cfgVol(k, d) { try { var v = localStorage.getItem('dray:' + k); return v === null ? d : Math.max(0, Math.min(1, (+v || 0) / 100)); } catch (e) { return d; } }
-  function rsnd(n, vol) { try { var au = RS[n]; if (n.indexOf('|') >= 0) return; if (!au) au = RS[n] = new Audio('/Hud/sfx/' + n + '.wav'); var kind = n.indexOf('radio_') === 0 ? 'radioVolume' : 'fractionVolume'; au.volume = Math.min(1, (vol == null ? 0.55 : vol) * cfgVol(kind, 1)); au.currentTime = 0; var pr = au.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {} }
+  function rsnd(n, vol) { try { var au = RS[n]; if (n.indexOf('|') >= 0) return; if (!au) au = RS[n] = new Audio('/cef/Hud/sfx/' + n + '.wav'); var kind = n.indexOf('radio_') === 0 ? 'radioVolume' : 'fractionVolume'; au.volume = Math.min(1, (vol == null ? 0.55 : vol) * cfgVol(kind, 1)); au.currentTime = 0; var pr = au.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {} }
   window.__drRadioSnd = rsnd;
   cef.on('dray:sfx', function (n, v) { rsnd(String(n), v ? (+v / 100) : 0.55); });
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -199,7 +199,7 @@
   var st = document.createElement('style');
   st.textContent = '.drOv{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:900;background:transparent;display:none}.drOv.on{display:block}';
   document.head.appendChild(st);
-  var UU = { 40: '/Hud/amazing/map/index.html?v=8', 41: '/Hud/amazing/reports/index.html?v=5', 42: '/Hud/amazing/voice/index.html?v=6' };
+  var UU = { 40: '/cef/Hud/amazing/map/index.html?v=8', 41: '/cef/Hud/amazing/reports/index.html?v=5', 42: '/cef/Hud/amazing/voice/index.html?v=6' };
   function make(br, url) {
     if (FR[br]) return FR[br];
     var f = document.createElement('iframe'); f.className = 'drOv'; f.id = 'drOv' + br; f.setAttribute('allowtransparency', 'true'); f.src = url;
@@ -210,7 +210,7 @@
   function preload() { for (var k in UU) make(+k, UU[k]); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(preload, 100); }); else setTimeout(preload, 100);
   cef.on('ui2:open', function (br, url) {
-    hide(); br = +br; url = String(url || ''); if (!/^https?:\/\/[^\/]+\/Hud\//.test(url) && UU[br]) url = UU[br];
+    hide(); br = +br; url = String(url || ''); if (!/^https?:\/\/[^\/]+\/cef\/Hud\//.test(url) && UU[br]) url = UU[br];
     var f = make(br, url || UU[br]); f.classList.add('on'); OV = { br: br, el: f };
     try { f.contentWindow.__openAt = Date.now(); } catch (e) {}
     try { if (br === 40) cef.emit('map:ready', '1'); else if (br === 41) cef.emit('rep:ready', '1'); else if (br === 42) cef.emit('voice:ready', '1'); } catch (e) {}
@@ -341,7 +341,7 @@
         if (tgt) req(true);
       } catch (e) { mask = null; }
     };
-    im.src = '/Hud/amazing/map/road.png?v=1';
+    im.src = '/cef/Hud/amazing/map/road.png?v=1';
   }
   function w2p(x, y) { return [Math.max(0, Math.min(N - 1, Math.round((x + 3000) * KM))), Math.max(0, Math.min(N - 1, Math.round((3000 - y) * KM)))]; }
   function p2w(px, py) { return [(px + 0.5) / KM - 3000, 3000 - (py + 0.5) / KM]; }
@@ -413,7 +413,7 @@
 /* DRAY: interface sounds + HUD heartbeat */
 (function(){
  if(typeof cef==='undefined')return; var ui=null,last=0;
- function play(){var n=Date.now();if(n-last<70)return;last=n;try{if(!ui)ui=new Audio('/Hud/sfx/ui_click.wav');var v=localStorage.getItem('dray:interfaceVolume');ui.volume=(v===null?0.45:Math.max(0,Math.min(1,(+v||0)/100)));ui.currentTime=0;var p=ui.play();if(p&&p.catch)p.catch(function(){});}catch(e){}}
+ function play(){var n=Date.now();if(n-last<70)return;last=n;try{if(!ui)ui=new Audio('/cef/Hud/sfx/ui_click.wav');var v=localStorage.getItem('dray:interfaceVolume');ui.volume=(v===null?0.45:Math.max(0,Math.min(1,(+v||0)/100)));ui.currentTime=0;var p=ui.play();if(p&&p.catch)p.catch(function(){});}catch(e){}}
  document.addEventListener('click',function(e){if(e.target.closest('button,.btn,.nb,.chip,.it,[onclick],input,select'))play();},true);
  setInterval(function(){try{cef.emit('hud:ready','1');}catch(e){}},30000);
 })();
@@ -445,15 +445,15 @@
     if (t === 3 || t === 4) {
       var k = K[id];
       if (t === 4 || vol <= 0) { if (k) { try { k.a.pause(); k.a.src = ''; } catch (e) {} delete K[id]; } return; }
-      if (!k) { k = K[id] = { a: new Audio('/Hud/sfx/kryak_full.mp3'), v:0,g:0 }; k.a.volume=0;var el = +p[4] || 0; if (el > 0) { try { k.a.currentTime = el; } catch (e) {} } k.a.onended = function () { delete K[id]; }; var pr3 = k.a.play(); if (pr3 && pr3.catch) pr3.catch(function () {}); }
+      if (!k) { k = K[id] = { a: new Audio('/cef/Hud/sfx/kryak_full.mp3'), v:0,g:0 }; k.a.volume=0;var el = +p[4] || 0; if (el > 0) { try { k.a.currentTime = el; } catch (e) {} } k.a.onended = function () { delete K[id]; }; var pr3 = k.a.play(); if (pr3 && pr3.catch) pr3.catch(function () {}); }
       k.t = Date.now(); k.v=vol; return;
     }
-    if (t === 2) { try { if (!H) H = new Audio('/Hud/sfx/kryak.mp3'); var h = H.cloneNode(); h.volume = Math.min(1, vol * gv() * 0.35); var pr = h.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {} return; }
+    if (t === 2) { try { if (!H) H = new Audio('/cef/Hud/sfx/kryak.mp3'); var h = H.cloneNode(); h.volume = Math.min(1, vol * gv() * 0.35); var pr = h.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {} return; }
     if (t !== 1 || vol <= 0) { stop(id); return; }
     var o = S[id];
     var kd = ['police', 'medic', 'fire'][+p[3] || 0] || 'police';
     if (o && o.k !== kd) { stop(id); o = null; }
-    if (!o) { o = S[id] = { a: new Audio('/Hud/sfx/sr_' + kd + '.wav'), t: 0, k: kd }; o.a.loop = true; o.a.volume = 0; var pr2 = o.a.play(); if (pr2 && pr2.catch) pr2.catch(function () {}); }
+    if (!o) { o = S[id] = { a: new Audio('/cef/Hud/sfx/sr_' + kd + '.wav'), t: 0, k: kd }; o.a.loop = true; o.a.volume = 0; var pr2 = o.a.play(); if (pr2 && pr2.catch) pr2.catch(function () {}); }
     o.t = Date.now(); o.v = vol;
   });
   setInterval(function(){for(var id in S)smooth(S[id],S[id].v*gv());for(var id in K)smooth(K[id],K[id].v*gv()*0.6);},50);
@@ -467,7 +467,7 @@
   cef.on('dray:sfx', function (v) {
     var p = String(v).split('|'), n = p[0], vol = Math.max(0, Math.min(100, +p[1] || 0)) / 100;
     if (!/^[a-z0-9_-]{1,32}$/.test(n) || vol <= 0) return;
-    try { if (!C[n]) C[n] = new Audio('/Hud/sfx/' + n + '.mp3'); var a = C[n].cloneNode(); a.volume = Math.min(1, vol * 0.8); var pr = a.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {}
+    try { if (!C[n]) C[n] = new Audio('/cef/Hud/sfx/' + n + '.mp3'); var a = C[n].cloneNode(); a.volume = Math.min(1, vol * 0.8); var pr = a.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {}
   });
 })();
 

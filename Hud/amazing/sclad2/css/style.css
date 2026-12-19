@@ -1,13 +1,13 @@
 @font-face {
   font-family: 'Proxima Nova Bold';
-  src: url('/dialog/fonts/Gilroy-Bold.ttf') format('truetype');
+  src: url('/cef/dialog/fonts/Gilroy-Bold.ttf') format('truetype');
   font-weight: bold;
   font-style: normal;
 }
 
 @font-face {
   font-family: 'Gotham-Medium';
-  src: url('/dialog/fonts/Gilroy-Bold.ttf');
+  src: url('/cef/dialog/fonts/Gilroy-Bold.ttf');
   font-weight: 500;
   font-style: normal;
 }

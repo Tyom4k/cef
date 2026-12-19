@@ -59,7 +59,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:transparent;font-fam
 .toast.ok{background:linear-gradient(135deg,#1b3d2b,#12291c);border:1px solid rgba(61,220,132,.4);color:#3ddc84}
 .toast.err{background:linear-gradient(135deg,#421d1d,#291212);border:1px solid rgba(255,80,80,.4);color:#ff8080}
 </style>
-<link rel="stylesheet" href="/Hud/dray-u4.css?v=20261018u4-dialog-old1&theme=20261018legacy2&cefstyle=20261018legacy2"></head>
+<link rel="stylesheet" href="/cef/Hud/dray-u4.css?v=20261018u4-dialog-old1&theme=20261018legacy2&cefstyle=20261018legacy2"></head>
 <body>
 <div id="bg">
  <div id="w">
@@ -88,24 +88,24 @@ html,body{width:100%;height:100%;overflow:hidden;background:transparent;font-fam
 <div id="toast-wrap"></div>
 <script>
 var ITEMS=[
- {id:0,name:"Телефон",cat:"items",desc:"Поддержка звонков, SMS и навигатора",img:"/dray-assets/inventory/items/phone.png"},
- {id:1,name:"SIM-карта",cat:"items",desc:"SIM-карта мобильного оператора области",img:"/dray-assets/inventory/items/sim.png"},
- {id:2,name:"Наручные часы",cat:"items",desc:"Показывают точное игровое время",img:"/dray-assets/inventory/items/accessories/18896.png"},
- {id:3,name:"Зажигалка",cat:"items",desc:"Для розжига сигарет и костров",img:"/dray-assets/inventory/items/pyro-kit.png"},
- {id:4,name:"Пачка сигарет",cat:"items",desc:"Табачные изделия высшего качества",img:"/dray-assets/inventory/items/cigarettes.png"},
- {id:5,name:"Фотоаппарат",cat:"items",desc:"Качественные снимки важных событий",img:"/dray-assets/inventory/items/camera.png"},
- {id:6,name:"Баллончик краски",cat:"items",desc:"Аэрозольная краска для граффити",img:"/dray-assets/inventory/items/gradient-spray-gun.png"},
- {id:7,name:"Букет цветов",cat:"items",desc:"Свежие ароматные цветы",img:"/dray-assets/inventory/items/flowers.png"},
- {id:8,name:"Лопата",cat:"items",desc:"Инструмент для раскопок и кладов",img:"/dray-assets/inventory/items/shovel.png"},
- {id:9,name:"Радиоприёмник",cat:"items",desc:"Слушайте волны любимых радиостанций",img:"/dray-assets/inventory/items/boombox-0.png"},
- {id:10,name:"Горячий чай",cat:"food",desc:"Согревает, утоляет жажду и голод",img:"/dray-assets/inventory/items/tea.png"},
- {id:11,name:"Лимонад «Байкал»",cat:"food",desc:"Освежающий газированный напиток",img:"/dray-assets/inventory/items/baikal.png"},
- {id:12,name:"Хот-дог с сосиской",cat:"food",desc:"Сытный уличный перекус",img:"/dray-assets/inventory/items/hotdog.png"},
- {id:13,name:"Пирожок с вишней",cat:"food",desc:"Сладкая свежая выпечка",img:"/dray-assets/inventory/items/cherry-pie.png"},
- {id:14,name:"Сырные палочки",cat:"food",desc:"Хрустящие сырные снеки",img:"/dray-assets/inventory/items/cheese-sticks.png"},
- {id:15,name:"Армейский сухпаёк",cat:"food",desc:"Полное восстановление сытости",img:"/dray-assets/inventory/items/can-of-stew.png"},
- {id:16,name:"Аптечка первой помощи",cat:"med",desc:"Восстанавливает здоровье персонажа",img:"/dray-assets/inventory/items/health-kit.png"},
- {id:17,name:"Ремкомплект авто",cat:"med",desc:"Быстрый ремонт кузова и двигателя",img:"/dray-assets/inventory/items/repair-kit.png"}
+ {id:0,name:"Телефон",cat:"items",desc:"Поддержка звонков, SMS и навигатора",img:"/cef/dray-assets/inventory/items/phone.png"},
+ {id:1,name:"SIM-карта",cat:"items",desc:"SIM-карта мобильного оператора области",img:"/cef/dray-assets/inventory/items/sim.png"},
+ {id:2,name:"Наручные часы",cat:"items",desc:"Показывают точное игровое время",img:"/cef/dray-assets/inventory/items/accessories/18896.png"},
+ {id:3,name:"Зажигалка",cat:"items",desc:"Для розжига сигарет и костров",img:"/cef/dray-assets/inventory/items/pyro-kit.png"},
+ {id:4,name:"Пачка сигарет",cat:"items",desc:"Табачные изделия высшего качества",img:"/cef/dray-assets/inventory/items/cigarettes.png"},
+ {id:5,name:"Фотоаппарат",cat:"items",desc:"Качественные снимки важных событий",img:"/cef/dray-assets/inventory/items/camera.png"},
+ {id:6,name:"Баллончик краски",cat:"items",desc:"Аэрозольная краска для граффити",img:"/cef/dray-assets/inventory/items/gradient-spray-gun.png"},
+ {id:7,name:"Букет цветов",cat:"items",desc:"Свежие ароматные цветы",img:"/cef/dray-assets/inventory/items/flowers.png"},
+ {id:8,name:"Лопата",cat:"items",desc:"Инструмент для раскопок и кладов",img:"/cef/dray-assets/inventory/items/shovel.png"},
+ {id:9,name:"Радиоприёмник",cat:"items",desc:"Слушайте волны любимых радиостанций",img:"/cef/dray-assets/inventory/items/boombox-0.png"},
+ {id:10,name:"Горячий чай",cat:"food",desc:"Согревает, утоляет жажду и голод",img:"/cef/dray-assets/inventory/items/tea.png"},
+ {id:11,name:"Лимонад «Байкал»",cat:"food",desc:"Освежающий газированный напиток",img:"/cef/dray-assets/inventory/items/baikal.png"},
+ {id:12,name:"Хот-дог с сосиской",cat:"food",desc:"Сытный уличный перекус",img:"/cef/dray-assets/inventory/items/hotdog.png"},
+ {id:13,name:"Пирожок с вишней",cat:"food",desc:"Сладкая свежая выпечка",img:"/cef/dray-assets/inventory/items/cherry-pie.png"},
+ {id:14,name:"Сырные палочки",cat:"food",desc:"Хрустящие сырные снеки",img:"/cef/dray-assets/inventory/items/cheese-sticks.png"},
+ {id:15,name:"Армейский сухпаёк",cat:"food",desc:"Полное восстановление сытости",img:"/cef/dray-assets/inventory/items/can-of-stew.png"},
+ {id:16,name:"Аптечка первой помощи",cat:"med",desc:"Восстанавливает здоровье персонажа",img:"/cef/dray-assets/inventory/items/health-kit.png"},
+ {id:17,name:"Ремкомплект авто",cat:"med",desc:"Быстрый ремонт кузова и двигателя",img:"/cef/dray-assets/inventory/items/repair-kit.png"}
 ];
 
 var TAB='all',PRICES={},QTY={},CASH=0,BANK=0,PROD=0;
@@ -160,7 +160,7 @@ function render(){
   var q=QTY[it.id]||1;
   var isLegacy=it.id<10;
   h+='<div class="item-card">';
-  h+=' <div class="item-thumb"><img src="'+it.img+'" onerror="this.src=\'/dray-assets/inventory/items/accessories/18896.png\'" alt="'+it.name+'"><span class="badge">'+(it.cat==="items"?"Вещи":it.cat==="food"?"Еда":"Авто")+'</span></div>';
+  h+=' <div class="item-thumb"><img src="'+it.img+'" onerror="this.src=\'/cef/dray-assets/inventory/items/accessories/18896.png\'" alt="'+it.name+'"><span class="badge">'+(it.cat==="items"?"Вещи":it.cat==="food"?"Еда":"Авто")+'</span></div>';
   h+=' <div class="item-name">'+it.name+'</div>';
   h+=' <div class="item-desc">'+it.desc+'</div>';
   h+=' <div class="item-price">'+fm(pr)+' ₽</div>';

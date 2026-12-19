@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="ru"><head>
-<script src="/Hud/dray-close.js?v=3&theme=20261018legacy2&cefstyle=20261018legacy2"></script>
+<script src="/cef/Hud/dray-close.js?v=3&theme=20261018legacy2&cefstyle=20261018legacy2"></script>
 <meta charset="UTF-8"><title>Планшет</title>
-<link rel="stylesheet" href="/lib/montserrat.css?theme=20261018legacy2&cefstyle=20261018legacy2">
-<link rel="stylesheet" href="/Hud/dray-avatar.css?v=1&theme=20261018legacy2&cefstyle=20261018legacy2"><script src="/Hud/dray-avatar.js?v=1&theme=20261018legacy2&cefstyle=20261018legacy2"></script><style>
+<link rel="stylesheet" href="/cef/lib/montserrat.css?theme=20261018legacy2&cefstyle=20261018legacy2">
+<link rel="stylesheet" href="/cef/Hud/dray-avatar.css?v=1&theme=20261018legacy2&cefstyle=20261018legacy2"><script src="/cef/Hud/dray-avatar.js?v=1&theme=20261018legacy2&cefstyle=20261018legacy2"></script><style>
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:100vw;height:100vh;overflow:hidden;background:transparent;font-family:Montserrat,Arial,sans-serif;color:#e8ecf4;user-select:none}
 :root{--a:#4f8cff;--a2:#7b5cff;--bg:#0d111a;--p:#141a26;--p2:#1a2131;--ln:rgba(255,255,255,.07);--mu:#8a94a8;--ok:#3ddc84;--bad:#ff5468;--warn:#ffb648}
@@ -165,7 +165,7 @@ textarea.in{width:100%;height:150px;resize:none;line-height:21px}
 .hist{display:flex;gap:10px;padding:8px 0;border-top:1px solid rgba(255,255,255,.05);font-size:13px}.hist .t{color:var(--mu);white-space:nowrap;min-width:84px}.hist .b{display:inline-block;padding:1px 8px;border-radius:6px;font-size:11px;font-weight:700;margin-right:6px}
 
 select.in{height:42px!important;min-height:42px;line-height:22px!important;padding:8px 30px 8px 12px!important;overflow:visible;box-sizing:border-box;appearance:auto;color:#e8ecf4;background-color:#1b2330} select.in option{color:#e8ecf4;background:#1b2330}
-</style><link rel="stylesheet" href="/Hud/dray-u4.css?v=20261018u4-dialog-old1&theme=20261018legacy2&cefstyle=20261018legacy2"></head><body>
+</style><link rel="stylesheet" href="/cef/Hud/dray-u4.css?v=20261018u4-dialog-old1&theme=20261018legacy2&cefstyle=20261018legacy2"></head><body>
 <div id="stage"><div class="dev"><div class="scr" id="scr">
  <div class="side">
   <div class="logo"><div class="emb" id="emb">D</div><div><span>ПЛАНШЕТ</span><b id="fn">Организация</b></div></div>
@@ -351,7 +351,7 @@ function whHtml(){if(!WH||!WH.l.length)return '';const ed=WH.ed,mr=Math.max(1,WH
  return `<div class="card" style="margin-top:16px"><div class="h">${ic('lock')}Доступ к снаряжению<span class="r">${ed?`<span class="btn ${WH.metal?'':'g'} sm" onclick="emit('whset metal 0 ${WH.metal?0:1}')">${WH.metal?'Металл списывается':'Металл не списывается'}</span>`:''}</span></div>
  <p class="mut" style="margin-bottom:12px">${ed?'Выберите, с какого ранга и какому отделу выдаётся каждый предмет, или закройте его выдачу.':'Настраивать доступ может только руководство организации.'}</p>
  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(480px,1fr));gap:10px">${WH.l.map(w=>`<div style="display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.04);${w.on?'':'opacity:.55'}">
- <img src="/Hud/amazing/sclad3/img/${esc(w.img)}.png" onerror="this.style.visibility='hidden'" style="width:54px;height:40px;object-fit:contain"><div style="flex:1;min-width:0"><b style="font-size:15px">${esc(w.n)}</b><div class="mut" style="font-size:12px">${w.on?'с '+w.r+' ранга':'выдача закрыта'}${w.o?' • '+esc(otN(w.o)):''}${WH.metal?' • металл: '+w.c:''}</div></div>
+ <img src="/cef/Hud/amazing/sclad3/img/${esc(w.img)}.png" onerror="this.style.visibility='hidden'" style="width:54px;height:40px;object-fit:contain"><div style="flex:1;min-width:0"><b style="font-size:15px">${esc(w.n)}</b><div class="mut" style="font-size:12px">${w.on?'с '+w.r+' ранга':'выдача закрыта'}${w.o?' • '+esc(otN(w.o)):''}${WH.metal?' • металл: '+w.c:''}</div></div>
  ${ed?`<select class="in" style="width:150px;height:34px" onchange="emit('whset ${w.k} '+this.value+' ${w.on}')">${o.replace(`value="${w.r}"`,`value="${w.r}" selected`)}</select><select class="in" style="width:130px;height:34px" title="Отдел" onchange="emit('whset ${w.k} ${w.r} ${w.on} '+this.value)">${otOpts(w.o||0)}</select><span class="cb${w.on?' on':''}" title="Выдаётся" onclick="emit('whset ${w.k} ${w.r} ${w.on?0:1}')" style="font-weight:900">${w.on?'✓':''}</span>`:''}</div>`).join('')}</div></div>`;}
 function onWh(j,ed,metal,mr){try{WH={l:JSON.parse(j)||[],ed:+ed,metal:+metal,mr:+mr}}catch(e){WH=null}if(cur=='sk')rSk();}
 const PR={};const WBN={1:['Принят','#3ddc84'],2:['Уволен','#ff5d6c'],3:['Повышен','#4f8cff'],4:['Понижен','#ffb547'],5:['Выговор','#ff8a3d'],6:['Снят выговор','#9aa4bf']};

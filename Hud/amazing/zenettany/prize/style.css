@@ -1,13 +1,13 @@
 @font-face {
     font-family: 'Proxima Nova';
-    src: local('Proxima Nova Bold'), local('ProximaNova-Bold'), url('../Hud/assets/css/fonts/ProximaNova-Bold.ttf') format('truetype');
+    src: local('Proxima Nova Bold'), local('ProximaNova-Bold'), url('../cef/Hud/assets/css/fonts/ProximaNova-Bold.ttf') format('truetype');
     font-weight: 700;
     font-style: normal;
 }
 
 @font-face {
     font-family: 'Gotham Pro';
-    src: local('Gotham Pro'), local('GothamPro'), url('../Hud/assets/css/fonts/Gilroy-Bold.ttf') format('truetype');
+    src: local('Gotham Pro'), local('GothamPro'), url('../cef/Hud/assets/css/fonts/Gilroy-Bold.ttf') format('truetype');
     font-weight: 700;
     font-style: normal;
 }

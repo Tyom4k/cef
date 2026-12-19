@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8"><title>Планшет</title>
-<link rel="stylesheet" href="/lib/montserrat.css?theme=20261018legacy2&cefstyle=20261018legacy2">
-<link rel="stylesheet" href="/Hud/dray-avatar.css?v=1&theme=20261018legacy2&cefstyle=20261018legacy2"><script src="/Hud/dray-avatar.js?v=1&theme=20261018legacy2&cefstyle=20261018legacy2"></script><style>
+<link rel="stylesheet" href="/cef/lib/montserrat.css?theme=20261018legacy2&cefstyle=20261018legacy2">
+<link rel="stylesheet" href="/cef/Hud/dray-avatar.css?v=1&theme=20261018legacy2&cefstyle=20261018legacy2"><script src="/cef/Hud/dray-avatar.js?v=1&theme=20261018legacy2&cefstyle=20261018legacy2"></script><style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:100%;height:100%;overflow:hidden;background:transparent;font-family:Montserrat,Arial,sans-serif;color:#fff;user-select:none}
 #bg{position:fixed;inset:0;background:rgba(5,6,9,.55);opacity:0;transition:.2s}
@@ -84,7 +84,7 @@ input:focus,select:focus,textarea:focus{border-color:#ff9a1a}
 
 #p-mk{position:absolute;inset:0;z-index:3;background:#f3f5f7;border-radius:30px;overflow:hidden}#market-frame{width:100%;height:100%;border:0;border-radius:30px}#main:has(#p-mk.on) #homeBtn,#main:has(#p-mk.on)~#x{display:none!important}
 
-</style><link rel="stylesheet" href="/Hud/dray-u4.css?v=20261018u4-dialog-old1&theme=20261018legacy2&cefstyle=20261018legacy2"></head><body>
+</style><link rel="stylesheet" href="/cef/Hud/dray-u4.css?v=20261018u4-dialog-old1&theme=20261018legacy2&cefstyle=20261018legacy2"></head><body>
 <div id="bg"></div>
 <div id="pad"><div id="scr">
  <div id="x" onclick="closePad()"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></div>
@@ -121,7 +121,7 @@ input:focus,select:focus,textarea:focus{border-color:#ff9a1a}
    <div class="row" id="fmc"></div>
    <div class="list" id="fml"></div>
   </div>
-  <div class="pg" id="p-mk"><iframe id="market-frame" title="Маркетплейс" src="/Hud/amazing/market/index.html?v=city1"></iframe></div>
+  <div class="pg" id="p-mk"><iframe id="market-frame" title="Маркетплейс" src="/cef/Hud/amazing/market/index.html?v=city1"></iframe></div>
   <div class="pg" id="p-db">
    <h2>База данных ФСБ</h2><div class="sub">Поиск граждан по имени. Красным отмечен розыск.</div>
    <div class="row"><input id="dbq" placeholder="Имя_Фамилия" style="flex:1"><div class="btn o" onclick="dbS(0)">Найти</div><div class="btn" onclick="dbS(DBP-1)">‹</div><div class="btn" onclick="dbS(DBP+1)">›</div><span class="tag" id="dbp">стр. 1</span></div>
@@ -167,7 +167,7 @@ const APPLOGO={
 const FLOGO={1:'1.png',2:'2.png',3:'3.png',4:'4.png',5:'5.png',6:'6.svg',7:'7.svg',8:'8.svg',9:'9.svg',10:'10.svg',11:'11.png'};
 function fracApp(){const a=document.querySelector('.app[data-app=frac]');if(!a)return;const on=ME.f>0;a.classList.toggle('hid',!on);if(!on)return;
  a.querySelector('b').textContent=ME.fn||'Организация';const ic=a.querySelector('.appIcon');
- if(FLOGO[ME.f]){ic.className='appIcon fl';ic.innerHTML=`<img src="/Hud/amazing/tablet/logos/${FLOGO[ME.f]}" onerror="this.parentNode.className='appIcon lg';this.parentNode.innerHTML=APPLOGO.frac">`;}else{ic.className='appIcon lg';ic.innerHTML=APPLOGO.frac;}}
+ if(FLOGO[ME.f]){ic.className='appIcon fl';ic.innerHTML=`<img src="/cef/Hud/amazing/tablet/logos/${FLOGO[ME.f]}" onerror="this.parentNode.className='appIcon lg';this.parentNode.innerHTML=APPLOGO.frac">`;}else{ic.className='appIcon lg';ic.innerHTML=APPLOGO.frac;}}
 function buildApps(){$('apps').innerHTML=[...document.querySelectorAll('.nv')].map(n=>{const p=n.dataset.p,label=n.textContent.trim();return `<div class="app${n.classList.contains('hid')?' hid':''}" data-app="${p}" style="--ac:${APPCOLOR[p]}" onclick="page('${p}')">${APPLOGO[p]?`<div class="appIcon lg">${APPLOGO[p]}</div>`:`<div class="appIcon">${n.querySelector('svg').outerHTML}</div>`}<b>${label}</b></div>`}).join('');}
 function syncApps(){document.querySelectorAll('.app').forEach(a=>{const n=document.querySelector(`.nv[data-p="${a.dataset.app}"]`);a.classList.toggle('hid',n&&n.classList.contains('hid'));});fracApp();}
 function openLauncher(){$('x').style.display='flex';$('launcher').style.display='flex';$('homeBtn').style.display='none';document.querySelectorAll('.pg').forEach(g=>g.classList.remove('on'));}
@@ -191,7 +191,7 @@ function fracDraw(){if(!ME.n)return;$('fs').textContent=ME.f>0?ME.fn:'Вы не 
 cef.on('pad:toast',v=>{marketEvent('pad:toast',v);v=String(v);const i=v.indexOf('|');toast(v.slice(0,i)==='1',v.slice(i+1));});
 // --- семья
 let FAMM=[];
-function avUrl(a){a=String(a||'');if(!a)return '';if(a.slice(0,2)==='p:')return '/Hud/amazing/pad/av/'+Math.max(1,Math.min(12,+a.slice(2)||1))+'.svg';return /^https?:\/\//.test(a)?a:'';}
+function avUrl(a){a=String(a||'');if(!a)return '';if(a.slice(0,2)==='p:')return '/cef/Hud/amazing/pad/av/'+Math.max(1,Math.min(12,+a.slice(2)||1))+'.svg';return /^https?:\/\//.test(a)?a:'';}
 function avSt(a){const u=avUrl(a);return u?` style="background-image:url('${esc(u)}')"`:'';}
 function rkName(m){return m[2]==2?'Глава':m[2]==1?'Заместитель':((FAM.rk||[])[m[5]-1]||('Ранг '+m[5]));}
 cef.on('pad:fam',j=>{try{FAM=JSON.parse(j)}catch(e){return}
@@ -209,7 +209,7 @@ function famList(){if(!FAM||!FAM.ok)return;const M=FAM.me>0;
   return `<div class="it"><div class="av">${DrayAvatar.htmlId(m[0],m[1])}<i class="dot${on?' on':''}"></i></div><div class="t"><b>${esc(m[1].replace(/_/g,' '))}${on?' <span class="tag" style="display:inline">ID '+m[4]+'</span>':''}${me?' <span class="tag b" style="display:inline">Вы</span>':''}</b><span>Уровень ${m[3]}${m[2]==0?' · Ранг '+m[5]:''}</span></div><span class="tag ${m[2]?'y':''}">${esc(rkName(m))}</span>${sel}${FAM.me>m[2]&&on&&!me?`<div class="btn r s" onclick="famKick(${m[4]},'${esc(m[1])}')">Исключить</div>`:''}</div>`}).join('')||'<div class="empty">Нет участников</div>';}
 function famRanks(){const R=FAM.rk||[];modal(`<h3>Ранги семьи</h3><div class="sub">Глава и заместитель стоят выше всех рангов. 7 — самый старший ранг.</div><div class="rkl">${R.map((n,i)=>`<label>${i+1}<input id="rk${i}" maxlength="32" value="${esc(n)}"></label>`).join('')}</div><div class="row"><div class="btn" onclick="mclose()">Отмена</div><div class="btn o" id="mok">Сохранить</div></div>`);
  $('mok').onclick=()=>{const ch=[];R.forEach((n,i)=>{const v=$('rk'+i).value.replace(/["\\<>{}|]/g,'').trim();if(v.length>=2&&v!==n)ch.push([i+1,v]);});mclose();if(!ch.length)return;ch.forEach((c,k)=>setTimeout(()=>doV('frname',c[0]+' '+c[1]),k*350));};}
-function famAv(own){if(own){modal('<h3>Единый аватар игрока</h3><p class="sub">Загрузите изображение на drayonline.online/profile/ → Настройки → Аватар профиля. Аватар автоматически используется на сайте и в игре; обновление занимает до 30 секунд.</p><div class="btn" onclick="mclose()">Понятно</div>');return;}let g='';for(let i=1;i<=12;i++)g+=`<div style="background-image:url('/Hud/amazing/pad/av/${i}.svg')" onclick="famAvSet(${own},'p:${i}')"></div>`;
+function famAv(own){if(own){modal('<h3>Единый аватар игрока</h3><p class="sub">Загрузите изображение на drayonline.online/profile/ → Настройки → Аватар профиля. Аватар автоматически используется на сайте и в игре; обновление занимает до 30 секунд.</p><div class="btn" onclick="mclose()">Понятно</div>');return;}let g='';for(let i=1;i<=12;i++)g+=`<div style="background-image:url('/cef/Hud/amazing/pad/av/${i}.svg')" onclick="famAvSet(${own},'p:${i}')"></div>`;
  modal(`<h3>${own?'Мой аватар в семье':'Аватар семьи'}</h3><div class="sub">Выберите готовый вариант или вставьте ссылку на картинку (https://... .png / .jpg).</div><div class="avg">${g}</div><input id="mq" placeholder="https://i.imgur.com/....png" maxlength="150"><div class="row"><div class="btn r" onclick="famAvSet(${own},'')">Убрать</div><span style="flex:1"></span><div class="btn" onclick="mclose()">Отмена</div><div class="btn o" onclick="famAvSet(${own},$('mq').value.trim())">Сохранить</div></div>`);}
 function famAvSet(own,v){if(own)return famAv(1);if(v&&!/^(https?:\/\/[^\s"'<>()\\]+|p:\d+)$/.test(v))return toast(0,'Неверная ссылка на картинку');mclose();doV(own?'fmyav':'fav',v);}
 function famKick(id,n){ask('Исключить '+n.replace(/_/g,' '),'Причина',v=>doV('fkick',id+' '+(v||'Без причины')));}

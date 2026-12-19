@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<script src="/cef/Hud/dray-close.js?v=2"></script>
+<meta charset="UTF-8"><title>Выдача скинов</title>
+<link rel="stylesheet" href="/cef/lib/montserrat.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;user-select:none}
+html,body{width:100%;height:100%;overflow:hidden;background:transparent;font-family:Montserrat,Arial,sans-serif;color:#fff}
+#app{position:fixed;inset:4vh 5vw;background:linear-gradient(160deg,rgba(28,24,18,.97),rgba(9,10,13,.98));border:1px solid rgba(255,255,255,.07);border-radius:1vw;display:grid;grid-template-columns:1fr 23vw;overflow:hidden;box-shadow:0 2vh 6vh rgba(0,0,0,.6)}
+.l{display:flex;flex-direction:column;padding:2.6vh 1.6vw;min-height:0}
+.hd{display:flex;align-items:center;gap:1vw;margin-bottom:1.8vh}
+.hd h1{font-size:1.4vw;font-weight:800}.hd .s{font-size:.7vw;color:rgba(255,255,255,.45)}
+.inp{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:.5vw;padding:1.1vh .9vw;color:#fff;font:600 .8vw Montserrat;outline:none;user-select:text}
+.inp:focus{border-color:#ffa000}
+#q{margin-left:auto;width:16vw}
+.grid{flex:1;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(6.4vw,1fr));gap:.6vw;padding-right:.4vw;align-content:start}
+.grid::-webkit-scrollbar{width:6px}.grid::-webkit-scrollbar-thumb{background:rgba(255,160,0,.5);border-radius:3px}
+.sk{position:relative;aspect-ratio:9/16;border-radius:.5vw;overflow:hidden;cursor:pointer;border:2px solid transparent;background:#15171c}
+.sk img{width:100%;height:100%;object-fit:cover;display:block}
+.sk:hover{border-color:rgba(255,179,26,.5)}
+.sk.on{border-color:#ffb31a;box-shadow:0 0 1.2vw rgba(255,160,0,.45)}
+.r{background:rgba(255,255,255,.03);border-left:1px solid rgba(255,255,255,.06);padding:2.6vh 1.4vw;display:flex;flex-direction:column;gap:1.4vh;min-height:0}
+.pv{height:34vh;border-radius:.8vw;overflow:hidden;background:#15171c;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.3);font-size:.8vw}
+.pv img{height:100%;width:100%;object-fit:contain}
+.t{font-size:.62vw;letter-spacing:.06vw;color:rgba(255,255,255,.4);font-weight:700;text-transform:uppercase}
+.big{font-size:1.2vw;font-weight:800}
+.pl{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:.4vh;min-height:8vh}
+.pl div{padding:.9vh .7vw;border-radius:.4vw;background:rgba(255,255,255,.04);font-size:.72vw;font-weight:600;cursor:pointer;display:flex;justify-content:space-between}
+.pl div.on{background:rgba(255,160,0,.18);box-shadow:inset 3px 0 #ffa000}
+.pl div span{color:rgba(255,255,255,.4)}
+.btn{padding:1.3vh 1vw;border-radius:.5vw;text-align:center;font-weight:800;font-size:.8vw;cursor:pointer;background:linear-gradient(135deg,#ff7a00,#ffc21a);color:#151515}
+.btn.g{background:rgba(255,255,255,.08);color:#fff}
+.btn.x{position:absolute;top:2vh;right:1.2vw;padding:.6vh .8vw;font-size:.7vw}
+#msg{min-height:3vh;font-size:.72vw;color:#3ddc84;font-weight:600}
+#msg.err{color:#ff5c5c}
+</style></head><body>
+<div id="app" style="display:none">
+ <div class="l">
+  <div class="hd"><div><h1>Выдача скинов</h1><div class="s">Каталог скинов DRAY · названия настраиваются на сайте логов</div></div>
+  <input class="inp" id="q" placeholder="Поиск по номеру скина..." oninput="draw()"></div>
+  <div class="grid" id="g"></div>
+ </div>
+ <div class="r">
+  <div class="pv" id="pv">Выберите скин</div>
+  <div><div class="t">Скин</div><div class="big" id="sid">—</div></div>
+  <div><div class="t">Игрок (ID)</div><input class="inp" id="pid" style="width:100%;margin-top:.6vh" placeholder="ID игрока" oninput="selP(+this.value,true)"></div>
+  <div class="t">Онлайн</div>
+  <div class="pl" id="pl"></div>
+  <div id="msg"></div>
+  <div class="btn" onclick="give(0)">Выдать в инвентарь</div>
+  <div class="btn g" onclick="give(1)">Надеть сразу</div>
+  <div class="btn g" onclick="closeP()">Закрыть (ESC)</div>
+ </div>
+</div>
+<script>
+if(!window.cef)window.cef={on(){},emit(){},set_focus(){}};
+const $=i=>document.getElementById(i);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let MIN=1,MAX=311,sel=0,pid=-1,players=[];
+let catalog=null;fetch('/cef/skins/catalog.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(c=>{if(Array.isArray(c)){catalog=c;draw()}}).catch(()=>{});
+const img=id=>'/cef/skins/img/'+id+'.jpg';
+function draw(){const q=$('q').value.trim().toLowerCase();let h='';const list=catalog||Array.from({length:MAX-MIN+1},(_,x)=>({id:x+MIN,name:'Скин '+(x+MIN)}));for(const sk of list){const i=+sk.id;if(i<MIN||i>MAX)continue;if(q&&!String(i).includes(q)&&!String(sk.name).toLowerCase().includes(q))continue;
+ h+=`<div class="sk${i===sel?' on':''}" title="${esc(sk.name)}" onclick="pick(${i})"><img loading="lazy" src="${img(i)}" onerror="this.outerHTML='<b style=\'font-size:1vw\'>${i}</b>'"></div>`;}$('g').innerHTML=h||'<div style="color:rgba(255,255,255,.4)">Ничего не найдено</div>';}
+function pick(i){sel=i;$('sid').textContent='#'+i;$('pv').innerHTML=`<img src="${img(i)}">`;document.querySelectorAll('.sk').forEach(e=>e.classList.toggle('on',e.querySelector('img').src.endsWith('/'+i+'.png')));}
+function selP(id,typed){pid=isNaN(id)?-1:id;if(!typed)$('pid').value=id;drawP();}
+function drawP(){$('pl').innerHTML=players.map(p=>`<div class="${p.id===pid?'on':''}" onclick="selP(${p.id})">${esc(p.n)} [${p.id}]<span>скин ${p.s}</span></div>`).join('')||'<span class="t">Нет игроков</span>';}
+function msg(t,ok){$('msg').textContent=t;$('msg').className=ok?'':'err';}
+function give(m){if(!sel)return msg('Сначала выберите скин',0);if(pid<0||$('pid').value==='')return msg('Укажите ID игрока',0);cef.emit('skins:give',pid+' '+sel+' '+m);}
+function closeP(){$('app').style.display='none';cef.emit('skins:close','1');}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();closeP();}});
+cef.on('skins:players',(j,me,mn,mx)=>{try{players=JSON.parse(j);}catch(e){players=[];}MIN=+mn||1;MAX=+mx||311;if(pid<0){pid=+me;$('pid').value=pid;}
+ $('app').style.display='grid';draw();drawP();});
+cef.on('skins:result',(ok,t)=>msg(t,+ok===1));
+window.onload=()=>cef.emit('skins:ready','1');
+</script></body></html>

@@ -40,17 +40,17 @@
   };
 
   // причина отключения (кик/бан/рестарт) -> DrayUI.asi показывает экран отключения
-  if (/^\/(chat|auth)\/index\.html$/.test(location.pathname) && typeof cef.on === 'function')
+  if (/^\/cef\/(chat|auth)\/index\.html$/.test(location.pathname) && typeof cef.on === 'function')
     cef.on('dray:kick', function (t, r) { try { emit.call(cef, 'dray:kickreason', String(t || 'kick'), String(r || '')); } catch (x) {} });
 
   var map = {
-    '/Hud/amazing/udo/udostoverenie.html': ['udo:close', '1'],
-    '/Hud/amazing/find/index.html': ['closeFIND'],
-    '/Hud/amazing/sclad/fsbsclad.html': ['fsb:close'],
-    '/Hud/amazing/sclad/ppsgai.html': ['pps:close'],
-    '/Hud/amazing/otdel.html': ['otdel:close', '1'],
-    '/Hud/amazing/tablet/index.html': ['tablet:close', '1'],
-    '/Hud/amazing/RadMenu/radmenu.html': ['radmenu:close']
+    '/cef/Hud/amazing/udo/udostoverenie.html': ['udo:close', '1'],
+    '/cef/Hud/amazing/find/index.html': ['closeFIND'],
+    '/cef/Hud/amazing/sclad/fsbsclad.html': ['fsb:close'],
+    '/cef/Hud/amazing/sclad/ppsgai.html': ['pps:close'],
+    '/cef/Hud/amazing/otdel.html': ['otdel:close', '1'],
+    '/cef/Hud/amazing/tablet/index.html': ['tablet:close', '1'],
+    '/cef/Hud/amazing/RadMenu/radmenu.html': ['radmenu:close']
   };
   var e = map[location.pathname];
   if (e && typeof cef.on === 'function') cef.on('dray:closeall', function () {
