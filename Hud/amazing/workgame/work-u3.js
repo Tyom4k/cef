@@ -1,0 +1,18 @@
+(function(){'use strict';var bus=typeof cef!=='undefined'?cef:null;try{if(parent!==window&&parent.cef){bus={emit:function(){parent.cef.emit.apply(parent.cef,arguments)},on:function(n,f){parent.__ui2on(n,f)}}}}catch(e){}if(!bus)return;
+var state=null,held='',keys=new Set(),last=0,work=document.getElementById('work'),get=function(id){return document.getElementById(id)};
+function emitKey(key,down){if(state)bus.emit('work:key',[state.token,state.phase,key.charCodeAt(0),down].join(' '));}
+function release(){if(held)emitKey(held,0);held='';keys.clear();work.classList.remove('holding');}
+function ready(){release();state=null;work.hidden=true;bus.emit('work:ready','1');}
+function cancel(){release();if(state)bus.emit('work:cancel',String(state.token));state=null;work.hidden=true;}
+get('work-close').onclick=cancel;
+work.tabIndex=-1;window.__workFocus=function(){try{window.focus();work.focus({preventScroll:true})}catch(e){work.focus()}};
+work.addEventListener('mousedown',window.__workFocus);
+function code(e){if(/^Key[WASD]$/.test(e.code||''))return e.code;var n=e.which||e.keyCode;if([87,65,83,68].indexOf(n)>=0)return 'Key'+String.fromCharCode(n);var k=String(e.key||'').toUpperCase();var ru={'Ц':'W','Ф':'A','Ы':'S','В':'D'};k=ru[k]||k;return /^[WASD]$/.test(k)?'Key'+k:'';}
+bus.on('work:open',function(){ready();window.__workFocus()});bus.on('work:stop',function(){release();state=null;work.hidden=true});bus.on('dray:closeall',cancel);
+bus.on('work:state',function(raw){var a=String(raw).split('|');if(a.length<6)return;var next={token:+a[0],kind:+a[1],phase:+a[2],key:String.fromCharCode(+a[3]),progress:Math.max(0,Math.min(100,+a[4]||0)),left:Math.max(0,+a[5]||0)};if(state&&(state.token!==next.token||state.phase!==next.phase)){release();get('work-feedback').textContent='Следующий этап — нажмите новую клавишу';}if(!state)get('work-feedback').textContent='Удерживайте '+next.key+' до заполнения шкалы';var first=!state;state=next;last=Date.now();work.hidden=false;if(first)window.__workFocus();get('work-kind').textContent=state.kind===2?'ЛЕСОЗАГОТОВКА':'ШАХТА';get('work-title').textContent=state.kind===2?'Рубка дерева':'Добыча руды';get('work-key').textContent=state.key;get('key-fill').style.width=state.progress+'%';get('work-progress').textContent=state.progress+'%';get('work-round').textContent='Этап '+(state.phase+1)+' / 3';get('work-left').textContent=state.left+' с';document.querySelectorAll('#work-stages i').forEach(function(el,i){el.className=i<state.phase?'done':i===state.phase?'current':''});});
+document.addEventListener('keydown',function(e){var c=code(e);if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();cancel();return;}if(!state||!c)return;e.preventDefault();if(e.repeat||keys.has(c))return;keys.add(c);var k=c.slice(3);if(k!==state.key){release();get('work-feedback').textContent='Неверная клавиша. Удерживайте '+state.key;get('work-feedback').className='error';emitKey(k,1);return;}held=k;emitKey(k,1);work.classList.add('holding');get('work-feedback').className='';get('work-feedback').textContent='Отлично! Продолжайте удерживать '+k;},true);
+document.addEventListener('keyup',function(e){var c=code(e);keys.delete(c);if(held&&c==='Key'+held){release();get('work-feedback').textContent='Продолжите удерживать '+(state?state.key:'клавишу');}},true);
+window.addEventListener('blur',release);document.addEventListener('visibilitychange',function(){if(document.hidden)release()});
+setInterval(function(){if(state&&Date.now()-last>2500){release();get('work-feedback').textContent='Нет связи с сервером. Ожидаем обновление…';}else if(held)emitKey(held,1);},200);
+window.addEventListener('load',ready);
+})();

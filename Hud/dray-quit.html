@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Dray exit</title><link rel="stylesheet" href="/Hud/dray-u4.css?v=20261018u4-dialog-old1&theme=20261018legacy2&cefstyle=20261018legacy2"></head><body><script>
+(function () {
+  var sent = false, tries = 0;
+  function quit() {
+    if (sent) return;
+    if (typeof cef === 'undefined' || typeof cef.emit !== 'function') {
+      if (++tries < 30) setTimeout(quit, 100);
+      return;
+    }
+    sent = true;
+    try { if (typeof cef.set_focus === 'function') cef.set_focus(false); } catch (e) {}
+    cef.emit('cef:esc:action', 'exit');
+  }
+  quit();
+})();
+</script></body></html>

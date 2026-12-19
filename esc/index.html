@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<script src="/Hud/dray-close.js?v=2"></script><script src="/Hud/dray-alive.js?v=20261016p3"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ESC Menu CEF</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="dray-palette.css?v=2">
+  <script src="/lib/vue.min.js"></script>
+</head>
+<body>
+<div id="app" class="esc-wrapper" v-show="visible">
+  <!-- DrayUI: уведомления от плагина -->
+  <div v-if="toast" style="position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:9999;padding:12px 22px;border-radius:10px;background:rgba(15,15,20,.92);color:#fff;font-size:15px;border:1px solid rgba(255,255,255,.15)">{{ toast }}</div>
+
+  <header class="header-panel">
+    <div class="header-base"></div>
+    <div class="header-mask" :style="{ background: pauseColor }"></div>
+    <div class="header-identic"></div>
+    <div class="header-eagle"></div>
+    <div class="header-divider"></div>
+
+    <div class="header-top">
+      <div class="brand-logo">
+        <img src="img/logo.svg?v=dray1" alt="" draggable="false">
+      </div>
+      <div class="afk-counter">
+        <div class="afk-title">AFK</div>
+        <div class="afk-time">{{ afkFormatted }}</div>
+      </div>
+      <div class="sys-info">
+        <div class="sys-label">Характеристики системы</div>
+        <div>{{ sysInfo.os }}</div>
+        <div>{{ sysInfo.cpu }}</div>
+        <div>{{ sysInfo.gpu }}</div>
+        <div>{{ sysInfo.ram }}</div>
+      </div>
+    </div>
+
+    <nav class="header-nav">
+      <template v-if="!isSettingsView">
+        <button class="nav-btn nav-btn-main" @click="emitAction('resume')">Продолжить</button>
+        <button class="nav-btn" @click="openSettings">Настройки</button>
+        <button class="nav-btn" @click="askConfirm('reconnect')">Переподключиться</button>
+        <button class="nav-btn" @click="askConfirm('exit')">Выйти из игры</button>
+      </template>
+      <template v-else>
+        <button
+          v-for="tab in settingsTabs"
+          :key="tab.id"
+          class="nav-btn"
+          :class="{ active: currentTab === tab.id }"
+          @click="currentTab = tab.id"
+        >{{ tab.name }}</button>
+      </template>
+    </nav>
+  </header>
+
+  <main class="settings-container" v-if="isSettingsView">
+    <template v-if="currentTab === 'gameplay'">
+      <div class="setting-row">
+        <div class="setting-label">Цвет паузы</div>
+        <div class="setting-control">
+          <div class="color-bar"
+            ref="colorBar"
+            @mousedown.prevent="colorBarDown"
+            @touchstart.prevent="colorBarTouch">
+          </div>
+        </div>
+      </div>
+      <div class="setting-row" v-for="row in gameplayRows" :key="row.key">
+        <div class="setting-label">{{ row.label }}</div>
+        <div class="setting-control">
+          <div class="arrow-selector" v-if="row.type === 'select'">
+            <button type="button" class="arrow-btn" @click="prevOpt(row)">‹</button>
+            <div class="selector-block">
+              <span class="selector-value">{{ optText(row) }}</span>
+              <div class="selector-dashes">
+                <span v-for="(o, i) in options[row.opt]" :key="i" class="dash" :class="{ on: i === (idx[row.key] || 0) }"></span>
+              </div>
+            </div>
+            <button type="button" class="arrow-btn" @click="nextOpt(row)">›</button>
+          </div>
+        </div>
+      </div>
+    </template>
+
+    <template v-if="currentTab === 'graphics'">
+      <div class="setting-row">
+        <div class="setting-label">Разрешение</div>
+        <div class="setting-control">
+          <div class="dropdown-control">
+            <button type="button" class="dropdown-trigger" @click.stop="dropdownOpen = !dropdownOpen">
+              <span>{{ settings.resolution }}</span>
+              <span class="dd-arrow">▾</span>
+            </button>
+            <div class="dropdown-list" v-show="dropdownOpen" @click.stop>
+              <div class="dropdown-item" v-for="res in options.resolutions" :key="res" :class="{ active: res === settings.resolution }" @click="selectResolution(res)">{{ res }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="setting-row" v-for="row in graphicsRows" :key="row.key">
+        <div class="setting-label">{{ row.label }}</div>
+        <div class="setting-control">
+          <div class="arrow-selector" v-if="row.type === 'select'">
+            <button type="button" class="arrow-btn" @click="prevOpt(row)">‹</button>
+            <div class="selector-block">
+              <span class="selector-value">{{ optText(row) }}</span>
+              <div class="selector-dashes">
+                <span v-for="(o, i) in options[row.opt]" :key="i" class="dash" :class="{ on: i === (idx[row.key] || 0) }"></span>
+              </div>
+            </div>
+            <button type="button" class="arrow-btn" @click="nextOpt(row)">›</button>
+          </div>
+          <div class="slider-control" v-else-if="row.type === 'slider'" @wheel.prevent="onSliderWheel(row, $event)">
+            <div class="slider-track">
+              <div class="slider-fill" :style="{ width: sliderPct(row) + '%' }"></div>
+              <input type="range" :min="row.min" :max="row.max" :step="row.step || 1" v-model.number="settings[row.key]" @input="updateSetting(row.key)">
+            </div>
+            <span class="slider-value">{{ settings[row.key] }}</span>
+          </div>
+        </div>
+      </div>
+    </template>
+
+    <template v-if="currentTab === 'sound'">
+      <div class="setting-row"><div class="setting-label">Восстановить голосовые каналы и микрофон</div><div class="setting-control"><button type="button" class="key-badge" style="min-width:190px" @click="restartVoice">Перезагрузить войс</button></div></div>
+      <div class="setting-row" v-for="row in soundRows" :key="row.key">
+        <div class="setting-label">{{ row.label }}</div>
+        <div class="setting-control">
+          <div class="arrow-selector" v-if="row.type === 'select'">
+            <button type="button" class="arrow-btn" @click="prevOpt(row)">‹</button>
+            <div class="selector-block">
+              <span class="selector-value">{{ optText(row) }}</span>
+              <div class="selector-dashes">
+                <span v-for="(o, i) in options[row.opt]" :key="i" class="dash" :class="{ on: i === (idx[row.key] || 0) }"></span>
+              </div>
+            </div>
+            <button type="button" class="arrow-btn" @click="nextOpt(row)">›</button>
+          </div>
+          <div class="slider-control" v-else-if="row.type === 'slider'" @wheel.prevent="onSliderWheel(row, $event)">
+            <div class="slider-track">
+              <div class="slider-fill" :style="{ width: sliderPct(row) + '%' }"></div>
+              <input type="range" :min="row.min" :max="row.max" :step="row.step || 1" v-model.number="settings[row.key]" @input="updateSetting(row.key)">
+            </div>
+            <span class="slider-value">{{ settings[row.key] }}</span>
+          </div>
+        </div>
+      </div>
+    </template>
+
+    <template v-if="currentTab === 'controls'">
+      <div class="setting-row" v-for="row in controlsTopRows" :key="row.key">
+        <div class="setting-label">{{ row.label }}</div>
+        <div class="setting-control">
+          <div class="arrow-selector" v-if="row.type === 'select'">
+            <button type="button" class="arrow-btn" @click="prevOpt(row)">‹</button>
+            <div class="selector-block">
+              <span class="selector-value">{{ optText(row) }}</span>
+              <div class="selector-dashes">
+                <span v-for="(o, i) in options[row.opt]" :key="i" class="dash" :class="{ on: i === (idx[row.key] || 0) }"></span>
+              </div>
+            </div>
+            <button type="button" class="arrow-btn" @click="nextOpt(row)">›</button>
+          </div>
+          <div class="slider-control" v-else-if="row.type === 'slider'" @wheel.prevent="onSliderWheel(row, $event)">
+            <div class="slider-track">
+              <div class="slider-fill" :style="{ width: sliderPct(row) + '%' }"></div>
+              <input type="range" :min="row.min" :max="row.max" :step="row.step || 1" v-model.number="settings[row.key]" @input="updateSetting(row.key)">
+            </div>
+            <span class="slider-value">{{ settings[row.key] }}</span>
+          </div>
+          <div class="num-control" v-else-if="row.type === 'number'">
+            <input class="text-input" type="text" :value="settings[row.key]" @change="onNumberInput(row, $event)" @wheel.prevent="onNumberWheel(row, $event)" @keydown="onNumberKey(row, $event)">
+          </div>
+        </div>
+      </div>
+      <div class="section-title">Особые клавиши</div>
+      <div class="setting-row" v-for="(val, key) in keybinds.special" :key="'sp-'+key">
+        <div class="setting-label">{{ key }}</div>
+        <div class="setting-control">
+          <button type="button" class="key-badge" @click="startRebind('special', key)">{{ val }}</button>
+        </div>
+      </div>
+      <div class="section-title">Войс-чат</div>
+      <div class="setting-row"><div class="setting-label">Пропал звук или микрофон? Переподключить голосовые каналы</div><div class="setting-control"><button type="button" class="key-badge" style="min-width:190px" @click="restartVoice">Перезагрузить войс</button></div></div>
+      <div class="setting-row" v-for="(val, key) in keybinds.voice" :key="'vc-'+key">
+        <div class="setting-label">{{ key }}</div>
+        <div class="setting-control">
+          <button type="button" class="key-badge" @click="startRebind('voice', key)">{{ val }}</button>
+        </div>
+      </div>
+      <div class="section-title">Управление персонажем</div>
+      <div class="setting-row" v-for="(val, key) in keybinds.move" :key="'mv-'+key">
+        <div class="setting-label">{{ key }}</div>
+        <div class="setting-control">
+          <button type="button" class="key-badge" @click="startRebind('move', key)">{{ val }}</button>
+        </div>
+      </div>
+    </template>
+  </main>
+
+  <footer class="esc-footer" v-if="visible && !isSettingsView && !confirm.active && !rebind.active">
+    <div class="footer-bar">
+      <div class="footer-left">
+        <div class="ev-wrap" v-if="events.doubleDonate"
+          @mouseenter="footerTip = 'donate'" @mouseleave="footerTip = ''">
+          <div class="footer-hint" v-show="footerTip === 'donate'">
+            <span class="hint-ico">i</span>
+            <span>При пополнении счета количество Dray coin удваивается</span>
+          </div>
+          <button type="button" class="ev-badge donate" @click="emitAction('event_donate')">
+            <span class="ev-mark">2X</span><span class="ev-text">донат</span>
+          </button>
+        </div>
+        <div class="ev-wrap" v-if="events.dayMultiplier > 1"
+          @mouseenter="footerTip = 'day'" @mouseleave="footerTip = ''">
+          <div class="footer-hint" v-show="footerTip === 'day'">
+            <span class="hint-ico">i</span>
+            <span>Увеличенные зарплаты и получение опыта</span>
+          </div>
+          <button type="button" class="ev-badge day" @click="emitAction('event_boost')">
+            <span class="ev-mark">{{ events.dayMultiplier }}X</span><span class="ev-text">день</span>
+          </button>
+        </div>
+        <div class="ev-wrap" v-if="events.doomsday"
+          @mouseenter="footerTip = 'doom'" @mouseleave="footerTip = ''">
+          <div class="footer-hint" v-show="footerTip === 'doom'">
+            <span class="hint-ico">i</span>
+            <span>Судная ночь активна</span>
+          </div>
+          <button type="button" class="ev-badge doomsday" @click="emitAction('event_doomsday')">
+            <span class="ev-mark ev-mark-ico"><img src="img/death-skull.svg" alt="" draggable="false"></span>
+            <span class="ev-text">Судная ночь</span>
+          </button>
+        </div>
+        <div class="ev-wrap" v-if="events.giftsCount > 0"
+          @mouseenter="footerTip = 'gifts'" @mouseleave="footerTip = ''">
+          <div class="footer-hint" v-show="footerTip === 'gifts'">
+            <span class="hint-ico">i</span>
+            <span>Доступны подарки</span>
+          </div>
+          <button type="button" class="ev-badge gifts" @click="emitAction('gifts')">
+            <span class="ev-mark ev-mark-ico"><img src="img/gifts.svg" alt="" draggable="false"></span>
+            <span class="ev-text">Подарки</span>
+          </button>
+        </div>
+        <div class="ev-wrap" v-if="events.elections"
+          @mouseenter="footerTip = 'elec'" @mouseleave="footerTip = ''">
+          <div class="footer-hint" v-show="footerTip === 'elec'">
+            <span class="hint-ico">i</span>
+            <span>Идут выборы</span>
+          </div>
+          <button type="button" class="ev-badge elections" @click="emitAction('event_elections')">
+            <span class="ev-mark ev-mark-ico"><img src="img/elections.svg" alt="" draggable="false"></span>
+            <span class="ev-text">Выборы</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="footer-spacer"></div>
+
+      <div class="footer-center">
+        <button type="button" class="footer-gifts-btn" @click="emitAction('gifts')">
+          <img class="amazing-ico" src="img/amazing.png" alt="" draggable="false">
+          ПОПОЛНИТЬ DRAY COIN
+        </button>
+      </div>
+
+      <div class="footer-nav">
+        <button type="button" class="footer-link" @click="emitAction('forum')">ФОРУМ</button>
+        <button type="button" class="footer-link" @click="emitAction('help')">ПОМОЩЬ</button>
+        <button type="button" class="footer-link" @click="emitAction('news')">НОВОСТИ</button>
+        <button type="button" class="footer-link" @click="emitAction('rules')">ПРАВИЛА ИГРЫ</button>
+      </div>
+
+      <div class="footer-right">
+        <button type="button" class="footer-soc fa-vk" title="VK" @click="emitAction('social_vk')"></button>
+        <button type="button" class="footer-soc fa-tg" title="Telegram" @click="emitAction('social_tg')"></button>
+        <button type="button" class="footer-soc fa-tt" title="TikTok" @click="emitAction('social_tt')"></button>
+        <button type="button" class="footer-soc fa-ds" title="Discord" @click="emitAction('social_ds')"></button>
+      </div>
+    </div>
+  </footer>
+
+  <div class="rebind-overlay" v-if="rebind.active" @click.self="cancelRebind">
+    <div class="rebind-box">
+      <div class="rebind-title">Нажмите на кнопку, которую хотите установить</div>
+      <div class="rebind-sub">{{ rebind.label }}</div>
+      <div class="rebind-hint">ESC — отмена · ЛКМ / ПКМ — мышь</div>
+    </div>
+  </div>
+
+  <div class="confirm-overlay" v-if="confirm.active">
+    <div class="confirm-title">{{ confirm.title }}</div>
+    <div class="confirm-actions">
+      <button type="button" class="confirm-btn yes" @click="confirmYes">ДА</button>
+      <button type="button" class="confirm-btn no" @click="confirmNo">НЕТ</button>
+    </div>
+  </div>
+
+</div>
+<script src="app.js?v=20261017a1"></script>
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>Карта</title>
+<link rel="stylesheet" href="/lib/montserrat.css?theme=20261018legacy2&cefstyle=20261018legacy2">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;user-select:none}
+html,body{width:100%;height:100%;overflow:hidden;background:transparent;font-family:Montserrat,Arial,sans-serif;color:#fff}
+#bg{position:fixed;inset:0;background:rgba(8,9,12,.92);opacity:0;transition:.18s}
+#bg.on{opacity:1}
+#vp{position:fixed;left:0;top:0;right:340px;bottom:0;overflow:hidden;cursor:grab}
+#vp.drag{cursor:grabbing}
+#wm{position:absolute;left:0;top:0;width:2048px;height:2048px;transform-origin:0 0;will-change:transform;-webkit-backface-visibility:hidden;backface-visibility:hidden}#wm img.m{pointer-events:none}.b,.d,#me,#wp{will-change:transform}
+#wm img.m{width:2048px;height:2048px;display:block;image-rendering:auto}
+#bl{position:absolute;inset:0}
+.b{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;background-size:contain;background-repeat:no-repeat}
+.d{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;border:2px solid #111}
+#me{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;z-index:5}
+#me i{position:absolute;inset:0;background:url("data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 18 22%22><path d=%22M9 0 18 22 9 16 0 22z%22 fill=%22%23ffb547%22 stroke=%22%23111%22 stroke-width=%221.2%22/></svg>") center/22px no-repeat}
+#me:before{content:"";position:absolute;inset:-10px;border-radius:50%;background:rgba(255,154,26,.25);animation:pl 1.6s infinite}
+@keyframes pl{0%{transform:scale(.5);opacity:1}100%{transform:scale(1.4);opacity:0}}
+#side{position:fixed;right:0;top:0;bottom:0;width:340px;background:rgba(16,17,21,.97);border-left:1px solid rgba(255,255,255,.06);padding:34px 28px;display:flex;flex-direction:column;gap:18px}
+#side h1{font-size:30px;font-weight:800;letter-spacing:.02em}
+#side h1 span{color:#ff9a1a}
+.sub{color:#8d8f96;font-size:13px;line-height:1.5}
+.card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:14px 16px}
+.card small{display:block;color:#8d8f96;font-size:11px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+.card b{font-size:16px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{flex:1;min-width:120px;height:42px;border-radius:8px;background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:13px;cursor:pointer;transition:.15s}
+.btn:hover{background:rgba(255,255,255,.13)}.btn.o{background:#ff9a1a;color:#1b1206}.btn.o:hover{filter:brightness(1.1)}
+.keys{margin-top:auto;display:flex;flex-direction:column;gap:8px;color:#a4a6ad;font-size:13px}
+.keys span{display:flex;align-items:center;gap:10px}.keys i{font-style:normal;min-width:44px;text-align:center;border:1px solid rgba(255,255,255,.2);border-radius:5px;padding:3px 6px;color:#fff;font-size:11px;font-weight:700}
+#leg{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-height:300px;overflow:auto}
+#leg div{display:flex;align-items:center;gap:8px;font-size:12px;color:#cfd0d4}
+#leg img{width:20px;height:20px}
+#cur{position:fixed;left:16px;bottom:14px;font-size:12px;color:#a4a6ad;background:rgba(0,0,0,.45);padding:6px 10px;border-radius:6px}
+#zoom{position:fixed;right:360px;bottom:20px;display:flex;flex-direction:column;gap:8px}
+#zoom div{width:42px;height:42px;border-radius:8px;background:rgba(16,17,21,.92);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;cursor:pointer}
+#zoom div:hover{background:#ff9a1a;color:#111}
+#rt{position:absolute;left:0;top:0;pointer-events:none}
+#wp{position:absolute;width:30px;height:40px;margin:-38px 0 0 -15px;display:none;z-index:4;transform-origin:50% 95%;background:url("data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 30 40%22><path d=%22M15 39C15 39 2 23 2 14a13 13 0 0 1 26 0c0 9-13 25-13 25z%22 fill=%22%23ff3d5a%22 stroke=%22%23111%22 stroke-width=%222%22/><circle cx=%2215%22 cy=%2214%22 r=%225%22 fill=%22%23fff%22/></svg>") center/contain no-repeat}
+#tabs{display:flex;gap:6px;background:rgba(255,255,255,.04);border-radius:10px;padding:4px}
+#tabs div{flex:1;text-align:center;padding:9px 0;border-radius:7px;font-weight:700;font-size:13px;cursor:pointer;color:#a4a6ad}
+#tabs div.on{background:#ff9a1a;color:#1b1206}
+.pg{display:none;flex-direction:column;gap:14px;min-height:0;flex:1}.pg.on{display:flex}
+#gps{overflow:auto;flex:1;display:flex;flex-direction:column;gap:8px;padding-right:4px}
+#gps::-webkit-scrollbar{width:5px}#gps::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15);border-radius:3px}
+.gc{flex-shrink:0;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);border-radius:10px;overflow:hidden}
+.gc>b{display:flex;justify-content:space-between;padding:12px 14px;font-size:14px;cursor:pointer}
+.gc>b:hover{background:rgba(255,255,255,.05)}.gc>b i{font-style:normal;color:#8d8f96;font-size:12px}
+.gc ul{list-style:none;display:none;border-top:1px solid rgba(255,255,255,.06)}.gc.op ul{display:block}
+.gc li{padding:9px 14px 9px 22px;font-size:13px;color:#cfd0d4;cursor:pointer}.gc li:hover{background:rgba(255,154,26,.15);color:#fff}
+#gq{height:38px;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(0,0,0,.25);color:#fff;padding:0 12px;font:600 13px Montserrat,Arial;outline:none}
+#gq:focus{border-color:#ff9a1a}
+#rinfo{color:#ffb547;font-size:12px;font-weight:700;margin-top:6px;display:none}
+#kh{position:fixed;right:360px;top:20px;width:250px;background:rgba(16,17,21,.88);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:12px 14px;z-index:3}
+#kh h4{display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#ffb547;cursor:pointer}
+#kh h4 em{font-style:normal;color:#8d8f96;font-size:14px}
+#kh ul{list-style:none;margin-top:10px;display:flex;flex-direction:column;gap:6px;max-height:calc(100vh - 200px);overflow:auto}
+#kh li{display:flex;align-items:center;gap:10px;font-size:12px;color:#cfd0d4}
+#kh li i{font-style:normal;min-width:80px;text-align:center;border:1px solid rgba(255,255,255,.2);border-radius:5px;padding:2px 5px;color:#fff;font-size:10.5px;font-weight:700;white-space:nowrap}
+#kh.min ul{display:none}
+#zoom{top:auto}
+</style><link rel="stylesheet" href="/Hud/dray-u4.css?v=20261018u4-dialog-old1&theme=20261018legacy2&cefstyle=20261018legacy2"></head><body>
+<div id="bg"></div>
+<div id="vp"><div id="wm"><img class="m" src="map_veg.jpg?v=1" draggable="false"><svg id="rt" viewBox="0 0 2048 2048" width="2048" height="2048"><polyline id="rtl0" fill="none" stroke="rgba(15,15,20,.85)" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><polyline id="rtl" fill="none" stroke="#ffb547" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></svg><div id="wp"></div><div id="bl"></div><div id="me"><i></i></div></div></div>
+<div id="zoom"><div onclick="zm(1.25)">+</div><div onclick="zm(0.8)">−</div><div onclick="center()" title="Найти меня"><img src="find-me.png" style="width:24px;height:24px"></div></div>
+<div id="kh"><h4 onclick="khT()">Клавиши <em id="khe">−</em></h4><ul><li><i>E / ALT</i>Действие</li><li><i>R</i>Круговое меню</li><li><i>M</i>Карта</li><li><i>TAB</i>Меню игрока</li><li><i>↓</i>Планшет</li><li><i>O</i>Анимации</li><li><i>F1</i>Подсказки</li><li><i>F2</i>Голосовой чат</li><li><i>F3</i>Репорт / жалоба</li><li><i>1 – 6</i>Быстрые слоты</li><li><i>` (ё)</i>Курсор</li><li><i>ESC</i>Меню и настройки</li><li><i>ПКМ + E</i>Взаимодействие с игроком</li><li><i>СКМ</i>Замок транспорта</li><li><i>ЛКМ в т/с</i>Мигалки</li><li><i>Зажать ЛКМ</i>Сирена</li><li><i>Зажать ПКМ</i>Крякалка</li><li><i>Пробел</i>Остановить анимацию</li></ul></div>
+<div id="cur">X: 0 · Y: 0</div>
+<div id="side">
+ <h1>КАРТА <span>DRAY</span></h1>
+ <div id="tabs"><div class="on" data-t="pm">Карта</div><div data-t="pg">GPS</div></div>
+ <div class="pg on" id="pm">
+ <div class="sub">Колесо мыши — масштаб, зажмите ЛКМ, чтобы двигать карту. Клик ЛКМ — поставить метку и маршрут, ПКМ — убрать.</div>
+ <div class="card"><small>Ваше местоположение</small><b id="pos">—</b></div>
+ <div class="card"><small>Метка</small><b id="wpt">Не установлена</b><div id="rinfo"></div></div>
+ <div class="btns"><div class="btn o" onclick="center()">Найти меня</div><div class="btn" onclick="clearWp()">Убрать метку</div></div>
+ <div class="card"><small>Легенда</small><div id="leg"></div></div>
+ </div>
+ <div class="pg" id="pg">
+ <input id="gq" placeholder="Поиск места...">
+ <div id="gps"></div>
+ </div>
+ <div class="keys"><span><i>M</i>Закрыть карту</span><span><i>ESC</i>Закрыть</span></div>
+</div>
+<script>
+try{if(window.parent!==window&&window.parent.cef&&window.parent.__ui2on){const P=window.parent;window.cef={on:(n,f)=>P.__ui2on(n,f),emit:function(){return P.cef.emit.apply(P.cef,arguments)},set_focus:v=>P.cef.set_focus(v)};}}catch(e){}
+if(!window.cef)window.cef={on(){},emit(){console.log([].slice.call(arguments))}};
+const $=i=>document.getElementById(i);const MP=2048/6000;
+let S=0.6,TX=0,TY=0,ME={x:0,y:0,cam:0,hd:0},B=[],WP=null,drag=null,moved=false,firstPos=true;
+const LN={2:'Вы',31:'Дом (продаётся)',32:'Дом (куплен)',52:'Бизнес',41:'Метка',36:'Автошкола',22:'Больница',30:'Полиция',27:'Автосалон',35:'Магазин',63:'Покраска',56:'Работа',23:'Банк',55:'Транспорт',12:'Казино',17:'Кафе',10:'Еда',18:'Воинская часть',44:'СМИ',47:'Мэрия',20:'Пожарная',19:'Финиш',53:'Гонка',58:'Банда'};
+function w2m(x,y){return[(x+3000)*MP,(3000-y)*MP]}
+function m2w(mx,my){return[mx/MP-3000,3000-my/MP]}
+let lastS=0;
+function apply(forceScale){
+ const vp=$('vp').getBoundingClientRect();const w=2048*S;
+ if(w<vp.width){TX=(vp.width-w)/2}else{TX=Math.min(0,Math.max(vp.width-w,TX))}
+ if(w<vp.height){TY=(vp.height-w)/2}else{TY=Math.min(0,Math.max(vp.height-w,TY))}
+ $('wm').style.transform=`translate3d(${TX.toFixed(1)}px,${TY.toFixed(1)}px,0) scale(${S})`;
+ if(forceScale||Math.abs(lastS-S)>0.001){
+  lastS=S;const invS=(1/S).toFixed(3);
+  document.querySelectorAll('#bl .b,#bl .d,#me').forEach(e=>e.style.transform=`scale(${invS})`);
+  meRot();
+  if(typeof showWp==='function'&&WP){$('wp').style.transform=`scale(${invS})`;}
+  if(RR){const sw=Math.max(2,5/S);$('rtl').setAttribute('stroke-width',sw);$('rtl0').setAttribute('stroke-width',sw*1.8);}
+ }
+}
+function meRot(){$('me').style.transform=`scale(${1/S})`;$('me').firstChild.style.transform=`rotate(${-ME.hd}deg)`;}
+function zm(f,cx,cy){const vp=$('vp').getBoundingClientRect();if(cx==null){cx=vp.width/2;cy=vp.height/2}
+ const ns=Math.max(Math.min(vp.width,vp.height)/2048,Math.min(4,S*f));const mx=(cx-TX)/S,my=(cy-TY)/S;S=ns;TX=cx-mx*S;TY=cy-my*S;apply();}
+function center(){const vp=$('vp').getBoundingClientRect();const[mx,my]=w2m(ME.x,ME.y);if(S<1.2)S=1.2;TX=vp.width/2-mx*S;TY=vp.height/2-my*S;apply();}
+function setMe(v){const a=String(v).split(',');ME={x:+a[0],y:+a[1],cam:+a[3],hd:+a[4],int:+a[5]||0};
+ const[mx,my]=w2m(ME.x,ME.y);$('me').style.left=mx+'px';$('me').style.top=my+'px';meRot();
+ $('pos').textContent=ME.int>0?'В интерьере':`X: ${ME.x.toFixed(0)} · Y: ${ME.y.toFixed(0)}`;if(firstPos){firstPos=false;} center();}
+const PAL=['#c4433f','#4b9e4b','#3a68c2','#f0f0f0','#f2d24b','#a64fc4','#4fc4c4','#c46b4f','#f2d24b'];
+function col(c){c=(+c)>>>0;if(c<9)return PAL[c];return `rgb(${c>>>24&255},${c>>>16&255},${c>>>8&255})`}
+let SIC=[],LB='[]',CHB=[];
+cef.on('dray:chase',v=>{const a=String(v||'').split(',');CHB=a.length>=2&&a[0]!==''?[[0,+a[0],+a[1],0xFF2020FF,4]]:[];blips(LB);});
+cef.on('map:icons',v=>{v=String(v);if(v.startsWith('R|')){SIC=[];v=v.slice(2)}v.split(';').forEach(e=>{const a=e.split(',');if(a.length>=3&&+a[0]>1)SIC.push([+a[0],+a[1],+a[2],0,5])});blips(LB);});
+function blips(j){LB=j;try{B=JSON.parse(j)||[]}catch(e){B=[]}B=B.concat(CHB).concat(SIC.filter(s=>!B.some(b=>b[0]==s[0]&&Math.abs(b[1]-s[1])<30&&Math.abs(b[2]-s[2])<30)));let h='',seen={};
+ B.forEach(b=>{const[mx,my]=w2m(b[1],b[2]);if(b[0]>1){seen[b[0]]=1;h+=`<div class="b" style="left:${mx}px;top:${my}px;background-image:url(legend/${b[0]}.png)"></div>`}
+  else if(!((+b[3]>>>0)>8&&((+b[3]>>>0)&255)===0))h+=`<div class="d" style="left:${mx}px;top:${my}px;background:${col(b[3])}"></div>`});
+ $('bl').innerHTML=h;apply();
+ $('leg').innerHTML=Object.keys(seen).slice(0,24).map(k=>`<div><img src="legend/${k}.png">${LN[k]||'Объект'}</div>`).join('')||'<div style="color:#8d8f96">Нет меток</div>';}
+function clearWp(){WP=null;showWp();showRoute(null,null);cef.emit('map:wp','clear');}
+const vp=$('vp');
+vp.addEventListener('wheel',e=>{e.preventDefault();const r=vp.getBoundingClientRect();zm(e.deltaY<0?1.2:1/1.2,e.clientX-r.left,e.clientY-r.top)},{passive:false});
+vp.addEventListener('mousedown',e=>{if(e.button!==0)return;drag={x:e.clientX,y:e.clientY,tx:TX,ty:TY};moved=false;vp.classList.add('drag')});
+let rafMove=null,curX=0,curY=0;
+addEventListener('mousemove',e=>{
+ curX=e.clientX;curY=e.clientY;
+ if(drag){
+  const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  if(Math.abs(dx)+Math.abs(dy)>4)moved=true;
+  TX=drag.tx+dx;TY=drag.ty+dy;
+ }
+ if(!rafMove){
+  rafMove=requestAnimationFrame(()=>{
+   const r=vp.getBoundingClientRect();
+   const[wx,wy]=m2w((curX-r.left-TX)/S,(curY-r.top-TY)/S);
+   $('cur').textContent=`X: ${wx.toFixed(0)} · Y: ${wy.toFixed(0)}`;
+   if(drag)apply(false);
+   rafMove=null;
+  });
+ }
+});
+addEventListener('mouseup',e=>{if(!drag)return;vp.classList.remove('drag');const r=vp.getBoundingClientRect();
+ if(!moved&&e.button===0){const[wx,wy]=m2w((e.clientX-r.left-TX)/S,(e.clientY-r.top-TY)/S);WP=[wx,wy];showWp();cef.emit('map:wp',wx.toFixed(1)+' '+wy.toFixed(1))}drag=null});
+addEventListener('contextmenu',e=>{e.preventDefault();clearWp()});
+function close(){cef.emit('ui2:close','map')}
+addEventListener('keydown',e=>{if(document.activeElement===$('gq'))return;if(e.repeat||Date.now()-(window.__openAt||0)<200)return;if(e.key==='Escape'||e.keyCode===77||e.key==='m'||e.key==='M'||e.key==='ь'||e.key==='Ь'){e.preventDefault();close()}});
+cef.on('dray:pos',setMe);cef.on('map:me',setMe);cef.on('dray:blips',blips);
+requestAnimationFrame(()=>{$('bg').classList.add('on');S=Math.max($('vp').clientHeight/2048,0.5);apply()});
+
+let GPS=[];/* DRAY QUEST: список GPS формирует сервер (map:gpsreq) */
+function gpsReq(){try{cef.emit('map:gpsreq','1')}catch(e){}}
+cef.on('map:gpsclr',()=>{GPS=[];GSRV=1});
+cef.on('map:gpscat',v=>{const a=String(v).split('~');GPS[+a[0]]=[a[2],[],+a[1]]});
+cef.on('map:gpsadd',v=>{String(v).split('|').forEach(e=>{const a=e.split('~');if(a.length<4)return;const c=GPS[+a[0]];if(c)c[1].push([a[2],+a[3],+a[1]])})});
+cef.on('map:gpsend',()=>{GSRV=1;gpsDraw($('gq').value)});
+const GPS_OLD=[["Общественные места",["Пляж","Военкомат г. Арзамас","Военкомат пгт. Батырево","Концертный зал г. Арзамас","Концертный зал г. Южный (клуб 8 bit)","Автовокзал пгт. Батырево","Автовокзал г. Арзамас","Ж/Д Вокзал г. Южный","Автосалон г. Арзамас","Автосалон г. Южный","Автошкола","Стадион г. Арзамас","Банк г. Арзамас","Банк г. Южный","Банк пгт. Батырево","Анашан","Церковь г. Южный","Церковь г. Южный (2)","Церковь с. Роговичи","Церковь г. Бусаево","Церковь пгт. Батырево","Штрафстоянка","Причал для ловли рыбы","Рынок"]],["Подработки",["Грузчики · п. Гарель"]],["Развлечения",["Регистрация на пейнтбол","Мотогонки","Гонки на картингах","Заплыв (пляж)","Прогулка на вертолете","Прогулка на лодке","Парашютный клуб г. Арзамас","Парашютный клуб пгт. Батырево","Парашютный клуб г. Южный","Дерби","Забег (стадион)","Гонки на лодках","Арена","Банк SPERMA"]],["Организации",["Администрация области","Полиция (отдел ДПС)","Полиция (отдел ППС)","Федеральная Служба Безопасности","Воинская Часть","Центральная Больница","СМИ (г. Арзамас)","СМИ (г. Южный)","ФСИН"]],["Нелегальные организации",["ОПГ Южная","ОПГ Ореховская","ОПГ Солнцевская","Чеченская мафия"]],["Ближайшие объекты",["Ближайшая АЗС","Ближайший 24/7","Ближайший банкомат","Ближайший туалет"]],["Работы",["База механиков · г. Южный","База дальнобойщиков","Поезд с патронами для армии","Железнодорожное депо"]],["Районы области",["Арзамас","г. Южный","пгт. Батырево","д. Гарель","г. Эдово","г. Лыткарино","р-н Нижегородск (Кремль)","с. Роговичи","Рублевка г. Южный","Рублевка г. Арзамас","Областной порт"]]];let GSRV=0;
+function gpsOld(){if(GSRV)return;GPS=GPS_OLD.map((c,ci)=>[c[0],c[1].map((n,ii)=>[n,'\''+ci+' '+ii+'\'',41]),41]);gpsDraw($('gq').value)}
+setTimeout(gpsOld,4000);
+function khT(){const k=$('kh');k.classList.toggle('min');$('khe').textContent=k.classList.contains('min')?'+':'−';try{localStorage.khmin=k.classList.contains('min')?1:0}catch(e){}}
+try{if(localStorage.khmin==1){document.getElementById('kh').classList.add('min');document.getElementById('khe').textContent='+';}}catch(e){}
+function tab(t){document.querySelectorAll('#tabs div').forEach(d=>d.classList.toggle('on',d.dataset.t===t));document.querySelectorAll('.pg').forEach(p=>p.classList.toggle('on',p.id===t));}
+document.querySelectorAll('#tabs div').forEach(d=>d.onclick=()=>tab(d.dataset.t));
+function gpsDraw(q){q=(q||'').toLowerCase();let h='';GPS.forEach(c=>{if(!c)return;const it=c[1].filter(x=>!q||x[0].toLowerCase().includes(q));if(!it.length)return;
+ h+=`<div class="gc${q?' op':''}"><b onclick="this.parentNode.classList.toggle('op')"><span><img src="legend/${c[2]}.png" style="width:18px;height:18px;vertical-align:-4px;margin-right:8px">${c[0]}</span><i>${it.length}</i></b><ul>${it.map(x=>`<li onclick="gpsGo(${x[1]})"><img src="legend/${x[2]}.png" style="width:16px;height:16px;vertical-align:-3px;margin-right:8px">${x[0].replace(/</g,'&lt;')}</li>`).join('')}</ul></div>`});
+ $('gps').innerHTML=h||'<div class="sub">'+(GPS.length?'Ничего не найдено':'Загрузка...')+'</div>';}
+function gpsGo(id){if(typeof id==='string'&&id.indexOf(' ')>0)cef.emit('map:gps',id);else cef.emit('map:gpsgo',String(id));tab('pm');}
+$('gq').addEventListener('input',e=>gpsDraw(e.target.value));
+$('gq').addEventListener('keydown',e=>e.stopPropagation());
+gpsDraw('');
+function showWp(){const w=$('wp');if(!WP){w.style.display='none';$('wpt').textContent='Не установлена';return}const[mx,my]=w2m(WP[0],WP[1]);w.style.left=mx+'px';w.style.top=my+'px';w.style.display='block';w.style.transform=`scale(${1/S})`;$('wpt').textContent=`X: ${WP[0].toFixed(0)} · Y: ${WP[1].toFixed(0)}`;}
+function showRoute(r,t){if(t){WP=[t[0],t[1]]}else if(t===null&&r===null){WP=null}
+ const pts=(r||[]).map(p=>w2m(p[0],p[1]).map(v=>v.toFixed(1)).join(',')).join(' ');$('rtl').setAttribute('points',pts);$('rtl0').setAttribute('points',pts);
+ const sw=Math.max(2,5/S);$('rtl').setAttribute('stroke-width',sw);$('rtl0').setAttribute('stroke-width',sw*1.8);
+ let L=0;if(r)for(let i=1;i<r.length;i++)L+=Math.hypot(r[i][0]-r[i-1][0],r[i][1]-r[i-1][1]);
+ $('rinfo').style.display=r&&r.length>1?'block':'none';$('rinfo').textContent=r?('Маршрут: '+(L>=1000?(L/1000).toFixed(1)+' км':Math.round(L)+' м')):'';showWp();}
+let RR=null,RT=null;
+try{const P=window.parent;if(P!==window&&P.__drRouteSub){RR=P.__drRoute;RT=P.__drGpsT;P.__drRouteSub((r,t)=>{RR=r;RT=t;showRoute(r,t===undefined?null:t)});}}catch(e){}
+cef.on('map:wpset',v=>{const a=String(v).split(/[ ,]+/);if(a.length>=2){WP=[+a[0],+a[1]];showWp();}});
+cef.on('map:gpsopen',()=>{tab('pg');gpsReq();setTimeout(()=>$('gq').focus(),50)});
+document.querySelectorAll('#tabs div').forEach(d=>d.addEventListener('click',()=>{if(d.dataset.t==='pg')gpsReq()}));
+setTimeout(gpsReq,1500);
+
+if(RR||RT)showRoute(RR,RT);
+cef.emit('map:ready','1');
+</script></body></html>

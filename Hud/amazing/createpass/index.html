@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dray Passport System</title>
+<style>
+  @font-face {
+    font-family: 'Proxima Nova Bold';
+    src: url('css/fonts/ProximaNova-Bold.ttf') format('truetype');
+    font-weight: bold;
+    font-style: normal;
+  }
+
+  @font-face {
+    font-family: "Gotham-Medium";
+    src: url("css/fonts/Gotham Pro Medium.ttf");
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Proxima Nova Bold', sans-serif;
+    user-select: none;
+    background-color: transparent;
+  }
+
+  .dialog {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(1.5);
+    background: linear-gradient(to bottom right, #1a1a1c, #201f24);
+    border: 1px solid #444;
+    border-radius: 5px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+    min-width: 450px;
+    max-width: 500px;
+    z-index: 1000;
+    color: #fff;
+    overflow: hidden;
+  }
+
+  .dialog::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(to bottom, rgba(26, 26, 28, 0.6) 0%, rgba(32,31,36,0.1) 100%);
+    z-index: -1;
+  }
+
+  .dialog-header {
+    padding: 15px 20px 5px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .dialog-header::after {
+    content: "";
+    flex-grow: 1;
+    height: 1px;
+    background: linear-gradient(to right, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0));
+    align-self: center;
+    display: block;
+    margin-top: 10px;
+    margin-left: 10px;
+  }
+
+  .dialog-title {
+    font-weight: bold;
+    font-size: 18px;
+    color: #e69348;
+    text-transform: uppercase;
+    font-family: "Gotham-Medium", sans-serif;
+    letter-spacing: 0.155vh;
+  }
+
+  .dialog-title.passport-desk {
+    color: #4f84ba;
+  }
+
+  .dialog-content {
+    padding: 20px;
+  }
+
+  .dialog-text {
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 15px;
+  }
+
+  .highlight-orange { color: #e69348; }
+  .highlight-green { color: #5fda55; }
+
+  /* Inputs */
+  .dialog-input {
+    width: 100%;
+    height: 40px;
+    padding: 0 12px;
+    box-sizing: border-box;
+    background-color: #000;
+    border: 1px solid #222;
+    color: #fff;
+    border-radius: 2px;
+    font-family: 'Gotham-Medium', sans-serif;
+    font-size: 14px;
+    margin-bottom: 5px;
+  }
+
+  .dialog-input:focus {
+    outline: 1px solid #444;
+  }
+
+  .dialog-input::placeholder {
+    color: #555;
+  }
+
+  .error-msg {
+    color: #ff4a4a;
+    font-size: 12px;
+    margin-top: 5px;
+    height: 15px;
+    display: none;
+  }
+
+  /* List Menu Style (Шаг 2) */
+  .dialog-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .dialog-list-item {
+    padding: 12px 15px;
+    background-color: rgba(0, 0, 0, 0.5);
+    border-radius: 2px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    border-left: 3px solid transparent;
+  }
+
+  .dialog-list-item:hover {
+    background-color: #2a2a2e;
+  }
+
+  .dialog-list-item.selected {
+    background-color: #e69348;
+    color: #1a1a1c;
+    font-weight: bold;
+  }
+
+  /* Buttons */
+  .dialog-buttons {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 20px 20px 20px;
+    gap: 10px;
+  }
+
+  .dialog-button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 2px;
+    cursor: pointer;
+    font-size: 12px;
+    text-transform: uppercase;
+    font-family: 'Proxima Nova Bold', sans-serif;
+    font-weight: bold;
+    transition: background-color 0.2s, box-shadow 0.2s;
+  }
+
+  .dialog-button-primary {
+    background: linear-gradient(to right, #21a24d, #5fda55);
+    color: white;
+    box-shadow: 0 2px 0 #2d682f;
+  }
+
+  .dialog-button-primary:hover {
+    box-shadow: 0 2px 0 #2d682f, 0 0 10px rgba(95, 218, 85, 0.4);
+  }
+
+  .dialog-button-secondary {
+    background-color: #3f3f41;
+    color: white;
+    opacity: 0.8;
+  }
+
+  .dialog-button-secondary:hover {
+    opacity: 1;
+  }
+
+  /* Скрытие шагов */
+  .step-panel {
+    display: none;
+  }
+  .step-panel.active {
+    display: block;
+  }
+</style>
+<link rel="stylesheet" href="/Hud/dray-u4.css?v=20261018u4-dialog-old1&theme=20261018legacy2&cefstyle=20261018legacy2"></head>
+<body>
+
+<div id="dialog-window" class="dialog">
+  
+  <div id="step1" class="step-panel active">
+    <div class="dialog-header">
+      <div class="dialog-title">ПОЛУЧЕНИЕ ПАСПОРТА | ШАГ 1</div>
+    </div>
+    <div class="dialog-content">
+      <div class="dialog-text">
+        Введите Ваши <span class="highlight-orange">Имя и Фамилию</span> на русском языке через пробел:<br><br>
+        <span class="highlight-green">Пример: Иван Иванов</span>
+      </div>
+      <input type="text" id="input-name" class="dialog-input" placeholder="Нажмите для ввода" autocomplete="off">
+      <div id="error-step1" class="error-msg"></div>
+    </div>
+    <div class="dialog-buttons">
+      <button class="dialog-button dialog-button-primary" onclick="nextStep(1)">Далее</button>
+      <button class="dialog-button dialog-button-secondary" onclick="closePassportSystem(0)">Выход</button>
+    </div>
+  </div>
+
+  <div id="step2" class="step-panel">
+    <div class="dialog-header">
+      <div class="dialog-title passport-desk">{4F84BA}ПАСПОРТНЫЙ СТОЛ</div>
+    </div>
+    <div class="dialog-content">
+      <div class="dialog-list">
+        <div class="dialog-list-item selected" id="item-date" onclick="selectList(0)">1. Указать дату рождения</div>
+        <div class="dialog-list-item" id="item-country" style="opacity: 0.5; cursor: not-allowed;">2. Указать страну рождения (Недоступно)</div>
+      </div>
+    </div>
+    <div class="dialog-buttons">
+      <button class="dialog-button dialog-button-primary" onclick="nextStep(2)">Выбрать</button>
+      <button class="dialog-button dialog-button-secondary" onclick="prevStep(2)">Назад</button>
+    </div>
+  </div>
+
+  <div id="step2_input" class="step-panel">
+    <div class="dialog-header">
+      <div class="dialog-title">ПАСПОРТНЫЙ СТОЛ | ДАТА</div>
+    </div>
+    <div class="dialog-content">
+      <div class="dialog-text">
+        Введите Вашу <span class="highlight-orange">дату рождения</span> в формате ДД.ММ.ГГГГ:<br><br>
+        <span class="highlight-green">Пример: 15.05.2000</span>
+      </div>
+      <input type="text" id="input-date" class="dialog-input" placeholder="ДД.ММ.ГГГГ" maxlength="10" autocomplete="off">
+      <div id="error-step2" class="error-msg"></div>
+    </div>
+    <div class="dialog-buttons">
+      <button class="dialog-button dialog-button-primary" onclick="nextStep(3)">Далее</button>
+      <button class="dialog-button dialog-button-secondary" onclick="backToStep2Menu()">Назад</button>
+    </div>
+  </div>
+
+  <div id="step3" class="step-panel">
+    <div class="dialog-header">
+      <div class="dialog-title">ПОЛУЧЕНИЕ ПАСПОРТА | ФИНАЛ</div>
+    </div>
+    <div class="dialog-content">
+      <div class="dialog-text" style="text-align: center;">
+        <span class="highlight-green" style="font-size: 16px;">Все данные успешно заполнены!</span><br><br>
+        Нажмите кнопку ниже для генерации и получения официального бланка паспорта.
+      </div>
+    </div>
+    <div class="dialog-buttons">
+      <button class="dialog-button dialog-button-primary" onclick="finishPassportSystem()">Выдать паспорт</button>
+      <button class="dialog-button dialog-button-secondary" onclick="prevStep(3)">Назад</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // Объект для сбора данных игрока
+  let passportData = {
+    name: "",
+    birthday: ""
+  };
+
+  // Переключение шагов вперед с валидацией
+  function nextStep(currentStep) {
+    if (currentStep === 1) {
+      const nameInput = document.getElementById("input-name").value.trim();
+      const errorDiv = document.getElementById("error-step1");
+      
+      // Проверка на наличие пробела (Имя Фамилия)
+      if (!nameInput.includes(" ")) {
+        errorDiv.textContent = "Неверный формат! Введите Имя и Фамилию через пробел.";
+        errorDiv.style.display = "block";
+        return;
+      }
+      
+      // Проверка длины
+      if (nameInput.length < 5 || nameInput.length > 32) {
+        errorDiv.textContent = "Некорректная длина имени и фамилии!";
+        errorDiv.style.display = "block";
+        return;
+      }
+
+      errorDiv.style.display = "none";
+      passportData.name = nameInput;
+      
+      switchPanel("step1", "step2");
+    } 
+    else if (currentStep === 2) {
+      // Игрок нажал "Выбрать" на пункте даты рождения
+      switchPanel("step2", "step2_input");
+    }
+    else if (currentStep === 3) {
+      const dateInput = document.getElementById("input-date").value.trim();
+      const errorDiv = document.getElementById("error-step2");
+      
+      // Регулярка проверки даты ДД.ММ.ГГГГ
+      const dateRegex = /^\d{2}\.\d{2}\.\d{4}$/;
+      if (!dateRegex.test(dateInput)) {
+        errorDiv.textContent = "Неверный формат даты! Используйте ДД.ММ.ГГГГ";
+        errorDiv.style.display = "block";
+        return;
+      }
+
+      errorDiv.style.display = "none";
+      passportData.birthday = dateInput;
+      
+      switchPanel("step2_input", "step3");
+    }
+  }
+
+  // Кнопки "Назад"
+  function prevStep(currentStep) {
+    if (currentStep === 2) {
+      switchPanel("step2", "step1");
+    } else if (currentStep === 3) {
+      switchPanel("step3", "step2_input");
+    }
+  }
+
+  function backToStep2Menu() {
+    switchPanel("step2_input", "step2");
+  }
+
+  // Вспомогательная функция смены экранов
+  function switchPanel(hideId, showId) {
+    document.getElementById(hideId).classList.remove("active");
+    document.getElementById(showId).classList.add("active");
+    
+    // Автофокус на инпутах при открытии окон
+    if(showId === "input-name") document.getElementById("input-name").focus();
+    if(showId === "step2_input") document.getElementById("input-date").focus();
+  }
+
+  // Визуальный выбор элементов в меню (Шаг 2)
+  function selectList(index) {
+    // В данном ТЗ доступен только первый пункт, клик на второй ничего не делает
+    if(index === 0) {
+      document.getElementById("item-date").classList.add("selected");
+    }
+  }
+
+  // Финал: отправка всего пакета собранных данных на сервер в PAWN
+  function finishPassportSystem() {
+    if (typeof cef !== 'undefined') {
+      // Отправляем ID диалога (например, 2026), кнопку ОК (1), выбор пункта (0) 
+      // и в качестве текста передаем строку формата "Имя_Фамилия|Дата"
+      const formattedResponse = `${passportData.name}|${passportData.birthday}`;
+      cef.emit("OnDialogResponse", 2026, 1, 0, formattedResponse);
+    }
+    
+    // Скрываем окно после завершения
+    document.getElementById("dialog-window").style.display = "none";
+  }
+
+  // Выход из системы / отмена
+  function closePassportSystem(response) {
+    if (typeof cef !== 'undefined') {
+      cef.emit("OnDialogResponse", 2026, response, -1, "");
+    }
+    document.getElementById("dialog-window").style.display = "none";
+  }
+
+  // Автоматический фокус при первой загрузке страницы
+  window.onload = function() {
+    document.getElementById("input-name").focus();
+  };
+</script>
+</body>
+</html>

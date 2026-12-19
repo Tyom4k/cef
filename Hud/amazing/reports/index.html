@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>Репорты</title>
+<link rel="stylesheet" href="/lib/montserrat.css?theme=20261018legacy2&cefstyle=20261018legacy2">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:transparent;font-family:Montserrat,Arial,sans-serif;color:#fff;user-select:none}
+#bg{position:fixed;inset:0;background:linear-gradient(270deg,rgba(6,7,10,.72),rgba(6,7,10,.3) 60%,rgba(6,7,10,.05))}
+#w{position:fixed;right:40px;top:50%;width:900px;height:760px;transform:translateY(-50%) scale(var(--k,1));transform-origin:right center;background:linear-gradient(160deg,#1b1c22,#131418);border-radius:18px;box-shadow:0 30px 90px rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.06);overflow:hidden;display:flex;flex-direction:column}
+.hd{display:flex;align-items:flex-start;justify-content:space-between;padding:24px 28px 0}
+.hd small{display:block;color:#ff9a1a;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin-bottom:6px}
+.hd h1{font-size:28px;font-weight:900;letter-spacing:.02em;text-transform:uppercase}
+.x{display:flex;align-items:center;gap:10px;color:#8d8f96;font-size:13px;font-weight:700;cursor:pointer}
+.x i{font-style:normal;background:#fff;color:#111;border-radius:5px;padding:3px 7px;font-size:11px;font-weight:900}
+.tabs{display:flex;gap:6px;padding:18px 28px 0;align-items:center;flex-wrap:wrap}
+.tab{height:36px;padding:0 13px;border-radius:9px;background:rgba(255,255,255,.04);display:flex;align-items:center;gap:9px;font-size:13px;font-weight:700;color:#a4a6ad;cursor:pointer;transition:.15s}
+.tab:hover{color:#fff}.tab.on{background:#ff9a1a;color:#1b1206}
+.tab b{min-width:22px;height:20px;border-radius:10px;background:rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;font-size:11px;padding:0 6px}
+.tab.on b{background:rgba(0,0,0,.18)}
+.tg{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:13px;color:#cfd0d4;font-weight:600;cursor:pointer}
+.sw{width:42px;height:24px;border-radius:12px;background:rgba(255,255,255,.12);position:relative;transition:.15s}
+.sw:after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.15s}
+.sw.on{background:#3ddc84}.sw.on:after{left:21px}
+.bd{flex:1;display:flex;gap:14px;padding:16px 28px 24px;min-height:0}
+#list{flex:1.1;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding-right:6px}
+#list::-webkit-scrollbar,#det::-webkit-scrollbar{width:4px}#list::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:2px}
+.it{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.05);border-radius:12px;padding:14px 16px;cursor:pointer;transition:.12s;position:relative}
+.it:hover{background:rgba(255,255,255,.06)}.it.sel{border-color:#ff9a1a;background:rgba(255,154,26,.08)}
+.it.ans{opacity:.55}
+.it .t{display:flex;align-items:center;gap:10px}
+.it .t b{font-size:15px}.lv{font-size:11px;font-weight:800;background:#4f8cff;border-radius:6px;padding:2px 7px}
+.lv.new{background:#3ddc84;color:#0b2416}
+.it .t .id{color:#8d8f96;font-size:12px;font-weight:600}
+.it .t .tm{margin-left:auto;color:#8d8f96;font-size:12px;font-weight:600}
+.it p{margin-top:8px;color:#d6d7db;font-size:13.5px;line-height:1.45;word-break:break-word}
+.it .f{display:flex;gap:8px;margin-top:10px;font-size:11px;color:#8d8f96;font-weight:700}
+.it .f span{background:rgba(255,255,255,.05);border-radius:6px;padding:3px 8px}
+.it .f .ok{color:#3ddc84}.it .f .off{color:#ff5d6c}
+.it .cnt{position:absolute;right:14px;bottom:12px;font-size:11px;color:#ff9a1a;font-weight:800}
+#det{flex:1;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.05);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px;overflow-y:auto}
+#det h3{font-size:18px}#det .q{background:rgba(0,0,0,.25);border-radius:10px;padding:14px;font-size:14px;line-height:1.5;color:#e6e6e9;word-break:break-word}
+#det .meta{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#det .meta div{background:rgba(255,255,255,.04);border-radius:8px;padding:9px 12px;font-size:12px;color:#8d8f96}#det .meta b{display:block;color:#fff;font-size:14px;margin-top:3px}
+textarea{width:100%;height:110px;resize:none;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:rgba(0,0,0,.3);color:#fff;font:500 14px Montserrat,Arial;padding:12px;outline:none}
+textarea:focus{border-color:#ff9a1a}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.btn{height:40px;padding:0 16px;border-radius:9px;background:rgba(255,255,255,.07);display:inline-flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:800;cursor:pointer;text-transform:uppercase;letter-spacing:.03em;transition:.15s;flex:1}
+.btn:hover{background:rgba(255,255,255,.13)}.btn.o{background:#ff9a1a;color:#1b1206}.btn.r{background:rgba(255,93,108,.15);color:#ff7d8a}
+.empty{color:#8d8f96;text-align:center;padding:60px 20px;font-size:14px}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.cat{height:84px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;font-weight:800;font-size:14px}
+.cat small{font-size:11px;color:#8d8f96;font-weight:600}
+.cat.on{border-color:#ff9a1a;background:rgba(255,154,26,.1)}
+#toast{position:fixed;right:60px;bottom:6vh;background:rgba(20,20,22,.96);border:1px solid rgba(255,154,26,.5);border-radius:8px;padding:12px 22px;font-size:14px;opacity:0;transition:.2s}
+#toast.on{opacity:1}
+</style><link rel="stylesheet" href="/Hud/dray-u4.css?v=20261018dialog-select2&theme=20261018legacy2&cefstyle=20261018legacy2"></head><body>
+<div id="bg"></div>
+<div id="w">
+ <div class="hd"><div><small id="sup">Панель саппорта</small><h1 id="ttl">Жалобы</h1></div><div class="x" onclick="close_()"><i>ESC</i>Закрыть</div></div>
+ <div id="adm" style="display:none;flex:1;flex-direction:column;min-height:0">
+  <div class="tabs" id="tabs"></div>
+  <div class="bd"><div id="list"></div><div id="det"><div class="empty">Выберите обращение слева</div></div></div>
+ </div>
+ <div id="ply" style="display:none;flex:1;padding:24px 34px 30px;flex-direction:column;gap:18px">
+  <div style="color:#a4a6ad;font-size:14px;line-height:1.5">Опишите проблему как можно подробнее. Если жалоба на игрока — обязательно укажите его <b style="color:#fff">ID</b> и причину. Администрация ответит вам в чат.</div>
+  <div class="cats" id="cats"></div>
+  <textarea id="tx" maxlength="120" placeholder="Текст обращения…"></textarea>
+  <div style="display:flex;justify-content:space-between;align-items:center"><span id="ln" style="color:#8d8f96;font-size:12px">0 / 120</span><div class="btn o" style="flex:0 0 240px" onclick="sendRep()">Отправить</div></div>
+ </div>
+</div>
+<div id="toast"></div>
+<script>
+try{if(window.parent!==window&&window.parent.cef&&window.parent.__ui2on){const P=window.parent;window.cef={on:(n,f)=>P.__ui2on(n,f),emit:function(){return P.cef.emit.apply(P.cef,arguments)},set_focus:v=>P.cef.set_focus(v)};}}catch(e){}
+if(!window.cef)window.cef={on(){},emit(){console.log([].slice.call(arguments))},set_focus(){}};
+const $=i=>document.getElementById(i);const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const T=['Жалобы','Вопросы','Наводки','Новички','Убийства','Ники'];
+let L=[],cur=0,only=true,sel=-1,base=Date.now(),PT=0;
+function fit(){document.documentElement.style.setProperty('--k',Math.min(innerWidth/1500,innerHeight/840,1.4))}addEventListener('resize',fit);fit();
+function ago(s){s=Math.max(0,Math.floor(s+(Date.now()-base)/1000));if(s<60)return s+' сек. назад';if(s<3600)return Math.floor(s/60)+' мин. назад';if(s<86400)return Math.floor(s/3600)+' ч. назад';return Math.floor(s/86400)+' дн. назад'}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2500)}
+function tabs(){$('tabs').innerHTML=T.map((n,i)=>{const c=L.filter(r=>r.t==i&&!r.a).length;return `<div class="tab${i==cur?' on':''}" onclick="cur=${i};sel=-1;render()">${n}<b>${c}</b></div>`}).join('')+
+ `<div class="tg" onclick="only=!only;render()"><div class="sw${only?' on':''}"></div>Только неотвеченные</div>`;$('ttl').textContent=T[cur];}
+function render(){tabs();const R=L.filter(r=>r.t==cur&&(!only||!r.a));
+ $('list').innerHTML=R.length?R.map(r=>`<div class="it${r.i==sel?' sel':''}${r.a?' ans':''}" onclick="pick(${r.i})"><div class="t"><b>${esc(r.n)}</b><span class="lv${r.l<=2?' new':''}">${r.l} LVL</span><span class="id">ID ${r.id}</span><span class="tm">${ago(r.tm)}</span></div>
+ <p>${esc(r.x)}</p><div class="f">${r.a?`<span class="ok">Отвечено${r.ab?' • '+esc(r.ab):''}</span>`:'<span>Ожидает ответа</span>'}${r.on?'':'<span class="off">Не в сети</span>'}</div>${r.c>1?`<div class="cnt">${r.c}-е обращение</div>`:''}</div>`).join(''):'<div class="empty">Обращений нет</div>';
+ det();}
+function pick(i){sel=i;render()}
+function det(){const pa=$('ans'),pv=pa?pa.value:'',pf=pa&&document.activeElement===pa;const r=L.find(x=>x.i==sel);if(!r){$('det').innerHTML='<div class="empty">Выберите обращение слева</div>';return}
+ $('det').innerHTML=`<h3>${esc(T[r.t])} от ${esc(r.n)}</h3><div class="q">${esc(r.x)}</div>
+ <div class="meta"><div>Игрок<b>${esc(r.n)} [${r.id}]</b></div><div>Уровень<b>${r.l}</b></div><div>Отправлено<b>${ago(r.tm)}</b></div><div>Статус<b style="color:${r.a?'#3ddc84':'#ff7900'}">${r.a?'Отвечено':'Ожидает'}</b></div></div>
+ ${r.a&&r.an?`<div class="q" style="border-left:3px solid #3ddc84"><small style="color:#8d8f96">Ответ ${esc(r.ab)}:</small><br>${esc(r.an)}</div>`:''}
+ ${r.t===5&&!r.a?`<div class="row"><div class="btn o" onclick="act(${r.i},'approve')">Одобрить ник</div><div class="btn r" onclick="act(${r.i},'reject')">Отклонить</div></div>`:''}
+ <textarea id="ans" maxlength="90" placeholder="Ответ игроку…"></textarea>
+ <div class="row"><div class="btn o" onclick="ans(${r.i})">Ответить</div><div class="btn" onclick="act(${r.i},'spec')">Следить</div></div>
+ <div class="row"><div class="btn" onclick="act(${r.i},'goto')">Телепорт</div><div class="btn" onclick="act(${r.i},'stats')">Статистика</div><div class="btn r" onclick="act(${r.i},'close')">Закрыть</div></div>`;
+ const a=$('ans');a.value=pv;if(pf)a.focus();a.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();ans(r.i)}};}
+function ans(i){const r=L.find(x=>x.i===i);if(!r)return;const v=($('ans').value||'').trim().replace(/\s+/g,' ');if(!v)return toast('Введите текст ответа');cef.emit('rep:act',i+' '+r.s+' ans '+v);toast('Ответ отправлен')}
+function act(i,a){const r=L.find(x=>x.i===i);if(r)cef.emit('rep:act',i+' '+r.s+' '+a)}
+function upsert(r){const k=L.findIndex(x=>x.i==r.i);r._b=Date.now();if(k>=0)L[k]=r;else L.unshift(r);}
+const PC=[[0,'Жалоба','на игрока'],[1,'Вопрос','администрации'],[2,'Наводка','на нарушителя'],[5,'Ник','смена никнейма']];
+function cats(){$('tx').placeholder=PT===5?'Новый ник: Имя_Фамилия':'Текст обращения…';$('cats').innerHTML=PC.map(c=>`<div class="cat${PT==c[0]?' on':''}" onclick="PT=${c[0]};cats()">${c[1]}<small>${c[2]}</small></div>`).join('')}
+function sendRep(){const v=$('tx').value.trim().replace(/\s+/g,' ');if(v.length<3)return toast('Слишком короткий текст');cef.emit('rep:new',PT+' '+v)}
+$('tx').oninput=()=>$('ln').textContent=$('tx').value.length+' / 120';
+function close_(){cef.emit('ui2:close','rep')}
+addEventListener('keydown',e=>{if(e.key==='Escape'||e.keyCode===114){e.preventDefault();if(!e.repeat&&Date.now()-(window.__openAt||0)>600)close_()}});
+cef.on('rep:init',(adm,j)=>{base=Date.now();if(+adm){try{L=JSON.parse(j)||[]}catch(e){L=[]}$('adm').style.display='flex';$('ply').style.display='none';$('sup').textContent='Панель саппорта';render()}
+ else{$('adm').style.display='none';$('ply').style.display='flex';$('sup').textContent='Связь с администрацией';$('ttl').textContent='Новое обращение';cats();setTimeout(()=>$('tx').focus(),100)}});
+cef.on('rep:push',j=>{try{const r=JSON.parse(j);r.tm-=(Date.now()-base)/1000;upsert(r);render()}catch(e){}});
+cef.on('rep:sent',()=>{$('tx').value='';toast('Обращение отправлено. Ожидайте ответа в чате.');setTimeout(close_,1200)});
+cef.on('rep:toast',t=>toast(t));
+setInterval(()=>{if(L.length)render()},15000);
+cef.emit('rep:ready','1');
+</script></body></html>

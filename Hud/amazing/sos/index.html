@@ -1,0 +1,62 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
+<link rel="stylesheet" href="/lib/montserrat.css?theme=20261018legacy2&cefstyle=20261018legacy2">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:transparent;font-family:Montserrat,Arial,sans-serif;color:#fff;user-select:none}
+#bg{position:fixed;inset:0;background:rgba(5,6,9,.55);opacity:0;transition:.2s}
+#w{position:fixed;left:50%;top:50%;width:760px;max-width:94vw;height:600px;max-height:92vh;transform:translate(-50%,-46%) scale(.97);opacity:0;transition:.22s;border-radius:22px;background:linear-gradient(160deg,#16181e,#101116 60%);box-shadow:0 0 0 2px #22242b,0 30px 80px rgba(0,0,0,.6);display:flex;flex-direction:column;padding:26px 28px}
+body.on #bg{opacity:1}body.on #w{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.hd{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.ic{width:46px;height:46px;border-radius:12px;background:#e5383b;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;box-shadow:0 0 22px rgba(229,56,59,.45)}
+h1{font-size:22px;font-weight:800}h1 span{color:#ff9a1a}
+.x{margin-left:auto;width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:24px;color:#a4a6ad}.x:hover{background:rgba(255,255,255,.12);color:#fff}
+.sub{color:#8d8f96;font-size:13px;margin-bottom:16px}
+.bar{display:flex;gap:10px;margin-bottom:14px}
+.b{padding:12px 18px;border-radius:10px;font-weight:700;font-size:13px;cursor:pointer;background:rgba(255,255,255,.06);color:#e6e7ea;transition:.12s;border:0;font-family:inherit}
+.b:hover{background:rgba(255,255,255,.12)}.b.p{background:#ff9a1a;color:#1b1206}.b.p:hover{background:#ffad42}.b.r{background:#e5383b;color:#fff}.b.r:hover{background:#f04b4e}
+.b.dis{opacity:.45;pointer-events:none}
+#l{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding-right:4px}
+#l::-webkit-scrollbar{width:6px}#l::-webkit-scrollbar-thumb{background:#2a2c33;border-radius:3px}
+.it{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.04)}
+.it.v{border-color:#ff9a1a;background:rgba(255,154,26,.08)}
+.it.me{border-color:rgba(229,56,59,.5)}
+.dt{width:10px;height:10px;border-radius:50%;background:#e5383b;box-shadow:0 0 10px #e5383b;animation:pl 1.2s infinite;flex-shrink:0}
+@keyframes pl{50%{opacity:.35}}
+.t{flex:1;min-width:0}.t b{display:block;font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.t span{font-size:12px;color:#8d8f96}
+.tg{padding:4px 9px;border-radius:7px;font-size:11px;font-weight:700;background:rgba(255,255,255,.07);color:#cfd0d4;white-space:nowrap}
+.tg.o{background:rgba(255,154,26,.15);color:#ffb04a}
+.empty{color:#6f7178;text-align:center;padding:60px 0;font-size:14px}
+#toast{position:fixed;left:50%;bottom:40px;transform:translate(-50%,20px);opacity:0;transition:.2s;padding:12px 20px;border-radius:10px;background:#1d1f25;font-weight:600;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.5);border-left:4px solid #3ecf6e}
+#toast.on{opacity:1;transform:translate(-50%,0)}#toast.bad{border-left-color:#e5383b}
+.ft{color:#6f7178;font-size:11px;margin-top:12px}
+</style><link rel="stylesheet" href="/Hud/dray-u4.css?v=20261018u4-dialog-old1&theme=20261018legacy2&cefstyle=20261018legacy2"></head><body>
+<div id="bg"></div>
+<div id="w">
+ <div class="hd"><div class="ic">SOS</div><h1>Экстренные <span>вызовы</span></h1><div class="x" onclick="cl()">×</div></div>
+ <div class="sub">Активные вызовы подмоги от сотрудников государственных структур</div>
+ <div class="bar"><button class="b r" id="bc" onclick="dv('call')">Вызвать подмогу</button><button class="b" id="bx" onclick="dv('clear')">Снять метку</button><button class="b" onclick="dv('list')">Обновить</button></div>
+ <div id="l"><div class="empty">Загрузка…</div></div>
+ <div class="ft">ESC — закрыть · Вызовы автоматически исчезают через некоторое время</div>
+</div>
+<div id="toast"></div>
+<script>
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let D={cd:0,view:-1,l:[]},T0=Date.now(),tt;
+function dv(v){cef.emit('sos:do',v);}
+function cl(){cef.emit('sos:close','1');}
+function fm(s){s=Math.max(0,s|0);return (s/60|0)+':'+String(s%60).padStart(2,'0');}
+function draw(){const el=(Date.now()-T0)/1000|0;const cd=D.cd-el;const bc=$('bc');
+ if(cd>0){bc.textContent='Вызвать подмогу ('+fm(cd)+')';bc.classList.add('dis');}else{bc.textContent='Вызвать подмогу';bc.classList.remove('dis');}
+ $('bx').classList.toggle('dis',D.view<0);
+ const L=D.l.filter(r=>r[4]-el>0);
+ $('l').innerHTML=L.map(r=>{const v=r[0]===D.view,me=r[6]===1;
+  return `<div class="it${v?' v':''}${me?' me':''}"><i class="dt"></i><div class="t"><b>${esc((r[3]||'').replace(/_/g,' '))}${me?' (вы)':''}</b><span>${esc(r[1]||'Гос. структура')}${r[2]?' · '+esc(r[2]):''} · осталось ${fm(r[4]-el)}</span></div><span class="tg o">${r[5]>=1000?(r[5]/1000).toFixed(1)+' км':r[5]+' м'}</span>${me?'':`<button class="b${v?'':' p'}" onclick="dv('${v?'clear':'go '+r[0]}')">${v?'Снять':'Метка'}</button>`}</div>`}).join('')||'<div class="empty">Активных вызовов нет</div>';}
+cef.on('sos:list',j=>{try{D=JSON.parse(j)}catch(e){return}T0=Date.now();draw();});
+cef.on('sos:toast',v=>{v=String(v);const i=v.indexOf('|');const t=$('toast');t.textContent=v.slice(i+1);t.className=v.slice(0,i)==='1'?'on':'on bad';clearTimeout(tt);tt=setTimeout(()=>t.className=t.className.replace('on',''),2600);});
+setInterval(draw,1000);
+setInterval(()=>dv('list'),10000);
+addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();cl();}});
+requestAnimationFrame(()=>document.body.classList.add('on'));
+cef.emit('sos:ready','1');
+</script></body></html>

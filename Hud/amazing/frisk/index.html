@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><title>Обыск игрока</title>
+<style>
+@font-face{font-family:'PN';src:url('../css/fonts/ProximaNova-Bold.ttf')}
+@font-face{font-family:'GM';src:url('../css/fonts/Gotham Pro Medium.ttf')}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:100vw;height:100vh;overflow:hidden;background:transparent;font-family:'PN',Arial,sans-serif;user-select:none}
+.dlg{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:linear-gradient(to bottom right,#1a1a1c,#201f24);border:1px solid #444;border-radius:5px;box-shadow:0 0 20px rgba(0,0,0,.5);color:#fff;overflow:hidden;display:none}
+.dlg.on{display:block}
+.hd{padding:14px 22px 8px;display:flex;align-items:center}
+.hd::after{content:"";flex-grow:1;height:1px;background:linear-gradient(to right,rgba(255,255,255,.25),rgba(255,255,255,0));margin:6px 0 0 10px}
+.tt{font-family:'GM',Arial,sans-serif;font-size:25px;color:#e69348;text-transform:uppercase;letter-spacing:.15vh}
+.btns{display:flex;gap:9px;padding:6px 22px 20px}
+.b{flex:1;height:44px;border:0;border-radius:3px;color:#fff;font-family:'PN',Arial,sans-serif;font-size:14px;text-transform:uppercase;cursor:pointer;transition:filter .15s}
+.b:hover{filter:brightness(1.12)}.b:disabled{filter:grayscale(.7) brightness(.6);cursor:default}
+.g{background:linear-gradient(90deg,#2db84d,#5fd85a)}.bl{background:linear-gradient(90deg,#1478d6,#36a2ff)}.gr{background:#3b3b40}
+.toast{position:fixed;left:50%;bottom:9vh;transform:translateX(-50%);background:rgba(20,20,22,.92);border-left:3px solid #e69348;padding:10px 16px;border-radius:3px;font-size:14px;color:#fff;opacity:0;transition:opacity .25s;pointer-events:none;max-width:70vw}
+.toast.on{opacity:1}.toast.ok{border-color:#3ddc84}.toast.er{border-color:#ff5f4a}
+
+.dlg{width:540px}
+.ch{display:flex;padding:0 22px 6px;font-size:13px;color:#fff}.ch span:first-child{width:52%}
+.ct{padding:0 22px 12px;max-height:56vh;overflow-y:auto}.ct::-webkit-scrollbar{width:0}
+.r{display:flex;align-items:center;min-height:32px;margin-bottom:4px;padding:0 12px;background:rgba(0,0,0,.45);border-radius:2px;font-size:13.5px;cursor:pointer;transition:background .15s}
+.r:hover{background:rgba(255,255,255,.06)}
+.r .n{width:52%}.r .q{color:#e69348}
+.r.sel{background:#e69348}.r.sel .n{color:#2a1a0a}.r.sel .q{color:#2a1a0a}
+.r.cat{cursor:default;background:rgba(0,0,0,.45)}.r.cat:hover{background:rgba(0,0,0,.45)}
+.r.dis{cursor:default}.r.dis:hover{background:rgba(0,0,0,.45)}
+.r.w .n{color:#d6d6d6}
+</style><link rel="stylesheet" href="/Hud/dray-u4.css?v=20261018u4-dialog-old1&theme=20261018legacy2&cefstyle=20261018legacy2"></head><body>
+<div class="dlg" id="d"><div class="hd"><div class="tt" id="tt">Обыск игрока</div></div>
+<div class="ch"><span>Предмет</span><span>Количество</span></div>
+<div class="ct" id="l"></div>
+<div class="btns"><button class="b g" id="b1" disabled>Изъять</button><button class="b bl" id="b2" disabled>Изъять все сразу</button><button class="b gr" id="b3">Закрыть</button></div></div>
+<div class="toast" id="to"></div>
+<script>
+var SEL=-1,D=null;function $(i){return document.getElementById(i)}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function em(e,v){try{cef.emit(e,v)}catch(x){}}
+function draw(){var h='',any=0;(D.l||[]).forEach(function(x){var id=x[0],n=x[1],q=x[2],can=x[3],t=x[4];
+ if(t===1){h+='<div class="r cat"><div class="n">'+esc(n)+'</div></div>';return}
+ if(can)any=1;h+='<div class="r'+(t===2?' w':'')+(can?'':' dis')+(SEL===id&&can?' sel':'')+'" data-id="'+id+'" data-c="'+can+'"><div class="n">'+(t===2?'— ':'')+esc(n)+'</div><div class="q">'+esc(q)+'</div></div>'});
+ $('l').innerHTML=h;$('b2').disabled=!any;var ok=false;(D.l||[]).forEach(function(x){if(x[0]===SEL&&x[3])ok=true});if(!ok)SEL=-1;$('b1').disabled=SEL<0;}
+$('l').onclick=function(e){var r=e.target.closest('.r');if(!r||r.dataset.c!=='1')return;var id=+r.dataset.id;SEL=SEL===id?-1:id;draw()};
+$('b1').onclick=function(){if(SEL>=0)em('frisk:do','1 '+SEL)};
+$('b2').onclick=function(){em('frisk:do','2 0')};
+function cls(){$('d').classList.remove('on');SEL=-1;em('frisk:close','1')}
+$('b3').onclick=cls;window.addEventListener('keydown',function(e){if(e.key==='Escape')cls()});
+if(typeof cef!=='undefined'){
+ cef.on('frisk:init',function(j){try{D=JSON.parse(j)}catch(e){return}$('tt').textContent='Обыск игрока '+(D.n||'');$('d').classList.add('on');draw()});
+ em('frisk:ready','1');
+}else{D={n:'Test_Player',l:[[1,'Зеленый чай','0 гр.',0,0],[2,'Мятная пудра','0 гр.',0,0],[3,'Патроны','0 шт.',0,0],[4,'Материалы','0 ед.',0,0],[0,'Оружие','',0,1],[124,'Пистолет ТТ','57 пт.',1,2],[105,'АК-47','60 пт.',1,2]]};$('d').classList.add('on');draw()}
+function fit(){$('d').style.transform='translate(-50%,-50%) scale('+Math.max(.8,innerHeight/800).toFixed(3)+')'}fit();addEventListener('resize',fit);
+</script></body></html>

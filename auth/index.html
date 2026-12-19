@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<script src="/Hud/dray-close.js?v=2"></script>
+  <meta charset="utf-8">
+  <title>WMAZING Online — Авторизация</title>
+  <link rel="stylesheet" href="auth.css?v=1">
+</head>
+<body>
+  <div class="auth-bg"></div>
+
+  <main class="auth" id="auth">
+    <img class="auth__logo" src="/Hud/assets/images/logo.png?v=dray1" alt="DRAY online" onerror="this.style.display='none'">
+
+    <section class="auth__card">
+      <header class="auth__head">
+        <div class="auth__title" id="title">Авторизация</div>
+        <div class="auth__subtitle" id="subtitle">Подключение к серверу…</div>
+      </header>
+
+      <div class="auth__nick">
+        <span class="auth__nick-label">Аккаунт</span>
+        <span class="auth__nick-value" id="nick">—</span>
+      </div>
+
+      <!-- Вход -->
+      <form class="auth__form" id="formLogin" autocomplete="off" hidden>
+        <label class="field">
+          <span class="field__label">Пароль</span>
+          <span class="field__box">
+            <input class="field__input" id="loginPass" type="password" maxlength="32" placeholder="Введите пароль" spellcheck="false">
+            <button type="button" class="field__eye" data-eye="loginPass" title="Показать пароль"></button>
+          </span>
+        </label>
+        <div class="auth__attempts" id="attempts"></div>
+        <button class="btn btn--primary" type="submit" id="btnLogin">Войти</button>
+      </form>
+
+      <!-- Регистрация -->
+      <form class="auth__form" id="formReg" autocomplete="off" hidden>
+        <label class="field">
+          <span class="field__label">Пароль</span>
+          <span class="field__box">
+            <input class="field__input" id="regPass" type="password" maxlength="15" placeholder="6–15 символов: латиница и цифры" spellcheck="false">
+            <button type="button" class="field__eye" data-eye="regPass" title="Показать пароль"></button>
+          </span>
+        </label>
+        <label class="field">
+          <span class="field__label">Повторите пароль</span>
+          <span class="field__box">
+            <input class="field__input" id="regPass2" type="password" maxlength="15" placeholder="Ещё раз" spellcheck="false">
+          </span>
+        </label>
+
+        <div class="field">
+          <span class="field__label">Пол персонажа</span>
+          <div class="sex" id="sex">
+            <button type="button" class="sex__btn is-active" data-sex="1">Мужской</button>
+            <button type="button" class="sex__btn" data-sex="0">Женский</button>
+          </div>
+        </div>
+
+        <label class="field">
+          <span class="field__label">Промокод <i>(необязательно)</i></span>
+          <span class="field__box">
+            <input class="field__input" id="regPromo" type="text" maxlength="32" placeholder="Если пригласил друг или ютубер" spellcheck="false">
+          </span>
+        </label>
+
+        <label class="check">
+          <input type="checkbox" id="regRules">
+          <span class="check__box"></span>
+          <span>Я согласен с правилами сервера</span>
+        </label>
+
+        <button class="btn btn--primary" type="submit" id="btnReg">Зарегистрироваться</button>
+      </form>
+
+      <div class="auth__msg" id="msg"></div>
+
+      <footer class="auth__foot">
+        <button class="btn btn--ghost" type="button" id="btnQuit">Выйти из игры</button>
+      </footer>
+    </section>
+  </main>
+
+  <script src="auth.ready-20261024p1.js?v=20261024-ready1"></script>
+</body>
+</html>

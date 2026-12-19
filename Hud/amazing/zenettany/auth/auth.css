@@ -1,0 +1,370 @@
+* { box-sizing: border-box; margin: 0; padding: 0; outline: none; font-family: 'Montserrat', sans-serif; user-select: none;}
+#amz-portal {
+    display: none;
+    width: 100vw; height: 100vh;
+    background: url('images/background.png') no-repeat center center / cover;
+    overflow: hidden;
+}
+
+.amz-left-features {
+    position: absolute; left: 20px; top: 50%;
+    transform: translateY(-50%); display: flex; flex-direction: column; gap: 10px; z-index: 10;
+}
+.amz-feature-card { display: flex; align-items: center; gap: 12px; padding: 6px; }
+.amz-f-icon {
+    width: 42px; height: 42px; border-radius: 10px; display: flex;
+    align-items: center; justify-content: center; box-shadow: 0 4px 15px rgba(0,0,0,0.3); flex-shrink: 0;
+}
+.amz-f-icon img { width: 20px; height: 20px; filter: brightness(0) invert(1); }
+.amz-f-text { display: flex; flex-direction: column; text-shadow: 0 2px 4px rgba(0,0,0,0.8); }
+.amz-f-title { color: #fff; font-size: 13px; font-weight: 800; line-height: 1.2; }
+.amz-f-sub { color: rgba(255,255,255,0.75); font-size: 11px; font-weight: 600; margin-top: 2px; }
+
+.amz-full-screen { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.5); }
+.amz-box-main {
+    width: 440px; background: #EBEBEB; border-radius: 12px; overflow: hidden;
+    box-shadow: 0 50px 100px rgba(0,0,0,0.8); position: relative;
+}
+
+.amz-tabs-v4 { display: flex; height: 70px; cursor: pointer; }
+.amz-t-btn { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; transition: background 0.3s; }
+.amz-t-active { background: #4CAF50; }
+.amz-t-dark { background: #323232; opacity: 0.9; }
+.amz-t-txt { font-size: 13px; font-weight: 900; letter-spacing: 0.5px; }
+.amz-t-sub { font-size: 9px; opacity: 0.6; font-weight: 600; margin-top: 2px; }
+
+.amz-inner-v4 {
+    padding: 25px 40px 35px 40px; display: flex; flex-direction: column; align-items: center;
+    position: relative; overflow: hidden;
+}
+
+.amz-vector-bg {
+    position: absolute; top: 0; left: 0; width: 150px; height: 150px;
+    background-repeat: no-repeat; background-size: contain; opacity: 0.12; pointer-events: none;
+}
+
+.amz-logo-v4 { width: 150px; margin-bottom: 60px; z-index: 2; }
+.amz-title-v4 { font-size: 19px; font-weight: 900; color: #1a1a1a; margin-bottom: 12px; text-transform: uppercase; z-index: 2; }
+.amz-status-bar { display: flex; gap: 10px; margin-bottom: 15px; z-index: 2; }
+.amz-badge-v4 {
+    padding: 5px 12px; border-radius: 5px; color: #fff; font-size: 11px; font-weight: 900;
+    text-transform: uppercase; box-shadow: 0 4px 8px rgba(0,0,0,0.2), inset 0 1px 2px rgba(255,255,255,0.4);
+    text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+}
+.amz-badge-none { background: #555; }
+.amz-badge-usr { background: #333740; font-family: 'Consolas', monospace; }
+
+.amz-form-v4 { width: 100%; display: flex; flex-direction: column; z-index: 2; }
+.amz-input-v4 { width: 100%; position: relative; margin-bottom: 12px; }
+.amz-field-v4 {
+    width: 100%; padding: 14px 45px; background: #fff; border: 1px solid rgba(0,0,0,0.1);
+    border-radius: 9px; font-size: 14px; font-weight: 700; color: #333; transition: border-color 0.2s;
+}
+.amz-field-v4::placeholder { color: #aaa; }
+.amz-field-v4.error { border-color: #F44336; background: #FFF5F5; }
+
+.amz-error-text {
+    font-size: 10px; font-weight: 800; color: #F44336; margin-top: -8px; margin-bottom: 8px;
+    padding-left: 4px; animation: fadeIn 0.2s ease-in-out;
+}
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: translateY(0); } }
+
+.amz-icon-v4 {
+    position: absolute; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; background-size: contain; opacity: 0.35;
+}
+.amz-ic-lock { left: 18px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23000' viewBox='0 0 24 24'%3E%3Cpath d='M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zM9 8V6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9z'/%3E%3C/svg%3E"); }
+.amz-ic-gift { left: 18px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23000' viewBox='0 0 24 24'%3E%3Cpath d='M20 6h-2.18c.11-.31.18-.65.18-1 0-1.66-1.34-3-3-3-1.05 0-1.96.54-2.5 1.35l-.5.67-.5-.68C10.96 2.54 10.05 2 9 2 7.34 2 6 3.34 6 5c0 .35.07.69.18 1H4c-1.1 0-1.99.9-1.99 2L2 19c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-5-2c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zM9 4c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm11 15H4v-2h16v2zm0-5H4V8h5.08L7 10.33 8.66 11.5 12 8.7l3.34 2.8L17 10.33 14.92 8H20v6z'/%3E%3C/svg%3E"); }
+.amz-ic-eye { right: 18px; cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23000' viewBox='0 0 24 24'%3E%3Cpath d='M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z'/%3E%3C/svg%3E"); }
+
+.amz-lang-badge {
+    position: absolute; right: 48px; top: 50%; transform: translateY(-50%);
+    background: #333; color: #fff; font-size: 9px; font-weight: 900;
+    padding: 3px 6px; border-radius: 4px; cursor: pointer; user-select: none;
+    transition: background 0.2s;
+}
+.amz-lang-badge:hover { background: #555; }
+
+.amz-skin-selector {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 15px;
+    width: 100%;
+}
+.amz-skin-card {
+    width: 90px;
+    height: 120px;
+    background: #fff;
+    border: 2px solid rgba(0,0,0,0.1);
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    overflow: hidden;
+}
+.amz-skin-card img {
+    max-height: 100%;
+    object-fit: contain;
+}
+.amz-skin-card:hover {
+    border-color: rgba(244,67,54,0.5);
+}
+.amz-skin-card.active {
+    border-color: #F44336;
+    background: #FFF5F5;
+    box-shadow: 0 4px 10px rgba(244,67,54,0.2);
+}
+
+.amz-promo-desc {
+    font-size: 11px; color: #666; text-align: center; margin-bottom: 12px; font-weight: 600; line-height: 1.4;
+}
+.amz-terms-box {
+    width: 100%; height: 105px; background: #fff; border: 1px solid rgba(0,0,0,0.1);
+    border-radius: 9px; padding: 12px; font-size: 11px; font-weight: 600; color: #555;
+    overflow-y: auto; margin-bottom: 10px; line-height: 1.4;
+}
+.amz-terms-box::-webkit-scrollbar { width: 5px; }
+.amz-terms-box::-webkit-scrollbar-thumb { background: #ccc; border-radius: 10px; }
+
+.amz-checkboxes { display: flex; flex-direction: column; gap: 7px; margin-bottom: 12px; width: 100%; }
+.amz-checkbox-label { display: flex; align-items: center; gap: 8px; font-size: 10px; font-weight: 700; color: #444; cursor: pointer; }
+.amz-checkbox-label input { width: 14px; height: 14px; accent-color: #FF5722; cursor: pointer; }
+
+.amz-btn-v4 {
+    width: 100%; padding: 15px; background: linear-gradient(to right, #FF5722, #F44336);
+    border: none; border-radius: 9px; color: #fff; font-weight: 900; text-transform: uppercase;
+    letter-spacing: 1.5px; box-shadow: 0 5px 20px rgba(244,67,54,0.4); cursor: pointer; transition: filter 0.2s, opacity 0.2s;
+}
+.amz-btn-v4:hover { filter: brightness(1.05); }
+.amz-btn-v4:disabled { opacity: 0.5; cursor: not-allowed; filter: none; }
+
+.amz-btn-back {
+    background: rgba(0,0,0,0.05); border: 1px solid rgba(0,0,0,0.08); border-radius: 9px;
+    color: #666; margin-top: 8px; padding: 12px; font-weight: 700; font-size: 12px;
+    cursor: pointer; width: 100%; transition: background 0.2s, color 0.2s;
+}
+.amz-btn-back:hover { background: rgba(0,0,0,0.08); color: #111; }
+
+.amz-btn-lost {
+    background: rgba(0,0,0,0.05); border: 1px solid rgba(0,0,0,0.08); border-radius: 9px;
+    color: #666; margin-top: 60px; padding: 12px; font-weight: 700; font-size: 12px;
+    cursor: pointer; width: 100%; transition: background 0.2s, color 0.2s;
+}
+.amz-btn-lost:hover { background: rgba(0,0,0,0.08); color: #111; }
+
+
+#amz-portal.skin-step-active,
+#amz-portal.skin-step-active .amz-full-screen,
+#amz-portal.skin-step-active .amz-overlay,
+#amz-portal.skin-step-active .amz-bg-blur {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+}
+
+#amz-portal.skin-step-active .amz-box-main,
+.amz-box-main.skin-box-mode {
+    margin-left: auto !important;
+    margin-right: 60px !important;
+    width: 320px !important;
+    height: auto !important;
+    min-height: initial !important;
+    max-height: initial !important;
+    background: #e5e5e5 !important;
+    border-radius: 16px !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25) !important;
+    overflow: hidden !important;
+    padding: 0 !important;
+}
+
+#amz-portal.skin-step-active .amz-inner-v4 {
+    padding: 20px !important;
+    height: auto !important;
+    display: block !important;
+}
+
+.amz-skin-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.amz-skin-wrapper .amz-logo-v4 {
+    margin-bottom: 8px;
+    width: 100%;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    text-align: center;
+}
+
+.amz-skin-wrapper .amz-logo-v4 img {
+    height: 26px;
+    width: auto;
+    object-fit: contain;
+    margin: 0 auto !important;
+    display: block !important;
+}
+
+.amz-skin-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: #1a1a1a;
+    margin-bottom: 14px;
+    text-align: center;
+}
+
+.amz-skin-wrapper .amz-gender-toggle {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+    margin-bottom: 12px;
+}
+
+.amz-skin-wrapper .amz-g-btn {
+    flex: 1;
+    padding: 10px 0;
+    border: none !important;
+    border-radius: 8px !important;
+    background: #ffffff !important;
+    color: #333333 !important;
+    font-weight: 700 !important;
+    font-size: 13px !important;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05) !important;
+    transition: all 0.2s ease;
+}
+
+.amz-skin-wrapper .amz-g-btn.active {
+    background: #388e3c !important;
+    color: #ffffff !important;
+}
+
+.amz-skin-slider-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    background: #ffffff;
+    border-radius: 10px;
+    margin-bottom: 14px;
+    height: 180px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.amz-skin-img-wrapper {
+    flex: 1;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+}
+
+.amz-skin-img-wrapper img {
+    max-height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+.amz-arrow-btn {
+    width: 36px;
+    height: 100%;
+    background: #ffffff !important;
+    border: none !important;
+    font-size: 16px !important;
+    font-weight: 800 !important;
+    color: #555555 !important;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.amz-arrow-btn:hover {
+    background: #388e3c !important;
+    color: #ffffff !important;
+}
+
+.amz-skin-btn-submit {
+    width: 100% !important;
+    background: linear-gradient(to right, #FF5722, #F44336) !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 8px !important;
+    padding: 12px 0 !important;
+    font-weight: 800 !important;
+    font-size: 12px !important;
+    letter-spacing: 0.5px !important;
+    text-transform: uppercase !important;
+    cursor: pointer !important;
+    box-shadow: 0 4px 12px rgba(244, 67, 54, 0.35) !important;
+    margin-bottom: 8px !important;
+    display: block !important;
+}
+
+.amz-skin-btn-submit:hover {
+    opacity: 0.95;
+    box-shadow: 0 6px 15px rgba(244, 67, 54, 0.5) !important;
+}
+
+.amz-skin-btn-back {
+    width: 100% !important;
+    background: #dcdcdc !important;
+    color: #555555 !important;
+    border: none !important;
+    border-radius: 8px !important;
+    padding: 10px 0 !important;
+    font-weight: 700 !important;
+    font-size: 12px !important;
+    cursor: pointer !important;
+    display: block !important;
+}
+
+.amz-skin-btn-back:hover {
+    background: #d0d0d0 !important;
+    color: #222222 !important;
+}
+
+@media screen and (max-height: 720px) {
+    #amz-portal.skin-step-active .amz-box-main {
+        width: 280px !important;
+        margin-right: 30px !important;
+    }
+    #amz-portal.skin-step-active .amz-inner-v4 {
+        padding: 14px !important;
+    }
+    .amz-skin-slider-box {
+        height: 140px;
+    }
+    .amz-skin-title {
+        font-size: 13px;
+        margin-bottom: 10px;
+    }
+}
+
+.skin-step-active .amz-logo-v4,
+.skin-box-mode .amz-logo-v4 {
+    display: none !important;
+}
+
+.amz-skin-logo-top {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.amz-skin-logo-top img {
+    width: 200px;
+    height: auto;
+    object-fit: contain;
+    user-select: none;
+    pointer-events: none;
+}

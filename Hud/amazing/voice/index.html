@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>Голосовой чат</title>
+<link rel="stylesheet" href="/lib/montserrat.css?theme=20261018legacy2&cefstyle=20261018legacy2">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:transparent;font-family:Montserrat,Arial,sans-serif;color:#fff;user-select:none}
+#bg{position:fixed;inset:0;background:linear-gradient(90deg,rgba(6,7,10,.7),rgba(6,7,10,.25) 55%,rgba(6,7,10,0))}
+#w{position:fixed;left:40px;top:50%;width:640px;transform:translateY(-50%) scale(var(--k,1));transform-origin:left center;background:linear-gradient(160deg,#1b1c22,#131418);border-radius:18px;border:1px solid rgba(255,255,255,.06);box-shadow:0 30px 90px rgba(0,0,0,.6);padding:26px 28px}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px}
+.hd small{display:block;color:#ff9a1a;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin-bottom:6px}
+.hd h1{font-size:26px;font-weight:900;text-transform:uppercase}
+.x{display:flex;align-items:center;gap:10px;color:#8d8f96;font-size:13px;font-weight:700;cursor:pointer}
+.x i{font-style:normal;background:#fff;color:#111;border-radius:5px;padding:3px 7px;font-size:11px;font-weight:900}
+.st{display:flex;gap:10px;margin-bottom:18px}
+.st div{flex:1;background:rgba(255,255,255,.04);border-radius:12px;padding:14px 16px;font-size:12px;color:#8d8f96}
+.st b{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:15px;color:#fff}
+.st b i{width:10px;height:10px;border-radius:50%;background:#ff5d6c}.st b i.ok{background:#3ddc84;box-shadow:0 0 10px #3ddc84}
+.ch{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.05);border-radius:12px;padding:10px 14px;margin-bottom:8px;transition:.15s}
+.ch.talk{border-color:#3ddc84;background:rgba(61,220,132,.08)}
+.ch.na{opacity:.45}
+.ic{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:rgba(255,154,26,.14)}
+.ic svg{width:22px;height:22px;stroke:#ff9a1a;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nm{flex:1;min-width:0}.nm b{font-size:15px}.nm p{color:#8d8f96;font-size:12px;margin-top:3px}
+.key{cursor:pointer;transition:.15s}.key:hover{border-color:#ff9a1a;color:#ff9a1a}.key.wait{border-color:#ff9a1a;color:#ff9a1a;animation:kb 1s infinite}@keyframes kb{50%{opacity:.4}}
+.key{min-width:44px;padding:0 10px;height:36px;border-radius:9px;border:1px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px}
+.sw{width:50px;height:28px;border-radius:14px;background:rgba(255,255,255,.12);position:relative;cursor:pointer;transition:.15s;flex:0 0 50px}
+.sw:after{content:"";position:absolute;left:4px;top:4px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.15s}
+.sw.on{background:#3ddc84}.sw.on:after{left:26px}.sw.fix{opacity:.5;cursor:default}
+.note{color:#8d8f96;font-size:12px;line-height:1.5;margin-top:12px}
+.note b{color:#fff}
+.st div.mic{flex:1.6;position:relative;cursor:pointer;transition:.15s;border:1px solid transparent}.st div.mic:hover{border-color:rgba(255,154,26,.5)}
+.st div.mic b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:18px}.st div.mic b:after{content:"";position:absolute;right:16px;bottom:19px;border:5px solid transparent;border-top-color:#8d8f96}
+.st div.mic.dis{cursor:default}.st div.mic.dis:hover{border-color:transparent}.st div.mic.dis b:after{display:none}
+#ml{position:absolute;left:0;right:0;top:calc(100% + 6px);background:#202128;border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:6px;z-index:20;display:none;box-shadow:0 18px 40px rgba(0,0,0,.55);max-height:240px;overflow:auto}
+#ml.on{display:block}#ml p{padding:10px 12px;border-radius:8px;color:#fff;font-size:13px;font-weight:600;cursor:pointer;display:flex;gap:10px;align-items:center}
+#ml p:hover{background:rgba(255,154,26,.14)}#ml p.cur{color:#ff9a1a}#ml p.cur:before{content:"";width:7px;height:7px;border-radius:50%;background:#ff9a1a;flex:0 0 7px}
+h2{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#ff9a1a;margin:16px 0 10px;display:flex;justify-content:space-between;align-items:center}h2 span{color:#8d8f96;letter-spacing:0;text-transform:none;font-weight:600}
+#pl2{max-height:236px;overflow:auto;padding-right:4px}#pl2::-webkit-scrollbar{width:5px}#pl2::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15);border-radius:3px}
+.pv{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.035);border-radius:10px;padding:9px 12px;margin-bottom:6px}
+.pv .pn{width:190px;font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pv .pn s{text-decoration:none;color:#8d8f96;font-weight:600;font-size:12px;margin-left:4px}
+.pv input{flex:1;-webkit-appearance:none;height:6px;border-radius:3px;background:linear-gradient(90deg,#ff9a1a var(--p,50%),rgba(255,255,255,.12) var(--p,50%));outline:none;cursor:pointer}
+.pv input::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(255,154,26,.35)}
+.pv em{font-style:normal;width:46px;text-align:right;font-weight:800;font-size:13px}.pv em.m{color:#ff5d6c}
+.pv .mu{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;background:rgba(255,255,255,.06)}.pv .mu:hover{background:rgba(255,93,108,.2)}
+.pv .mu svg{width:16px;height:16px;stroke:#c9ccd3;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#near{position:fixed;left:calc(40px + 640px*var(--k,1) + 18px);top:50%;transform:translateY(-50%) scale(var(--k,1));transform-origin:left center;width:230px;max-height:70vh;overflow:hidden;background:rgba(18,19,23,.78);border-radius:16px;padding:12px 12px 8px;box-shadow:0 18px 50px rgba(0,0,0,.45);font-family:inherit}
+#near .nh{display:flex;align-items:center;gap:8px;color:#a9acb4;font-weight:800;font-size:12px;letter-spacing:1.5px;margin:0 2px 8px}
+#near .nh i{width:22px;height:22px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}
+#near .nh svg{width:13px;height:13px;fill:#1b1c22;stroke:#1b1c22;stroke-width:1.6;stroke-linecap:round}
+#near .nr{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 2px;cursor:pointer;border-radius:8px}
+#near .nr:hover{background:rgba(255,255,255,.05)}
+#near .nr b{color:#fff;font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#near .nr.mu b{color:#8d8f96;text-decoration:line-through}
+#near .nr span{flex:none;background:#ffd21f;color:#17181c;font-weight:900;font-size:12.5px;border-radius:999px;padding:2px 9px;min-width:22px;text-align:center}
+#near .ne{color:#8d8f96;font-size:12px;padding:4px 2px 6px}
+.pv.hl{box-shadow:0 0 0 2px #ffd21f inset}
+.emp{color:#8d8f96;font-size:12.5px;padding:12px;background:rgba(255,255,255,.025);border-radius:10px}
+#restartVoice{width:100%;min-height:44px;border:1px solid #ffffff26;border-radius:8px;background:#303744;color:#fff;font:700 14px Arial,sans-serif;margin-top:12px;cursor:pointer}#restartVoice:disabled{opacity:.6;cursor:wait}#voiceResult{min-height:20px;color:#c3cbd8;font-size:14px;margin-top:8px}#w{max-height:94vh;overflow-y:auto}input:focus-visible,button:focus-visible{outline:2px solid #5e9fe8;outline-offset:2px}
+#voiceMaster{min-width:0}#voiceMasterValue{white-space:nowrap}
+@media(max-width:650px){.ch .nm b{display:block;font-size:14px;overflow-wrap:anywhere}.ch .nm p{overflow-wrap:anywhere}#near{display:none}#w{left:16px;top:16px;width:calc(100% - 32px);max-height:calc(100vh - 32px);transform:none;padding:20px;overflow-y:auto}.hd h1{font-size:22px}.hd{gap:12px}.ch{gap:10px;padding:10px}.pv{flex-wrap:wrap}.pv .pn{min-width:100%;margin-bottom:4px}.pv input{flex:1;width:auto;min-width:0}.st{flex-direction:column}.pn{font-size:14px}}
+</style><link rel="stylesheet" href="/Hud/dray-u4.css?v=20261018u4-dialog-old1&theme=20261018legacy2&cefstyle=20261018legacy2"></head><body>
+<div id="bg"></div>
+<div id="w">
+ <div class="hd"><div><small>Настройки</small><h1>Голосовой чат</h1></div><div class="x" onclick="close_()"><i>F2</i>Закрыть</div></div>
+ <div class="st"><div>Плагин SampVoice<b id="pl"><i></i>Проверка…</b></div><div class="mic dis" id="mbox" onclick="mtog(event)">Микрофон<b id="mc"><i></i>—</b><div id="ml"></div></div></div>
+ <div class="pv" style="margin-top:8px"><div class="pn">Громкость микрофона</div><input type="range" min="0" max="300" step="5" value="100" id="mgv"><em id="mge">100%</em></div>
+ <div class="pv"><div class="pn">Громкость войс-чата</div><input aria-label="Громкость голосового чата" type="range" min="0" max="200" step="1" value="100" id="voiceMaster"><em id="voiceMasterValue">100%</em></div>
+ <div class="pv"><div class="pn">Аудиосистемы и муз. центры</div><input aria-label="Громкость аудиосистем" type="range" min="0" max="100" step="1" value="100" id="audioMaster"><em id="audioMasterValue">100%</em></div>
+ <div class="pv"><div class="pn">Сирены и крякалки</div><input aria-label="Громкость сирен" type="range" min="0" max="100" step="1" value="100" id="sirenMaster"><em id="sirenMasterValue">100%</em></div>
+ <div class="note">Громкость аудиосистем меняется только для вас. Громкость самого источника — в /music.</div>
+ <div id="chs"></div>
+ <h2>Громкость игроков <span id="pcnt"></span></h2>
+ <div id="pl2"><div class="emp">Рядом никого нет</div></div>
+ <button type="button" id="restartVoice" onclick="restartVoice()">Перезапустить голосовой чат</button><p id="voiceResult" role="status"></p>
+ <div class="note">Удерживайте клавишу канала, чтобы говорить. Нажмите на клавишу справа, чтобы назначить другую (также в ESC → Настройки → Клавиши). Переключатель справа — <b>слушать канал</b> или нет. Громкость игрока (0–200%) применяется к каналу «Рядом» и запоминается.<br>Если плагин не найден — перезапустите игру: голосовой чат установится вместе с обновлением DrayUI.</div>
+</div>
+<div id="near"><div class="nh"><i><svg viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none"/></svg></i>РЯДОМ</div><div id="nl"><div class="ne">Рядом никого нет</div></div></div>
+<script>
+try{if(window.parent!==window&&window.parent.cef&&window.parent.__ui2on){const P=window.parent;window.cef={on:(n,f)=>P.__ui2on(n,f),emit:function(){return P.cef.emit.apply(P.cef,arguments)},set_focus:v=>P.cef.set_focus(v)};}}catch(e){}
+if(!window.cef)window.cef={on(){},emit(){console.log([].slice.call(arguments))}};
+const $=i=>document.getElementById(i);const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+function fit(){document.documentElement.style.setProperty('--k',Math.min(innerWidth/1100,innerHeight/900,1.4))}addEventListener('resize',fit);fit();
+const IC=['<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>','<path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/>','<path d="M3 11l9-7 9 7v10H3z"/><path d="M9 21v-6h6v6"/>','<path d="M3 18h18l-2-11-5 5-2-7-2 7-5-5z"/>'];
+let D=null;
+function render(){if(!D)return;$('pl').innerHTML=`<i class="${D.plugin?'ok':''}"></i>${D.plugin?'Подключён':'Не найден'}`;micDraw();
+ $('chs').innerHTML=D.ch.map((c,i)=>`<div class="ch${D.talk==i+1?' talk':''}${c.av?'':' na'}"><div class="ic"><svg viewBox="0 0 24 24">${IC[i]}</svg></div><div class="nm"><b>${esc(c.n)}</b><p>${esc(c.d)}</p></div><div class="key${RB===i?' wait':''}" title="Нажмите, чтобы сменить клавишу" onclick="rb(${i})">${RB===i?'...':esc(c.key)}</div>
+ <div class="sw${c.on?' on':''}${c.fix||!c.av?' fix':''}" onclick="${c.fix||!c.av?'':`cef.emit('voice:toggle','${i}')`}"></div></div>`).join('');}
+let RB=-1;const BAN=[27,13,113,114,8,9];
+function lab(e){const k=e.keyCode;if((k>=48&&k<=57)||(k>=65&&k<=90))return String.fromCharCode(k);if(k>=112&&k<=123)return'F'+(k-111);if(k>=96&&k<=105)return'NUM'+(k-96);
+ return({16:e.location===2?'RSHIFT':'LSHIFT',17:e.location===2?'RCTRL':'LCTRL',18:e.location===2?'RALT':'LALT',20:'CAPS',32:'SPACE',192:'~',37:'LEFT',38:'UP',39:'RIGHT',40:'DOWN'})[k]||('#'+k)}
+function vk(e){const k=e.keyCode;if(k===16)return e.location===2?0xA1:0xA0;if(k===17)return e.location===2?0xA3:0xA2;if(k===18)return e.location===2?0xA5:0xA4;return k}
+function rb(i){if(!D)return;RB=RB===i?-1:i;render()}
+function close_(){cef.emit('ui2:close','voice')}
+addEventListener('keydown',e=>{
+ if(RB>=0){e.preventDefault();if(e.keyCode===27){RB=-1;render();return}if(BAN.includes(e.keyCode))return;
+  const v=vk(e),l=lab(e),kc=(D.kc||[88,90,85,74]).slice();const dup=kc.indexOf(v);if(dup>=0&&dup!==RB){kc[dup]=kc[RB];}
+  kc[RB]=v;try{localStorage.setItem('dray:bind:voice:'+D.ch[RB].n,l);localStorage.setItem('dray:vk:voice:'+D.ch[RB].n,String(v));
+   if(dup>=0&&dup!==RB){localStorage.setItem('dray:bind:voice:'+D.ch[dup].n,D.ch[RB].key);localStorage.setItem('dray:vk:voice:'+D.ch[dup].n,String(kc[dup]));}}catch(x){}
+  RB=-1;cef.emit('voice:keys',kc.join(','));return}
+ if(e.key==='Escape'||e.keyCode===113){e.preventDefault();if(!e.repeat&&Date.now()-(window.__openAt||0)>600)close_()}});
+let MIC=null,NEAR=[];
+function micDraw(){const ok=D&&D.plugin,has=MIC&&MIC.list&&MIC.list.length;
+ const nm=has&&MIC.cur>=0&&MIC.cur<MIC.list.length?MIC.list[MIC.cur]:(ok?(D.micro?'Найден':'Не найден'):'—');
+ $('mc').innerHTML=`<i class="${ok&&D.micro?'ok':''}"></i>${esc(nm)}`;$('mbox').classList.toggle('dis',!has);
+ $('ml').innerHTML=has?MIC.list.map((n,i)=>`<p class="${i==MIC.cur?'cur':''}" onclick="mset(event,${i})">${esc(n)}</p>`).join(''):'';}
+function mtog(e){if(!MIC||!MIC.list||!MIC.list.length)return;if(e.target.closest('#ml'))return;$('ml').classList.toggle('on')}
+function mset(e,i){e.stopPropagation();$('ml').classList.remove('on');if(!MIC||i==MIC.cur)return;MIC.cur=i;micDraw();cef.emit('dray:mic:set',String(i))}
+addEventListener('mousedown',e=>{if(!e.target.closest('#mbox'))$('ml').classList.remove('on')});
+function vget(n){try{const v=localStorage.getItem('dray:vol:'+n);if(v!==null)return Math.max(0,Math.min(200,+v||0))}catch(e){}return 100}
+function ndraw(){const g=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');$('nl').innerHTML=NEAR.length?NEAR.map(p=>`<div class="nr${vget(p[1])==0?' mu':''}" onclick="nfocus(${p[0]})"><b>${esc(p[1])}</b><span>${g(p[0])}</span></div>`).join(''):'<div class="ne">Рядом никого нет</div>'}
+function nfocus(id){const r=[...document.querySelectorAll('#pl2 .pv')].find(e=>e.dataset.id==id);document.querySelectorAll('#pl2 .pv.hl').forEach(e=>e.classList.remove('hl'));if(r){r.classList.add('hl');r.scrollIntoView({block:'nearest'})}}
+function vdraw(){ndraw();$('pcnt').textContent=NEAR.length?NEAR.length+' рядом':'';
+ $('pl2').innerHTML=NEAR.length?NEAR.map(p=>{const v=vget(p[1]);return `<div class="pv" data-id="${p[0]}"><div class="pn">${esc(p[1].replace(/_/g,' '))}<s>[${p[0]}]</s></div>
+ <input type="range" min="0" max="200" step="5" value="${v}" style="--p:${v/2}%" oninput="vset(this,${p[0]},'${esc(p[1])}')"><em class="${v==0?'m':''}">${v}%</em>
+ <div class="mu" title="${v?'Заглушить':'Вернуть 100%'}" onclick="vmute(${p[0]},'${esc(p[1])}')"><svg viewBox="0 0 24 24">${v?'<path d="M11 5 6 9H2v6h4l5 4z"/><path d="m23 9-6 6M17 9l6 6"/>':'<path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/>'}</svg></div></div>`}).join(''):'<div class="emp">Рядом никого нет</div>'}
+function vsave(id,n,v){try{localStorage.setItem('dray:vol:'+n,String(v))}catch(e){}
+ try{if(window.parent!==window&&window.parent.__drVolApply){window.parent.__drVolApply(String(id),n);return}}catch(e){}cef.emit('dray:vcvol',id+'|'+v)}
+function vset(el,id,n){const v=+el.value;el.style.setProperty('--p',v/2+'%');const em=el.nextElementSibling;em.textContent=v+'%';em.classList.toggle('m',v==0);vsave(id,n,v)}
+function vmute(id,n){vsave(id,n,vget(n)?0:100);vdraw()}
+cef.on('voice:mics',j=>{try{MIC=JSON.parse(j)}catch(e){MIC=null}micDraw();if(MIC&&MIC.gain!=null)mgShow(MIC.gain)});
+function mgShow(v){v=+v||0;const e=$('mgv');e.value=v;e.style.setProperty('--p',(v/3)+'%');$('mge').textContent=v+'%'}
+mgShow(100);$('mgv').addEventListener('input',e=>mgShow(e.target.value));$('mgv').addEventListener('change',e=>cef.emit('dray:micgain',String(e.target.value)));
+cef.on('voice:near',j=>{try{NEAR=JSON.parse(j)||[]}catch(e){NEAR=[]}vdraw()});
+cef.on('voice:data',j=>{try{D=JSON.parse(j)}catch(e){}render()});
+cef.on('voice:talk',ch=>{if(D){D.talk=Math.max(0,parseInt(ch)||0);render()}});
+function masterShow(v){v=Math.max(0,Math.min(200,Number(v)||0));$('voiceMaster').value=v;$('voiceMaster').style.setProperty('--p',(v/2)+'%');$('voiceMasterValue').textContent=v+'%'}
+try{masterShow(localStorage.getItem('dray:voiceVolume')===null?100:localStorage.getItem('dray:voiceVolume'))}catch(e){masterShow(100)}
+$('voiceMaster').addEventListener('input',e=>{masterShow(e.target.value);try{localStorage.setItem('dray:voiceVolume',e.target.value)}catch(x){}cef.emit('cef:esc:changeSetting','voiceVolume',String(e.target.value))});
+function soundShow(id,v){v=Number(v);v=Number.isFinite(v)?Math.max(0,Math.min(100,v)):100;$(id).value=v;$(id).style.setProperty('--p',v+'%');$(id+'Value').textContent=v+'%'}
+const soundRows={audioSystemVolume:'audioMaster',sirenVolume:'sirenMaster'};
+Object.keys(soundRows).forEach(k=>{const id=soundRows[k];let v=100;try{const saved=localStorage.getItem('dray:'+k);if(saved!==null)v=saved}catch(e){}soundShow(id,v);$(id).addEventListener('input',e=>{soundShow(id,e.target.value);try{localStorage.setItem('dray:'+k,String(e.target.value))}catch(e){}cef.emit('cef:esc:changeSetting',k,String(e.target.value))})});
+function soundSetting(k,v){if(k==='voiceVolume')masterShow(v);else if(soundRows[k]){soundShow(soundRows[k],v);try{localStorage.setItem('dray:'+k,String(v))}catch(e){}}}
+cef.on('esc:set',soundSetting);cef.on('client:setting',soundSetting);
+function restartVoice(){if($('restartVoice').disabled)return;$('restartVoice').disabled=true;$('voiceResult').textContent='Перезапускаем микрофон и голосовые каналы…';cef.emit('dray:voice:restart','1');clearTimeout(restartVoice.timer);restartVoice.timer=setTimeout(()=>{$('restartVoice').disabled=false;$('voiceResult').textContent='Если голос не восстановился, проверьте устройство микрофона.'},8000)}
+cef.on('voice:restart:result',ok=>{$('voiceResult').textContent=Number(ok)?'Микрофон перезапущен. Голосовые каналы переподключаются.':'Не удалось перезапустить микрофон. Проверьте выбранное устройство.';setTimeout(()=>$('restartVoice').disabled=false,5000)});
+cef.emit('voice:ready','1');cef.emit('dray:mic:list','1');
+</script></body></html>

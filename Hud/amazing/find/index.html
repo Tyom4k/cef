@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<script src="/Hud/dray-close.js?v=2&theme=20261018legacy2&cefstyle=20261018legacy2"></script>
+<meta charset="UTF-8">
+<title>Dray Online - Члены фракции</title>
+<style>
+  @font-face{font-family:'Proxima Nova Bold';src:url('css/fonts/ProximaNova-Bold.ttf') format('truetype');}
+  @font-face{font-family:'Gotham-Medium';src:url('css/fonts/Gotham Pro Medium.ttf');}
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  body{
+    background-color:#0a0a0c;
+    font-family:'Proxima Nova Bold',sans-serif;
+    color:#fff;height:100vh;width:100vw;
+    padding:60px 80px;
+    overflow:hidden;user-select:none;
+    position:relative;
+  }
+  body::before{
+    content:'';
+    position:absolute;
+    top:0;left:0;right:0;bottom:0;
+    background:url('bg.png') repeat;
+    opacity:0.18;
+    pointer-events:none;
+    z-index:0;
+  }
+  .screen-title,.frac-sub,.layout,.footer{position:relative;z-index:1;}
+
+  .screen-title{font-size:32px;font-weight:700;margin-bottom:5px;letter-spacing:-0.5px;}
+  .frac-sub{font-family:'Gotham-Medium',sans-serif;font-size:15px;color:#555558;margin-bottom:40px;}
+
+  .layout{display:flex;gap:40px;height:calc(100% - 160px);}
+
+  /* LEFT CARDS */
+  .left{width:140px;flex-shrink:0;display:flex;flex-direction:column;gap:15px;}
+  .sc{border-radius:6px;padding:15px;height:95px;display:flex;flex-direction:column;justify-content:space-between;}
+  .sc.tot{background:#262628;}
+  .sc.act{background:#28a745;}
+  .sc.vac{background:#1b60a5;}
+  .sc.sus{background:#dc3545;}
+  .sc-lbl{font-size:11px;color:rgba(255,255,255,0.6);line-height:1.3;font-family:'Proxima Nova Bold',sans-serif;}
+  .sc-val{font-size:22px;font-weight:700;}
+
+  /* TABLE */
+  .tbl-wrap{flex:1;overflow:hidden;display:flex;flex-direction:column;}
+  .tbl-scroll{flex:1;overflow-y:auto;padding-right:10px;}
+  .tbl-scroll::-webkit-scrollbar{width:4px;}
+  .tbl-scroll::-webkit-scrollbar-thumb{background:#232325;border-radius:2px;}
+
+  table{width:100%;border-collapse:collapse;text-align:left;}
+  thead th{
+    padding:0 15px 15px 15px;
+    font-size:11px;color:#555558;
+    text-transform:uppercase;font-weight:700;
+    cursor:pointer;white-space:nowrap;
+    font-family:'Proxima Nova Bold',sans-serif;
+  }
+  thead th:hover{color:#888;}
+  thead th.on{color:#e69348;}
+  thead th .a{display:inline-block;margin-left:4px;font-size:9px;color:#333;}
+  thead th.on .a{color:#888;}
+
+  tbody tr{cursor:default;transition:background .1s;}
+  tbody tr:hover td{background:rgba(30,30,32,0.5);}
+  tbody td{
+    padding:16px 15px;
+    font-size:13px;
+    color:#fff;
+    border-bottom:1px solid #161618;
+    background:rgba(20,20,22,0.3);
+  }
+  .c-id{color:#555558;font-size:13px;}
+  .c-name{font-weight:700;}
+  .c-rank{}
+  .c-sa{color:#28a745;font-weight:700;}
+  .c-sv{color:#1b60a5;font-weight:700;}
+  .c-ss{color:#dc3545;font-weight:700;}
+  .c-dept{}
+  .c-phone{color:rgba(255,255,255,0.85);}
+  .c-afk{color:#555558;}
+  .empty td{color:#555558;text-align:center;padding:40px 15px;}
+
+  /* RIGHT */
+  .right{width:220px;flex-shrink:0;display:flex;flex-direction:column;gap:15px;}
+  .f-title{font-size:16px;font-weight:700;margin-bottom:5px;}
+  .f-sel{
+    background:#111113;
+    border:1px solid #1c1c1e;
+    border-radius:4px;
+    color:#a0a0a5;
+    padding:12px 15px;
+    width:100%;font-size:13px;
+    outline:none;cursor:pointer;appearance:none;
+    font-family:'Proxima Nova Bold',sans-serif;
+    background-image:url("data:image/svg+xml;utf8,<svg fill='%23555558' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'><path d='M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z'/></svg>");
+    background-repeat:no-repeat;background-position:right 15px center;background-size:16px;
+  }
+  .f-sel:focus{color:#fff;border-color:#3a3a3c;}
+  .reset{background:none;border:none;color:#555558;font-size:13px;text-align:left;cursor:pointer;padding:5px 0;text-decoration:underline;font-family:'Proxima Nova Bold',sans-serif;}
+  .reset:hover{color:#fff;}
+
+  .footer{position:absolute;bottom:40px;left:80px;display:flex;align-items:center;gap:10px;color:#555558;font-size:13px;}
+  .esc-key{background:#111113;border:1px solid #1c1c1e;padding:4px 8px;border-radius:4px;font-size:11px;color:#fff;}
+</style>
+<link rel="stylesheet" href="/Hud/dray-u4.css?v=20261018u4-dialog-old1&theme=20261018legacy2&cefstyle=20261018legacy2"></head>
+<body>
+  <div class="screen-title">Члены организации онлайн</div>
+  <div class="frac-sub" id="fsub">Загрузка данных...</div>
+
+  <div class="layout">
+    <div class="left">
+      <div class="sc tot">
+        <div class="sc-lbl">Общее количество</div>
+        <div class="sc-val" id="c-tot">0 чел.</div>
+      </div>
+      <div class="sc act">
+        <div class="sc-lbl">На работе</div>
+        <div class="sc-val" id="c-act">0 чел.</div>
+      </div>
+      <div class="sc vac">
+        <div class="sc-lbl">На выходном</div>
+        <div class="sc-val" id="c-vac">0 чел.</div>
+      </div>
+      <div class="sc sus">
+        <div class="sc-lbl">Отстранены</div>
+        <div class="sc-val" id="c-sus">0 чел.</div>
+      </div>
+    </div>
+
+    <div class="tbl-wrap">
+      <div class="tbl-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:60px;" onclick="srt('id')">ID <span class="a">▼</span></th>
+              <th onclick="srt('name')">Имя <span class="a">▼</span></th>
+              <th onclick="srt('rank')">Ранг <span class="a">▼</span></th>
+              <th onclick="srt('status')">Статус <span class="a">▼</span></th>
+              <th onclick="srt('dept')">Отдел <span class="a">▼</span></th>
+              <th style="width:100px;">Телефон</th>
+              <th style="width:60px;">AFK</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="right">
+      <div class="f-title">Фильтры</div>
+      <select class="f-sel" id="f-rank" onchange="applyF()">
+        <option value="-1">Ранг</option>
+      </select>
+      <select class="f-sel" id="f-dept" onchange="applyF()">
+        <option value="-1">Отдел</option>
+        <option value="Отсутствует">Отсутствует</option>
+      </select>
+      <select class="f-sel" id="f-status" onchange="applyF()">
+        <option value="-1">Статус</option>
+        <option value="На работе">На работе</option>
+        <option value="На выходном">На выходном</option>
+        <option value="Отстранен">Отстранен</option>
+      </select>
+      <button class="reset" onclick="resetF()">Сбросить все фильтры</button>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span class="esc-key">Esc</span> Выход
+  </div>
+
+<script>
+  var members=[],sk='status',sd=1;
+
+  function render(data){
+    var tb=document.getElementById('tbody');
+    tb.innerHTML='';
+    if(!data.length){
+      tb.innerHTML='<tr class="empty"><td colspan="7">Нет участников</td></tr>';
+      return;
+    }
+    var so={'На работе':0,'На выходном':1,'Отстранен':2};
+    data.slice().sort(function(a,b){
+      var av,bv;
+      if(sk==='status'){av=so[a.status]!=null?so[a.status]:3;bv=so[b.status]!=null?so[b.status]:3;}
+      else if(sk==='id'){av=+a.id;bv=+b.id;}
+      else{av=(a[sk]||'').toLowerCase();bv=(b[sk]||'').toLowerCase();}
+      return av<bv?-sd:av>bv?sd:0;
+    }).forEach(function(p){
+      var sc=p.status==='На работе'?'c-sa':p.status==='На выходном'?'c-sv':'c-ss';
+      var tr=document.createElement('tr');
+      tr.innerHTML=
+        '<td class="c-id">'+p.id+'</td>'+
+        '<td class="c-name">'+p.name+'</td>'+
+        '<td class="c-rank">'+p.rank+'</td>'+
+        '<td class="'+sc+'">'+p.status+'</td>'+
+        '<td class="c-dept">'+(p.dept||'Отсутствует')+'</td>'+
+        '<td class="c-phone">'+(p.phone||'—')+'</td>'+
+        '<td class="c-afk">'+(p.afk>0?p.afk+' м.':'—')+'</td>';
+      tb.appendChild(tr);
+    });
+  }
+
+  function srt(k){
+    if(sk===k) sd*=-1; else{sk=k;sd=1;}
+    document.querySelectorAll('thead th').forEach(function(t){t.classList.remove('on');});
+    var idx=['id','name','rank','status','dept'].indexOf(k);
+    if(idx>=0) document.querySelectorAll('thead th')[idx].classList.add('on');
+    applyF();
+  }
+
+  function applyF(){
+    var r=document.getElementById('f-rank').value;
+    var d=document.getElementById('f-dept').value;
+    var s=document.getElementById('f-status').value;
+    render(members.filter(function(p){
+      return(r==='-1'||p.rank===r)&&
+             (d==='-1'||(p.dept||'Отсутствует')===d)&&
+             (s==='-1'||p.status===s);
+    }));
+  }
+
+  function resetF(){
+    ['f-rank','f-dept','f-status'].forEach(function(id){document.getElementById(id).value='-1';});
+    render(members);
+  }
+
+  function closeFIND(){
+    if(typeof cef!=='undefined'){
+      cef.emit('game:showCursor',0);
+      cef.emit('closeFIND');
+    }
+  }
+
+  document.addEventListener('keydown',function(e){
+    if(e.keyCode===27){e.preventDefault();closeFIND();}
+  });
+
+  setTimeout(function(){
+    if(typeof cef!=='undefined'){
+      cef.emit('find:ready');
+
+      cef.on('find:stats',function(json){
+        try{
+          var d=JSON.parse(json);
+          document.getElementById('fsub').textContent=d.fractionName;
+          document.getElementById('c-tot').textContent=d.stats.total+' чел.';
+          document.getElementById('c-act').textContent=d.stats.active+' чел.';
+          document.getElementById('c-vac').textContent=d.stats.vacation+' чел.';
+          document.getElementById('c-sus').textContent=d.stats.suspended+' чел.';
+          members=[];
+        }catch(e){console.log('find:stats err:'+e);}
+      });
+
+      cef.on('find:addrank',function(n){
+        if(n&&n!=='Нет'){
+          var s=document.getElementById('f-rank');
+          var o=document.createElement('option');
+          o.value=n;o.textContent=n;s.appendChild(o);
+        }
+      });
+
+      cef.on('find:adddept',function(n){
+        if(n){
+          var s=document.getElementById('f-dept');
+          var o=document.createElement('option');
+          o.value=n;o.textContent=n;s.appendChild(o);
+        }
+      });
+
+      cef.on('find:addmember',function(json){
+        try{members.push(JSON.parse(json));}catch(e){}
+      });
+
+      cef.on('find:done',function(){render(members);});
+    }
+  },100);
+</script>
+</body>
+</html>

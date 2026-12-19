@@ -1,0 +1,340 @@
+@charset "UTF-8";
+
+@font-face {
+    font-family: "Proxima Nova Bold";
+    src: url("fonts/ProximaNova-Bold.ttf") format("truetype");
+    font-weight: bold;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Gotham-Medium";
+    src: url("fonts/Gotham Pro Medium.ttf") format("truetype");
+}
+
+.dialog:focus {
+    outline: none;
+}
+
+.dialog {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 380px;
+    max-height: 85vh;
+    background: #1c1d25;
+    border-radius: 24px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);
+    color: #ffffff;
+    font-family: "Gotham-Medium", sans-serif;
+    padding: 16px 18px 18px;
+    box-sizing: border-box;
+    z-index: 1000;
+    user-select: none;
+    display: flex;
+    flex-direction: column;
+    transition: width 0.2s ease;
+}
+
+.dialog.dialog-wide {
+    width: 520px;
+    max-width: 92vw;
+}
+
+.dialog::before {
+    content: "";
+    display: block;
+    width: 40px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 4px;
+    margin: 0 auto 14px auto;
+}
+
+.dialog-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+    padding: 0 2px;
+    cursor: move;
+}
+
+.dialog-title {
+    font-size: 22px;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.2px;
+}
+
+.dialog-content {
+    font-size: 13px;
+    color: #b3b4c0;
+    margin-bottom: 12px;
+}
+
+.dialog-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-height: 340px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    margin-bottom: 14px;
+    padding: 8px;
+    background: #252733;
+    border-radius: 14px;
+}
+
+.dialog-list-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+    background: transparent;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: "Gotham-Medium", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #ffffff;
+    transition: background 0.15s ease;
+    position: relative;
+    box-sizing: border-box;
+}
+
+.dialog-list-item:hover {
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.dialog-list-item .item-title {
+    color: #ffffff;
+}
+
+.dialog-list-item .item-value {
+    color: #79f200;
+    font-weight: 700;
+    margin-left: auto;
+}
+
+.dialog-list-item.selected {
+    background: #5b51ea !important;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(91, 81, 234, 0.35);
+    padding-right: 32px;
+}
+
+.dialog-list-item.selected * {
+    color: #ffffff !important;
+}
+
+.dialog-list-item.selected::after {
+    content: "›";
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-55%);
+    font-size: 18px;
+    font-weight: bold;
+    color: #ffffff;
+    pointer-events: none;
+}
+
+.dialog-tablist {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-height: 340px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    margin-bottom: 14px;
+    padding: 8px;
+    background: #252733;
+    border-radius: 14px;
+}
+
+.dialog-tablist .row {
+    display: grid;
+    grid-template-columns: 2.2fr 1.4fr 1fr;
+    align-items: center;
+    padding: 10px 12px;
+    box-sizing: border-box;
+    width: 100%;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.dialog-tablist .cell {
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.dialog-tablist .row.header {
+    padding: 0 0 6px 0;
+    background: transparent !important;
+    cursor: default;
+    gap: 6px;
+}
+
+.dialog-tablist .row.header .cell {
+    background: #5055ca;
+    padding: 6px 8px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #ffffff;
+    text-align: center;
+    overflow: visible;
+}
+
+.dialog-tablist .cell:nth-child(1) { text-align: left; }
+.dialog-tablist .cell:nth-child(2) { text-align: center; }
+.dialog-tablist .cell:nth-child(3) { text-align: right; }
+
+.dialog-tablist .row:not(.header):hover {
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.dialog-tablist .row:not(.header).selected {
+    background: #5b51ea !important;
+    box-shadow: 0 4px 12px rgba(91, 81, 234, 0.35);
+}
+
+.dialog-tablist .row:not(.header).selected * {
+    color: #ffffff !important;
+}
+
+.dialog-list::-webkit-scrollbar,
+.dialog-tablist::-webkit-scrollbar {
+    width: 3px;
+}
+
+.dialog-list::-webkit-scrollbar-thumb,
+.dialog-tablist::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 3px;
+}
+.dialog-buttons {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+    margin-top: auto;
+}
+
+.dialog-button {
+    flex: 1;
+    height: 42px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+    font-family: "Gotham-Medium", sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    outline: none;
+    padding: 0 8px;
+    white-space: nowrap;
+}
+
+.dialog-button span {
+    overflow: visible;
+}
+
+.dialog-button .badge {
+    background: rgba(0, 0, 0, 0.25);
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    flex-shrink: 0;
+}
+
+.dialog-button-primary {
+    background: #25c960;
+    color: #ffffff;
+}
+
+.dialog-button-middle {
+    background: #0084ff;
+    color: #ffffff;
+}
+
+.dialog-button-secondary {
+    background: #2b2d37;
+    color: #ffffff;
+}
+
+.dialog-button-secondary .badge {
+    background: rgba(0, 0, 0, 0.4);
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.dialog-button-primary:hover:not(:disabled),
+.dialog-button-middle:hover:not(:disabled),
+.dialog-button-secondary:hover:not(:disabled) {
+    filter: brightness(1.1);
+}
+
+.dialog-button:active {
+    transform: scale(0.97);
+}
+
+.dialog-input {
+    width: 100%;
+    height: 40px;
+    background: #252733;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    padding: 0 12px;
+    color: #fff;
+    font-size: 13px;
+    outline: none;
+    margin-bottom: 12px;
+    box-sizing: border-box;
+}
+
+.dialog-input:focus {
+    border-color: #5b51ea;
+}
+
+.dialog-text {
+    font-family: "Proxima Nova Bold", sans-serif;
+    color: #d8d9e0;
+    white-space: pre-wrap;
+    line-height: 1.45;
+    font-size: 13px;
+}
+
+.dialog-pictures {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.dialog-pictures img {
+    width: 80px;
+    height: 55px;
+    object-fit: contain;
+    border-radius: 6px;
+    border: 1px solid #33343f;
+    background: #191a21;
+}
+
+.dialog-category-title {
+    font-weight: 700;
+    font-size: 12px;
+    color: #fff;
+    padding: 6px 4px 2px;
+    pointer-events: none;
+}

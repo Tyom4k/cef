@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Члены организации онлайн</title>
+    
+    <link rel="stylesheet" href="/lib/c_50a9bdd31fbf.css?theme=20261018legacy2&cefstyle=20261018legacy2">
+    <link rel="stylesheet" type="text/css" href="main.css?theme=20261018legacy2&cefstyle=20261018legacy2">
+    
+    <script src="/lib/c_774694f80354.js?theme=20261018legacy2&cefstyle=20261018legacy2"></script>
+<link rel="stylesheet" href="/Hud/dray-u4.css?v=20261018u4-dialog-old1&theme=20261018legacy2&cefstyle=20261018legacy2"></head>
+<body>
+
+    <div id="c-members-app" class="c-members-wrapper" :class="{ 'c-members-hidden': !visible }" @click="handleGlobalClick">
+        <div class="c-members-bg-layer"></div>
+        <div class="c-members-bg-overlay"></div>
+        
+        <div class="c-members-layout">
+            
+            <aside class="c-members-sidebar">
+                <div class="c-members-header">
+                    <h1 class="c-members-title">Члены организации онлайн</h1>
+                    <div class="c-members-subtitle">{{ orgTitle }}</div>
+                </div>
+
+                <div class="c-members-stats">
+                    <div class="c-members-stat-card c-stat-total" :class="{ 'c-stat-active': filterStatus === 'all' }" @click="filterStatus = 'all'">
+                        <div class="c-members-stat-dot"></div>
+                        <span class="c-members-stat-label">Общее количество</span>
+                        <span class="c-members-stat-num">{{ members.length }} чел.</span>
+                    </div>
+
+                    <div class="c-members-stat-card c-stat-working" :class="{ 'c-stat-active': filterStatus === 'working' }" @click="filterStatus = 'working'">
+                        <span class="c-members-stat-label">На работе</span>
+                        <span class="c-members-stat-num">{{ countByStatus('working') }} чел.</span>
+                    </div>
+
+                    <div class="c-members-stat-card c-stat-vacation" :class="{ 'c-stat-active': filterStatus === 'vacation' }" @click="filterStatus = 'vacation'">
+                        <span class="c-members-stat-label">На выходном</span>
+                        <span class="c-members-stat-num">{{ countByStatus('vacation') }} чел.</span>
+                    </div>
+
+                    <div class="c-members-stat-card c-stat-suspended" :class="{ 'c-stat-active': filterStatus === 'suspended' }" @click="filterStatus = 'suspended'">
+                        <span class="c-members-stat-label">Отстранены</span>
+                        <span class="c-members-stat-num">{{ countByStatus('suspended') }} чел.</span>
+                    </div>
+                </div>
+
+                <div class="c-members-footer">
+                    <button class="c-members-btn-esc" @click="closePanel">
+                        <span class="c-members-kbd">Esc</span> Выход
+                    </button>
+                </div>
+            </aside>
+
+            <main class="c-members-content">
+                <div class="c-members-grid-head">
+                    <div class="c-col-id">ID <i class="fa-solid fa-arrows-up-down"></i></div>
+                    <div class="c-col-name">Имя <i class="fa-solid fa-arrows-up-down"></i></div>
+                    <div class="c-col-rank">Ранг <i class="fa-solid fa-arrows-up-down"></i></div>
+                    <div class="c-col-status">Статус <i class="fa-solid fa-arrows-up-down"></i></div>
+                    <div class="c-col-dept">Отдел <i class="fa-solid fa-arrows-up-down"></i></div>
+                    <div class="c-col-phone">Телефон</div>
+                    <div class="c-col-afk">AFK</div>
+                </div>
+
+                <div class="c-members-grid-body">
+                    <div 
+                        v-for="member in filteredMembers" 
+                        :key="member.id" 
+                        class="c-members-row" 
+                        @click.stop="selectMember(member, $event)"
+                    >
+                        <div class="c-col-id">{{ member.id }}</div>
+                        <div class="c-col-name">{{ member.name }}</div>
+                        <div class="c-col-rank">{{ member.rank }}</div>
+                        <div class="c-col-status">
+                            <span class="c-tag-status" :class="getStatusClass(member.status)">
+                                {{ getStatusText(member.status) }}
+                            </span>
+                        </div>
+                        <div class="c-col-dept">{{ member.dept }}</div>
+                        <div class="c-col-phone" @click.stop>
+                            <template v-if="member.phone">
+                                <div class="c-phone-trigger" @click="togglePhoneMenu(member.id, $event)">
+                                    <i class="fa-solid fa-phone c-phone-icon"></i>{{ member.phone }}
+                                </div>
+                                <div v-if="activePhoneMenuId === member.id" class="c-phone-popover">
+                                    <button class="c-phone-call-btn" @click="callPhone(member.phone)">
+                                        <i class="fa-solid fa-phone"></i>
+                                        <span>Позвонить</span>
+                                    </button>
+                                </div>
+                            </template>
+                            <template v-else>—</template>
+                        </div>
+                        <div class="c-col-afk">
+                            <span v-if="member.afk > 0" class="c-afk-pill">AFK | {{ member.afk }} с</span>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <aside class="c-members-filters">
+                <h3 class="c-members-filter-heading">Фильтры</h3>
+
+                <div class="c-members-filter-box">
+                    <label class="c-members-filter-lbl">Ранг</label>
+                    <div class="c-members-custom-select" :class="{ 'c-open': activeDropdown === 'rank' }" @click.stop="toggleDropdown('rank')">
+                        <div class="c-select-trigger">
+                            <span class="c-select-value">{{ filterRank === 'all' ? 'Все ранги' : filterRank }}</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <div class="c-select-dropdown">
+                            <div 
+                                class="c-select-option" 
+                                :class="{ 'c-selected': filterRank === 'all' }" 
+                                @click.stop="setFilter('rank', 'all')"
+                            >Все ранги</div>
+                            <div 
+                                v-for="rank in availableRanks" 
+                                :key="rank" 
+                                class="c-select-option" 
+                                :class="{ 'c-selected': filterRank === rank }" 
+                                @click.stop="setFilter('rank', rank)"
+                            >{{ rank }}</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="c-members-filter-box">
+                    <label class="c-members-filter-lbl">Отдел</label>
+                    <div class="c-members-custom-select" :class="{ 'c-open': activeDropdown === 'dept' }" @click.stop="toggleDropdown('dept')">
+                        <div class="c-select-trigger">
+                            <span class="c-select-value">{{ filterDept === 'all' ? 'Все отделы' : filterDept }}</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <div class="c-select-dropdown">
+                            <div 
+                                class="c-select-option" 
+                                :class="{ 'c-selected': filterDept === 'all' }" 
+                                @click.stop="setFilter('dept', 'all')"
+                            >Все отделы</div>
+                            <div 
+                                v-for="dept in availableDepts" 
+                                :key="dept" 
+                                class="c-select-option" 
+                                :class="{ 'c-selected': filterDept === dept }" 
+                                @click.stop="setFilter('dept', dept)"
+                            >{{ dept }}</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="c-members-filter-box">
+                    <label class="c-members-filter-lbl">Статус</label>
+                    <div class="c-members-custom-select" :class="{ 'c-open': activeDropdown === 'status' }" @click.stop="toggleDropdown('status')">
+                        <div class="c-select-trigger">
+                            <span class="c-select-value">{{ getStatusFilterLabel() }}</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <div class="c-select-dropdown">
+                            <div class="c-select-option" :class="{ 'c-selected': filterStatus === 'all' }" @click.stop="setFilter('status', 'all')">Все статусы</div>
+                            <div class="c-select-option" :class="{ 'c-selected': filterStatus === 'working' }" @click.stop="setFilter('status', 'working')">На работе</div>
+                            <div class="c-select-option" :class="{ 'c-selected': filterStatus === 'vacation' }" @click.stop="setFilter('status', 'vacation')">На выходном</div>
+                            <div class="c-select-option" :class="{ 'c-selected': filterStatus === 'suspended' }" @click.stop="setFilter('status', 'suspended')">Отстранён</div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="c-members-btn-reset" @click="resetFilters">Сбросить все фильтры</button>
+            </aside>
+        </div>
+
+        <div 
+            v-if="selectedMember && overlayRect" 
+            class="c-members-row-actions" 
+            :style="overlayStyle"
+            @click.stop
+        >
+            <button class="c-action-close-btn" @click="closeOverlay"><i class="fa-solid fa-xmark"></i></button>
+            <div class="c-action-buttons-group">
+                <button class="c-act-btn c-act-dismiss" @click="openModal('dismiss')">
+                    <i class="fa-solid fa-xmark"></i>
+                    <span>Уволить</span>
+                </button>
+                <button class="c-act-btn c-act-warn" @click="openModal('warn')">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <span>Выговор</span>
+                </button>
+                <button class="c-act-btn c-act-promote" @click="emitPromote">
+                    <i class="fa-solid fa-arrow-up"></i>
+                    <span>Повысить</span>
+                </button>
+                <button class="c-act-btn c-act-demote" @click="emitDemote">
+                    <i class="fa-solid fa-arrow-down"></i>
+                    <span>Понизить</span>
+                </button>
+            </div>
+        </div>
+
+        <div v-if="activeModal" class="c-members-modal-wrapper" @click.self="closeModal">
+            <div class="c-members-modal-box">
+                <h2 class="c-modal-title">{{ activeModal === 'dismiss' ? 'Увольнение сотрудника' : 'Выговор сотруднику' }}</h2>
+                <div class="c-modal-sub" v-if="selectedMember">
+                    Игрок <b>{{ selectedMember.name }} [{{ selectedMember.id }}]</b> · {{ selectedMember.rank }}
+                </div>
+
+                <div class="c-modal-field">
+                    <label class="c-modal-label">Причина</label>
+                    <input 
+                        type="text" 
+                        v-model="punishReason" 
+                        class="c-modal-input" 
+                        placeholder="Укажите причину" 
+                        autocomplete="off"
+                        ref="modalInput"
+                        @keyup.enter="submitPunish"
+                    >
+
+                    <div class="c-modal-tags">
+                        <button 
+                            v-for="tag in currentModalTags" 
+                            :key="tag" 
+                            class="c-tag-item" 
+                            @click="punishReason = tag"
+                        >{{ tag }}</button>
+                    </div>
+                </div>
+
+                <div class="c-modal-btns">
+                    <button class="c-modal-btn c-btn-cancel" @click="closeModal">Отмена</button>
+                    <button 
+                        class="c-modal-btn c-btn-confirm" 
+                        :class="{ 'c-btn-warn-type': activeModal === 'warn' }" 
+                        @click="submitPunish"
+                    >{{ activeModal === 'dismiss' ? 'Уволить' : 'Подтвердить' }}</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js?theme=20261018legacy2&cefstyle=20261018legacy2"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<script src="/Hud/dray-close.js?v=2&theme=20261018legacy2&cefstyle=20261018legacy2"></script>
+  <meta charset="UTF-8">
+  <title>Склад ППС / ГАИ</title>
+  <link rel="stylesheet" href="css/style.css?theme=20261018legacy2&cefstyle=20261018legacy2">
+  <script src="/lib/vue.min.js?theme=20261018legacy2&cefstyle=20261018legacy2"></script>
+<link rel="stylesheet" href="/Hud/dray-u4.css?v=20261018u4-dialog-old1&theme=20261018legacy2&cefstyle=20261018legacy2"></head>
+<body data-org="pps">
+  <div id="app" class="zenettany__viewport">
+    <div v-show="visible" class="zenettany__dialog-frame">
+      <header class="zenettany__header-bar">
+        <h1 class="zenettany__title-main">{{ title }}</h1>
+        <div class="zenettany__close-trigger" @click="close">
+          <span class="zenettany__key-badge">Esc</span>
+          <span class="zenettany__close-label">Закрыть</span>
+        </div>
+      </header>
+      <main class="zenettany__grid-container">
+        <div class="zenettany__items-grid">
+          <div v-for="item in items" :key="item.key" class="zenettany__item-card" @click="take(item.key)">
+            <div class="zenettany__preview-box">
+              <img :src="'img/' + item.img + '.png'" :alt="item.name" class="zenettany__preview-img" @error="$event.target.style.visibility='hidden'">
+            </div>
+            <div v-if="item.ammo" class="zenettany__reqs-wrapper">
+              <div class="zenettany__req-badge">
+                <img src="img/ammo.png" class="zenettany__req-icon">
+                <span class="zenettany__req-count">{{ item.ammo }}</span>
+              </div>
+            </div>
+            <div class="zenettany__item-title">{{ item.name }}</div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="js/org-sclad.js?v=1&theme=20261018legacy2&cefstyle=20261018legacy2"></script>
+</body>
+</html>

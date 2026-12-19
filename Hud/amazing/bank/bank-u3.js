@@ -1,0 +1,20 @@
+"use strict";
+var currentBalance=0,currentCash=0,currentFines=0,currentPhone=0,currentType=0,pending=false,ready=false,confirmAll=false,pendingTimer;
+var $=function(id){return document.getElementById(id)},rub=function(n){return Math.max(0,Number(n)||0).toLocaleString('ru-RU')+' ₽'};
+function notice(ok,text){$('atm-notice').style.color=ok?'#abd1ff':'#ffadb0';$('atm-notice').textContent=String(text||'');}
+function unlock(){pending=false;clearTimeout(pendingTimer);document.body.classList.remove('atm-pending');$('modal-main-btn').disabled=false;}
+function sendAction(type,amount){if(!ready||pending)return;amount=Number(amount);if(!Number.isSafeInteger(amount)||amount<0||amount>2000000000)return notice(false,'Введите целую сумму от 1 до 2 000 000 000 ₽.');
+ if(type!==4&&type!==6&&amount<1)return notice(false,'Укажите сумму больше нуля.');if(typeof cef==='undefined')return notice(false,'Нет подключения к игровому серверу.');
+ pending=true;document.body.classList.add('atm-pending');$('modal-main-btn').disabled=true;notice(true,'Операция отправлена. Ожидаем ответ сервера…');cef.emit('game:CallbackATMAction',type+' '+amount);
+ pendingTimer=setTimeout(function(){unlock();notice(false,'Ответ не получен. Проверьте баланс перед повтором операции.');},8000);}
+function openInput(type){if(!ready||pending)return;currentType=type;confirmAll=type===6;if(confirmAll&&currentFines<=0)return notice(false,'У вас нет штрафов.');if(type===5&&currentFines<=0)return notice(false,'У вас нет штрафов.');
+ var titles={1:'Снять деньги со счёта',2:'Пополнить банковский счёт',3:'Пополнить баланс телефона',5:'Оплатить часть штрафов',6:'Оплатить все штрафы'};
+ $('modal-title').textContent=titles[type];$('modal-hint').textContent=type===1?'На счёте: '+rub(currentBalance):type===5||type===6?'Будет списано со счёта. Штрафы: '+rub(currentFines):type===3?'Наличные: '+rub(currentCash)+'. Баланс телефона: '+rub(currentPhone)+' / 15 000 ₽.':'Наличные: '+rub(currentCash);
+ $('sum-field').value='';$('sum-field').style.display=confirmAll?'none':'';document.querySelector('label[for="sum-field"]').style.display=confirmAll?'none':'';$('modal-error').textContent='';$('modal-main-btn').textContent=confirmAll?'Оплатить '+rub(currentFines):'Подтвердить';$('modal-bg').style.display='flex';setTimeout(function(){(confirmAll?$('modal-main-btn'):$('sum-field')).focus()},20);}
+function closeInput(){$('modal-bg').style.display='none';$('modal-error').textContent='';}
+function confirmSum(){if(pending)return;var raw=$('sum-field').value.trim();if(!confirmAll&&!/^[0-9]+$/.test(raw))return $('modal-error').textContent='Введите целое положительное число.';var n=confirmAll?0:Number(raw);if(!confirmAll&&(!Number.isSafeInteger(n)||n<1||n>2000000000))return $('modal-error').textContent='Допустимая сумма: от 1 до 2 000 000 000 ₽.';closeInput();sendAction(currentType,n);}
+function closeAtm(){closeInput();$('atm-main').style.display='none';if(typeof cef!=='undefined')cef.emit('game:CallbackATMAction','100 0');}
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();if($('modal-bg').style.display==='flex')closeInput();else closeAtm();return;}if(e.key==='Enter'&&$('modal-bg').style.display==='flex'){e.preventDefault();confirmSum();return;}if((e.key==='Enter'||e.key===' ')&&e.target.matches('[role="button"]')){e.preventDefault();e.target.click();}},true);
+if(typeof cef!=='undefined'){cef.on('atm:show',function(bank,cash,fines,phone){currentBalance=Math.max(0,+bank||0);currentCash=Math.max(0,+cash||0);currentFines=Math.max(0,+fines||0);currentPhone=Math.max(0,+phone||0);ready=true;$('bank-balance').textContent=rub(currentBalance);$('q-withdraw-all').textContent='Снять всё: '+rub(currentBalance);$('atm-details').textContent='Наличные: '+rub(currentCash)+' · Штрафы: '+rub(currentFines)+' · Телефон: '+rub(currentPhone);$('atm-main').style.display='flex';});cef.on('atm:msg',function(ok,text){unlock();notice(!!+ok,text);});}
+
+if(typeof cef!=='undefined')window.addEventListener('load',function(){document.getElementById('atm-main').style.display='flex';cef.emit('atm:ready','1');});

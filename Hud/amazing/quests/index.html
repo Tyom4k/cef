@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>Квесты</title><link rel="stylesheet" href="/lib/montserrat.css?theme=20261018legacy2&cefstyle=20261018legacy2">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:transparent;font-family:"Proxima Nova Rg","Segoe UI",Arial,sans-serif;color:#fff;user-select:none}
+#bg{position:fixed;inset:0;background:radial-gradient(ellipse at center,rgba(10,12,18,.72),rgba(5,6,10,.9));display:none;align-items:center;justify-content:center}
+#bg.on{display:flex}
+#w{width:1040px;height:620px;max-width:96vw;max-height:94vh;display:flex;background:linear-gradient(160deg,#1b1e27,#12141b);border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.06);overflow:hidden;animation:pop .18s ease-out}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+#side{width:300px;background:rgba(0,0,0,.25);border-right:1px solid rgba(255,255,255,.06);display:flex;flex-direction:column}
+#side h1{font-size:22px;font-weight:800;letter-spacing:.04em;padding:24px 22px 6px;text-transform:uppercase}
+#side h1 b{color:#ffcc00}
+#side .sub{font-size:12px;color:#8b90a0;padding:0 22px 14px}
+#list{flex:1;overflow:auto;padding:0 12px 14px}
+#list::-webkit-scrollbar{width:5px}#list::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:3px}
+.it{display:flex;gap:12px;align-items:center;padding:12px;border-radius:12px;cursor:pointer;margin-bottom:6px;transition:background .12s;position:relative}
+.it:hover{background:rgba(255,255,255,.05)}
+.it.on{background:rgba(255,204,0,.1);box-shadow:inset 0 0 0 1px rgba(255,204,0,.35)}
+.av{width:44px;height:44px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;color:#1a1400;background:linear-gradient(135deg,#ffd84d,#f0a800)}
+.it.lk .av{background:#3a3e4a;color:#8b90a0}.it.dn .av{background:linear-gradient(135deg,#5be38f,#22a85a);color:#062a13}
+.it .tx{flex:1;min-width:0}
+.it .nm{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it .ch{font-size:12px;color:#9aa0b1;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{height:4px;border-radius:2px;background:rgba(255,255,255,.08);margin-top:7px;overflow:hidden}.bar i{display:block;height:100%;background:#ffcc00;border-radius:2px}
+.it.dn .bar i{background:#3ddc84}
+.bd{position:absolute;right:10px;top:10px;font-size:10px;font-weight:800;padding:2px 6px;border-radius:5px;text-transform:uppercase;letter-spacing:.03em}
+.bd.n{background:#ffcc00;color:#1a1400}.bd.r{background:#3ddc84;color:#06240f}.bd.a{background:rgba(255,255,255,.1);color:#d0d4de}
+#main{flex:1;display:flex;flex-direction:column;padding:26px 30px;min-width:0;position:relative}
+#x{position:absolute;right:18px;top:16px;width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;color:#aab}
+#x:hover{background:rgba(255,80,80,.25);color:#fff}
+#hd{display:flex;gap:16px;align-items:center}
+#hd .av{width:64px;height:64px;font-size:24px}
+#hd .nm{font-size:22px;font-weight:800}
+#hd .rl{font-size:13px;color:#9aa0b1;margin-top:3px}
+#stp{margin-left:auto;margin-right:50px;text-align:right;font-size:12px;color:#9aa0b1}
+#stp b{display:block;font-size:20px;color:#ffcc00}
+#ttl{margin-top:22px;font-size:13px;color:#ffcc00;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+#qt{font-size:24px;font-weight:800;margin-top:4px}
+#say{margin-top:14px;background:rgba(255,255,255,.04);border-left:3px solid #ffcc00;border-radius:0 12px 12px 0;padding:16px 18px;font-size:15px;line-height:1.55;color:#dfe2ea;max-height:150px;overflow:auto}
+#ob{margin-top:16px;display:flex;align-items:center;gap:14px;background:rgba(0,0,0,.25);border-radius:12px;padding:14px 16px}
+#ob .ic{width:34px;height:34px;border-radius:9px;background:rgba(255,204,0,.14);display:flex;align-items:center;justify-content:center;color:#ffcc00;font-weight:900}
+#ob .t{flex:1}#ob .t div{font-size:12px;color:#8b90a0}#ob .t b{font-size:15px}
+#ob .p{font-size:16px;font-weight:800;color:#ffcc00;min-width:80px;text-align:right}
+#ob .bar{height:6px;margin-top:8px}
+#rw{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap}
+.rw{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.05);border-radius:10px;padding:9px 13px;font-weight:700;font-size:14px}
+.rw i{font-style:normal;width:22px;height:22px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900}
+.rw.m i{background:#2fbf63;color:#04210f}.rw.s i{background:#7b5cff}.rw.e i{background:#ffcc00;color:#1a1400}.rw.p i{background:#ff7a2f}
+#btns{margin-top:auto;display:flex;gap:12px;padding-top:18px}
+.b{height:46px;padding:0 26px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;letter-spacing:.03em;text-transform:uppercase;cursor:pointer;transition:filter .12s,transform .05s}
+.b:hover{filter:brightness(1.12)}.b:active{transform:translateY(1px)}
+.b.y{background:linear-gradient(#ffd84d,#f2b600);color:#1a1400;box-shadow:0 6px 18px rgba(255,190,0,.25)}
+.b.g{background:linear-gradient(#5be38f,#22a85a);color:#04210f}
+.b.d{background:rgba(255,255,255,.07);color:#dfe2ea}
+.b.r{background:rgba(255,80,80,.14);color:#ff8d8d}
+.b.off{opacity:.4;pointer-events:none}
+#hint{font-size:12px;color:#8b90a0;align-self:center;margin-left:auto}
+.done #ob .ic{background:rgba(61,220,132,.15);color:#3ddc84}
+
+/* Calm dark quest journal, consistent with the store and HUD. */
+html,body{font-family:Montserrat,"Segoe UI",Arial,sans-serif}
+#bg{background:rgba(5,8,12,.76)}#w{width:1184px;height:704px;border-radius:12px;background:#16191f;border:1px solid #30343d;box-shadow:0 24px 80px #0005;animation:none}
+#side{width:336px;flex:none;background:#12151a;border-color:#2b2e36}#side h1{font-size:22px;letter-spacing:-.02em;padding:32px 24px 8px;text-transform:none}#side h1 b{color:#efbb65}#side .sub{font-size:12px;line-height:1.5;padding:0 24px 28px;color:#969daa}
+#list{padding:0 16px 20px}.it{padding:18px 12px;margin-bottom:10px;border-radius:8px;min-height:94px;gap:12px;align-items:flex-start}.it.on{background:#efbb6510;box-shadow:inset 2px 0 #efbb65}.it .nm{font-size:14px}.it .ch{font-size:12px;line-height:1.6;white-space:normal;padding-right:0;margin-top:5px}.it .bd{position:static;align-self:flex-start;font-size:9px;padding:3px 5px;flex:none}.it .tx{padding-top:2px}.bar{background:#ffffff0b}.bar i{background:#efbb65}.av{border-radius:9px;background:#efbb651f;color:#efbb65;width:40px;height:40px;font-size:14px}.it.dn .av{background:#72bc8f20;color:#72bc8f}
+#main{padding:36px 36px 28px}#hd{padding-bottom:24px;border-bottom:1px solid #ffffff0b;gap:16px}#hd .av{width:56px;height:56px;font-size:19px}#hd .nm{font-size:21px;letter-spacing:-.02em}#hd .rl{font-size:13px;color:#a7adba;line-height:1.5;max-width:280px}#stp{font-size:11px;margin-right:40px;line-height:1.7;max-width:130px}#stp b{font-size:20px;color:#efbb65}
+#ttl{margin-top:26px;color:#efbb65;font-size:11px;letter-spacing:.12em}#qt{font-size:28px;letter-spacing:-.03em;line-height:1.25;margin-top:8px}#say{font-size:14px;line-height:1.65;padding:16px 20px;margin-top:18px;background:#ffffff03;border-radius:0 8px 8px 0;border-color:#efbb6560;max-height:160px;color:#c9cfdb}
+#ob{margin-top:20px;padding:16px;background:#20242c;border:1px solid #ffffff09;border-radius:8px}#ob .ic{background:#efbb6518;color:#efbb65}#ob .t div{color:#a2aab9;font-size:11px}#ob .t b{display:block;margin:5px 0;font-size:14px;line-height:1.5}#ob .p{color:#efbb65;font-size:14px}#rw{margin-top:18px;gap:8px}.rw{padding:8px 12px;font-size:12px;border:1px solid #ffffff0a;background:none;border-radius:6px}
+#btns{flex-wrap:wrap;gap:8px;padding-top:20px}#btns .b{font-size:11px;padding:0 16px;border-radius:7px;height:44px;letter-spacing:.02em}#btns .b.y{background:#efbb65;color:#1c160c;box-shadow:none}#btns .b.g{background:#72bc8f;color:#11271a}#hint{flex-basis:100%;font-size:11px;color:#a2aab9;line-height:1.5}#x{width:36px;height:36px;right:20px;top:22px;border-radius:6px}.bd.n{background:#efbb65}.bd.r{background:#72bc8f}
+@media(max-width:800px){#w{height:94vh;max-width:96vw}#side{width:240px}#side h1{font-size:18px;padding:24px 16px 8px}#side .sub{padding:0 16px 20px}#main{padding:24px 20px}#hd .nm{font-size:17px}#qt{font-size:24px}#stp{display:none}.it .bd{display:none}}
+@media(max-width:520px){#w{display:flex;flex-direction:column}#side{width:100%;height:142px;flex:none;border-right:0;border-bottom:1px solid #30343d}#side h1{font-size:16px;padding:14px 16px 4px}#side .sub{display:none}#list{display:flex;gap:8px;padding:6px 12px;overflow-x:auto;overflow-y:hidden}.it{min-width:220px;min-height:68px;padding:10px;margin:0}.it .ch{font-size:11px}.it .bar{display:none}#main{overflow:auto;padding:20px}#hd{padding-bottom:14px}#ttl{margin-top:16px}#qt{font-size:23px}#say{font-size:13px;padding:12px}#x{top:12px;right:12px}#ob{padding:10px}#btns{margin-top:16px}}
+</style><link rel="stylesheet" href="/Hud/dray-u4.css?v=20261018u4-dialog-old1&theme=20261018legacy2&cefstyle=20261018legacy2"></head><body>
+<div id="bg"><div id="w">
+ <div id="side"><h1>Истории <b>области</b></h1><div class="sub">Персонажи, задания и ваш прогресс</div><div id="list"></div></div>
+ <div id="main">
+  <div id="x" onclick="act('close')"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+  <div id="hd"><div class="av" id="hav"></div><div><div class="nm" id="hnm"></div><div class="rl" id="hrl"></div></div><div id="stp"></div></div>
+  <div id="ttl"></div><div id="qt"></div>
+  <div id="say"></div>
+  <div id="ob"><div class="ic">!</div><div class="t"><div>Цель задания</div><b id="obt"></b><div class="bar"><i id="obb"></i></div></div><div class="p" id="obp"></div></div>
+  <div id="rw"></div>
+  <div id="btns"></div>
+ </div>
+</div></div>
+<script>
+var C={},SEL=0,$=function(i){return document.getElementById(i)};
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function ini(n){n=String(n||'?').split(' ');return (n[0][0]||'')+(n[1]?n[1][0]:'')}
+function fm(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')}
+function em(n,v){try{cef.emit(n,v)}catch(e){}}
+function act(a,c){em('qs:act',a+(c===undefined?'':' '+c));if(a==='close')$('bg').classList.remove('on')}
+if(typeof cef!=='undefined'){
+ cef.on('qs:ch',function(v){var a=String(v).split('|');if(a.length<15)return;var r=(a[15]||'0~0~0~0').split('~');
+  C[+a[0]]={c:+a[0],nm:a[1],rl:a[2],st:+a[3],tot:+a[4],ch:a[5],s:+a[6],tt:a[7],tx:a[8],ob:a[9],pr:a[10],tr:+a[11],near:+a[12],lvl:+a[14],m:+r[0],sp:+r[1],ex:+r[2],px:+r[3]}});
+ cef.on('qs:show',function(s){SEL=+s;if(!C[SEL])SEL=0;$('bg').classList.add('on');draw()});
+ setTimeout(function(){em('qs:ready','1')},300);
+}
+document.addEventListener('keydown',function(e){if(e.keyCode===27||e.keyCode===8){e.preventDefault();act('close')}});
+var BADGE={0:['n','новое'],1:['a','в процессе'],2:['r','сдать']};
+function draw(){
+ var h='';for(var k in C){var q=C[k],pc=q.s===3?100:Math.max(0,Math.min(100,Math.round(q.st/Math.max(1,q.tot)*100))),cls=q.s===3?' dn':q.s===4?' lk':'',bd=BADGE[q.s];
+  h+='<div class="it'+cls+(q.c===SEL?' on':'')+'" onclick="SEL='+q.c+';draw()"><div class="av">'+esc(ini(q.nm))+'</div><div class="tx"><div class="nm">'+esc(q.nm)+'</div><div class="ch">'+esc(q.ch)+' · '+(q.s===3?'пройдено':q.s===4?'с '+q.lvl+' ур.':(q.st+1)+'/'+q.tot)+'</div><div class="bar"><i style="width:'+pc+'%"></i></div></div>'+(bd?'<span class="bd '+bd[0]+'">'+bd[1]+'</span>':'')+(q.tr?'':'')+'</div>'}
+ $('list').innerHTML=h;
+ var q=C[SEL];if(!q)return;
+ $('hav').textContent=ini(q.nm);$('hnm').textContent=q.nm;$('hrl').textContent=q.rl;
+ $('stp').innerHTML=q.s===3?'<b>100%</b>пройдено':'<b>'+Math.min(q.st+1,q.tot)+' / '+q.tot+'</b>'+esc(q.ch);
+ $('ttl').textContent=q.ch;$('qt').textContent=q.s===3?'Все задания выполнены':q.tt;
+ $('say').textContent=q.tx;
+ var p=q.pr.split('/'),cur=+p[0],g=+p[1]||1,done=q.s===2;
+ $('main').classList.toggle('done',done);
+ $('ob').style.display=(q.s===3||q.s===4)?'none':'flex';
+ $('obt').textContent=done?'Вернитесь к персонажу за наградой':q.ob;
+ $('obp').textContent=done?'Готово':(q.s===1&&g>1?fm(cur)+' / '+fm(g):(q.s===1?'В процессе':'—'));
+ $('obb').style.width=(done?100:Math.min(100,Math.round(cur/g*100)))+'%';
+ var r='';if(q.s!==3&&q.s!==4){if(q.m)r+='<div class="rw m"><i>₽</i>'+fm(q.m)+' руб.</div>';if(q.sp)r+='<div class="rw s"><i>★</i>'+q.sp+' спец. очк.</div>';if(q.ex)r+='<div class="rw e"><i>E</i>'+q.ex+' EXP</div>';if(q.px)r+='<div class="rw p"><i>P</i>'+q.px+' опыта Pass</div>'}
+ $('rw').innerHTML=r;
+ var b='';
+ if(q.s===0)b+='<div class="b y'+(q.near?'':' off')+'" onclick="act(\'accept\','+q.c+')">Принять</div>';
+ if(q.s===2)b+='<div class="b g'+(q.near?'':' off')+'" onclick="act(\'done\','+q.c+')">Получить награду</div>';
+ if(q.s!==3&&q.s!==4)b+='<div class="b d" onclick="act(\'track\','+q.c+')">'+(q.tr?'Обновить маршрут':'Отследить')+'</div>';
+ if(q.s===1)b+='<div class="b r" onclick="act(\'cancel\','+q.c+')">Отказаться</div>';
+ b+='<div class="b d" onclick="act(\'close\')">Закрыть</div>';
+ if((q.s===0||q.s===2)&&!q.near)b+='<div id="hint">Подойдите к персонажу, чтобы '+(q.s===0?'взять задание':'сдать задание')+'</div>';
+ $('btns').innerHTML=b;
+}
+</script></body></html>

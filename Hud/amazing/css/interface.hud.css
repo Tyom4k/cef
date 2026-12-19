@@ -1,0 +1,379 @@
+@font-face{font-family:"Gilroy-Bold";src:url("/Hud/amazing/css/fonts/Gilroy-Bold.woff") format("woff"),url("/Hud/amazing/css/fonts/Gilroy-Bold.woff2") format("woff2"), url("/Hud/amazing/css/fonts/Gilroy-Bold.ttf");font-weight:700;font-display:swap}@font-face{font-family:"Gilroy";src:url("/Hud/amazing/css/fonts/Gilroy-Bold.woff") format("woff");font-weight:700;font-display:swap}
+
+* {
+    box-sizing: border-box;
+    user-select: none;
+}
+
+body {
+    background-color: transparent !important;
+    margin: 0; 
+    padding: 0; 
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    font-family: 'Gilroy-Bold', 'Gilroy', sans-serif;
+    font-weight: 700;
+}
+
+/* ==========================================================================
+   MAIN HUD BLOCK (Увеличен пропорционально)
+   ========================================================================== */
+.amazing-main-hud-block {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 42vh;  /* Было 35vh */
+    height: 36vh; /* Было 30vh */
+}
+
+.amazing-main-hud-block .background {
+    margin: 0;
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 86vh;  /* Было 72.5vh */
+    pointer-events: none;
+}
+
+/* ==========================================================================
+   INFORMATION BLOCK (Инфо-плашки: Время, Дата, Имя, ID)
+   ========================================================================== */
+.amazing-main-hud-block .information-block {
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 2.2vh; /* Было 1.8vh */
+    display: flex;
+    align-items: center;
+    gap: 0.6vh;
+    z-index: 10;
+}
+
+.amazing-main-hud-block .information-block > div {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 2.1vh;
+    padding: 0 1.1vh;
+}
+
+.amazing-main-hud-block .information-block .time::before,
+.amazing-main-hud-block .information-block .data::before,
+.amazing-main-hud-block .information-block .name::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    transform: skew(25deg);
+    background-color: #f6f6f4;
+    border-radius: 1px;
+    z-index: 1;
+}
+
+.amazing-main-hud-block .information-block .time { min-width: 7.5vh; }
+.amazing-main-hud-block .information-block .data { min-width: 7.5vh; }
+.amazing-main-hud-block .information-block .name { min-width: 13vh; }
+
+.amazing-main-hud-block .information-block .id-svg-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 2.2vh;
+    padding: 0;
+}
+
+.amazing-main-hud-block .information-block .id-svg-wrapper svg {
+    height: 100%;
+    width: auto;
+    display: block;
+}
+
+.amazing-main-hud-block .information-block .id-svg-wrapper svg path {
+    fill: #ffd155;
+    transition: fill 0.2s ease;
+}
+
+.amazing-main-hud-block .information-block .id-svg-wrapper.admin-id svg path {
+    fill: #F76A6A;
+}
+
+.amazing-main-hud-block .information-block .id-svg-wrapper p {
+    position: absolute;
+    top: 50%;
+    left: 55%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+    padding: 0;
+}
+
+.amazing-main-hud-block .information-block p {
+    margin: 0;
+    text-align: center;
+    font-family: 'Gilroy-Bold', 'Gilroy', sans-serif;
+    font-size: 1.35vh; /* Было 1.15vh */
+    font-weight: 800;
+    color: #000000;
+    z-index: 2;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+/* ==========================================================================
+   LOGOTYPE & WEAPON
+   ========================================================================== */
+.logotype {
+    position: absolute;
+    width: 26vh; /* Было 22vh */
+    top: 3.4vh;
+    right: 1.8vh;
+}
+
+.weapon-block {
+    position: absolute;
+    top: 12.5vh;
+    right: 18vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.weapon-block img {
+    width: 13.5vh; /* Было 11vh */
+    height: auto;
+    object-fit: contain;
+}
+
+.weapon-block p {
+    margin: 0;
+    font-family: 'Gilroy-Bold', 'Gilroy', sans-serif;
+    color: #ffffff;
+    font-size: 1.8vh; /* Было 1.5vh */
+    font-weight: 800;
+}
+
+/* ==========================================================================
+   STATS (Броня, ХП, Розыск, Деньги)
+   ========================================================================== */
+.armour-block {
+    position: absolute;
+    top: 10.8vh;
+    right: 2.6vh;
+    display: flex;
+    align-items: center;
+    gap: 1.2vh;
+}
+
+.armour-text {
+    margin: 0;
+    font-family: 'Gilroy-Bold', 'Gilroy', sans-serif;
+    font-size: 2.5vh; /* Было 2.1vh */
+    color: #ffffff;
+    font-weight: 800;
+}
+
+.armour-logo {
+    width: 3.1vh;
+    height: 3.1vh;
+}
+
+.progress-health-block {
+    position: absolute;
+    top: 15.2vh;
+    right: 1.8vh;
+    display: flex;
+    align-items: center;
+    gap: 1.2vh;
+}
+
+.progress-health-block .text {
+    margin: 0;
+    font-family: 'Gilroy-Bold', 'Gilroy', sans-serif;
+    color: #ffffff;
+    font-size: 2.7vh; /* Было 2.3vh */
+    font-weight: 800;
+}
+
+.hp-circle-container {
+    position: relative;
+    width: 5.0vh; /* Было 4.2vh */
+    height: 5.0vh;
+    background-color: rgba(40, 50, 60, 0.75); 
+    border-radius: 50%; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hp-circle-container svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.progress-health-block .hp-icon {
+    position: relative;
+    z-index: 3;
+    width: 2.4vh;
+    height: 2.4vh;
+}
+
+.wanted-block {
+    position: absolute;
+    top: 21.2vh;
+    right: 2.6vh;
+    display: flex;
+    align-items: center;
+    gap: 1.2vh;
+}
+
+.wanted-text {
+    margin: 0;
+    font-family: 'Gilroy-Bold', 'Gilroy', sans-serif;
+    font-size: 2.2vh;
+    color: #ffffff;
+    font-weight: 800;
+}
+
+.wanted-logo {
+    width: 2.8vh;
+    height: 2.8vh;
+}
+
+.money-block {
+    position: absolute;
+    top: 26.2vh;
+    right: 2.6vh;
+    display: flex;
+    align-items: center;
+    gap: 1.4vh;
+}
+
+.money-block img {
+    width: 3.8vh;
+    height: auto;
+}
+
+.money-block p {
+    margin: 0;
+    font-family: 'Gilroy-Bold', 'Gilroy', sans-serif;
+    color: #ffffff;
+    font-size: 2.8vh; /* Было 2.4vh */
+    font-weight: 800;
+}
+
+/* ==========================================================================
+   RADAR BLOCK
+   ========================================================================== */
+.radar-block {
+    position: absolute;
+    bottom: 4vh;
+    left: 3vh;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.radar-container {
+    position: relative;
+    width: 32vh; /* Было 27vh */
+    height: 24vh; /* Было 20vh */
+}
+
+.radar-frame {
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    display: block;
+}
+
+.location-info {
+    display: flex;
+    align-items: center;
+    gap: 1vh;
+    margin-top: 1vh;
+}
+
+.location-icon {
+    height: 3.3vh;
+    width: auto;
+    object-fit: contain;
+}
+
+.location-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.location-text p {
+    margin: 0;
+    padding: 0;
+    line-height: 1.1;
+}
+
+.location-text .zone {
+    color: #ffffff;
+    font-size: 1.7vh;
+    font-weight: 800;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.location-text .street {
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 1.35vh;
+    font-weight: 600;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+
+.hints-block {
+    position: absolute;
+    top: 10px;
+    left: calc(100% + 1.2vh);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5vh;
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+.hint-item {
+    display: flex;
+    align-items: center;
+    gap: 0.8vh;
+    height: 2.2vh;
+}
+
+.hint-item .key-box {
+    background: rgba(0, 0, 0, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 3px;
+    color: #ffffff;
+    font-family: 'Gilroy-Bold', 'Gilroy', sans-serif;
+    font-weight: 800;
+    font-size: 1.05vh;
+    width: 3.2vh; 
+    height: 2.2vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+    flex-shrink: 0;
+}
+
+.hint-item .hint-text {
+    color: #ffffff;
+    font-family: 'Gilroy-Bold', 'Gilroy', sans-serif;
+    font-size: 1.25vh;
+    font-weight: 700;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.9);
+    line-height: 1;
+}

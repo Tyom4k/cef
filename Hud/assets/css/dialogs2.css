@@ -1,0 +1,44 @@
+/* ===== Диалоги в стиле "Работа Дайвер" ===== */
+#dialog_container{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:9999;
+ min-width:380px;max-width:760px;max-height:82vh;display:flex;flex-direction:column;
+ background:rgba(30,31,36,0.94);border-radius:26px;padding:14px 22px 22px;box-sizing:border-box;
+ box-shadow:0 20px 60px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.06);
+ font-family:"Montserrat-Regular","Montserrat","Proxima Nova Regular",Arial,sans-serif;color:#fff;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision;user-select:none;animation:dlgIn .16s ease-out}
+@keyframes dlgIn{from{opacity:0;transform:translate(-50%,-47%) scale(.97)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+#dialog_container .dlgGrip{width:38px;height:4px;border-radius:4px;background:rgba(255,255,255,.28);margin:0 auto 18px}
+#dialog_container .dialogHeader{font-size:27px;font-weight:800;letter-spacing:.2px;margin:0 0 16px 2px;line-height:1.15}
+#dialog_container.dlgTable .dialogHeader{font-size:17px;margin-bottom:12px}
+#dialog_container .dialogText{overflow-y:auto;max-height:58vh;font-size:15px;line-height:1.45}
+#dialog_container .dialogText::-webkit-scrollbar{width:5px}
+#dialog_container .dialogText::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2);border-radius:5px}
+#dialog_container .dlgMsg{background:rgba(255,255,255,.045);border-radius:14px;padding:16px 18px;color:rgba(255,255,255,.88);white-space:normal}
+/* список */
+#dialog_container .dlgList{background:rgba(255,255,255,.045);border-radius:14px;padding:4px;display:flex;flex-direction:column}
+#dialog_container .dialogItem{position:relative;padding:15px 40px 15px 18px;overflow:visible;font-size:15px;font-weight:700;color:#fff;border-radius:11px;cursor:pointer;
+ border-bottom:1px solid rgba(255,255,255,.06);transition:background .12s}
+#dialog_container .dialogItem:last-child{border-bottom:none}
+#dialog_container .dialogItem:hover{background:rgba(255,255,255,.06)}
+#dialog_container .dialogItem.white_back{background:linear-gradient(90deg,#5a4fe0,#6d5df2);border-bottom-color:transparent;box-shadow:0 4px 16px rgba(95,80,235,.35)}
+#dialog_container .dialogItem.white_back::after{content:"\203A";position:absolute;right:14px;top:50%;transform:translateY(-52%);font-size:22px;font-weight:400;opacity:.85}
+/* таблица */
+#dialog_container .dlgTbl{background:rgba(255,255,255,.035);border-radius:12px;padding:4px}
+#dialog_container .tablist_headers{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px;align-items:center}
+#dialog_container .dlgTbl .dialogItem{padding:9px 12px;font-size:12px;font-weight:600;border-radius:8px}
+#dialog_container .dlgTbl .dialogItem.white_back::after{display:none}
+#dialog_container .dlgTbl .dialogItem div:last-child,#dialog_container .dialogHeadRow div:last-child{text-align:right}
+#dialog_container .dialogHeadRow{padding:8px 12px;font-size:11px;font-weight:700;color:rgba(255,255,255,.45);text-transform:none;border-bottom:1px solid rgba(255,255,255,.07)}
+/* ввод */
+#dialog_container .dialog_input{display:block;width:100%;box-sizing:border-box;margin-top:14px;padding:14px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.1);
+ background:rgba(0,0,0,.28);color:#fff;font-size:16px;font-family:inherit;outline:none}
+#dialog_container .dialog_input:focus{border-color:#6d5df2;box-shadow:0 0 0 3px rgba(109,93,242,.25)}
+/* кнопки */
+#dialog_container .buttons{display:flex;gap:10px;margin-top:20px}
+#dialog_container .clickBtn{flex:1;display:flex;align-items:center;justify-content:center;gap:12px;height:56px;border-radius:16px;font-size:17px;font-weight:700;cursor:pointer;transition:filter .12s,transform .08s}
+#dialog_container .clickBtn:hover{filter:brightness(1.08)}
+#dialog_container .clickBtn:active{transform:scale(.98)}
+#dialog_container .clickBtn1{background:linear-gradient(180deg,#36d66a,#25bf57);box-shadow:0 6px 20px rgba(40,200,90,.35)}
+#dialog_container .clickBtn2{background:rgba(255,255,255,.07);color:#fff}
+#dialog_container .dlgKey{font-size:10px;font-weight:700;letter-spacing:.4px;padding:5px 9px;border-radius:8px;background:rgba(0,0,0,.28);color:rgba(255,255,255,.85)}
+#dialog_container.dlgTable .buttons{justify-content:center}
+#dialog_container.dlgTable .clickBtn{flex:0 0 220px;height:40px;font-size:14px;border-radius:12px}
+#dialog_container.dlgTable .dlgKey{display:none}

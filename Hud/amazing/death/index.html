@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<title>death</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;background:transparent;font-family:Arial,Helvetica,sans-serif;user-select:none}
+#w{position:fixed;inset:0;display:none;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.9)}
+#w.on{display:block;animation:fi .6s ease}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(120,0,0,0) 35%,rgba(110,0,0,.35) 65%,rgba(70,0,0,.8) 100%);animation:pl 2.4s ease-in-out infinite}
+@keyframes pl{0%,100%{opacity:.85}50%{opacity:1}}
+#bl{position:absolute;inset:0;pointer-events:none}
+.d{position:absolute;border-radius:50%;background:#8a0a12;box-shadow:0 0 3px 1px rgba(110,0,8,.7)}
+.s{position:absolute;height:6px;border-radius:6px;background:linear-gradient(90deg,rgba(110,0,6,0),#8a0710 60%,#6a0006);transform-origin:left center;filter:blur(1.5px)}
+#hd{position:absolute;top:19%;left:0;right:0;text-align:center}
+#hd h1{font-size:26px;font-weight:700;letter-spacing:.3px}
+#hd p{margin-top:8px;font-size:14px;opacity:.9}
+#lf{position:absolute;left:1.5%;top:52%;font-size:14px;line-height:22px}
+#lf b{font-weight:700}
+#rt{position:absolute;right:1.5%;top:26%;width:300px;text-align:right;font-size:12.5px;line-height:17px;opacity:.92}
+#rt p{margin-bottom:12px}
+#bt{position:absolute;left:0;right:0;bottom:4%;display:flex;justify-content:center;gap:4px}
+#bt button{width:230px;height:34px;border:0;color:#fff;font-size:13px;white-space:nowrap;font-family:inherit;cursor:pointer;text-shadow:0 1px 2px rgba(0,0,0,.6);transition:filter .15s}
+#bt button:hover{filter:brightness(1.18)}
+#bt button:disabled{filter:grayscale(.6) brightness(.8);cursor:default}
+#b1{background:#b3262b}#b2{background:#55962b}#b3{background:#d0782a}
+#st{position:absolute;left:0;right:0;bottom:calc(4% + 44px);text-align:center;font-size:13px;color:#9be37a;display:none}
+#bt button{min-height:44px;height:44px;font-size:14px}#bt button:focus-visible{outline:2px solid #fff;outline-offset:3px}#st{bottom:calc(4% + 56px)}
+@media(max-width:760px){#hd{top:10%;padding:0 16px}#hd h1{font-size:23px}#rt{top:27%;right:16px;width:calc(100% - 32px);max-width:320px;font-size:14px;line-height:20px}#lf{left:16px;top:58%}#bt{left:16px;right:16px;bottom:16px;flex-direction:column;gap:8px}#bt button{width:100%;white-space:normal}#st{bottom:180px;padding:0 16px}}
+@media(prefers-reduced-motion:reduce){#w.on,#vig{animation:none}}
+</style><link rel="stylesheet" href="/Hud/dray-u4.css?v=20261018u4-dialog-old1&theme=20261018legacy2&cefstyle=20261018legacy2"></head><body>
+<div id="w">
+ <div id="vig"></div><div id="bl"></div>
+ <div id="hd"><h1>Вы при смерти!</h1><p>У Вас кровотечение и несколько переломов</p></div>
+ <div id="lf">Крови в организме: <b id="blood">5040</b> мл.<br>До потери сознания: <b id="tm">3 мин 0 сек.</b></div>
+ <div id="rt">
+  <p>В среднем у человека 6 литров крови, но Вы теряете её слишком быстро.</p>
+  <p>Как только крови останется слишком мало — Вы потеряете сознание и отправитесь в больницу.</p>
+  <p>Вы можете вызвать скорую помощь и дождаться медиков на месте.</p>
+  <p>Также Вы можете самостоятельно прийти в себя, используя Адреналин (30 HP) или Адреналин S (160 HP) из аптеки.</p>
+ </div>
+ <div id="st">Скорая помощь вызвана. Ожидайте медиков.</div>
+ <div id="bt">
+  <button id="b1">Потерять сознание</button>
+  <button id="b2">Вызвать скорую помощь</button>
+  <button id="b3">Адреналин · 30 HP</button><button id="b4" style="background:#a34255">Адреналин S · 160 HP</button>
+ </div>
+</div>
+<script>
+var W=document.getElementById('w'),BL=document.getElementById('blood'),TM=document.getElementById('tm'),ST=document.getElementById('st');
+var T=180,B0=5040,left=0,blood=0,iv=null,lock=0;
+function em(n){try{if(window.cef)cef.emit(n,'1')}catch(e){}}
+function r(a,b){return a+Math.random()*(b-a)}
+function splat(){var c=document.getElementById('bl');c.innerHTML='';var vw=innerWidth,vh=innerHeight,i,e;
+ for(i=0;i<70;i++){e=document.createElement('div');e.className='d';var z=Math.random()<.85?r(4,14):r(20,46);
+  var x,y,sd=Math.random();if(sd<.3){x=r(0,vw*.22);y=r(0,vh)}else if(sd<.6){x=r(vw*.78,vw);y=r(0,vh)}else if(sd<.8){x=r(0,vw);y=r(0,vh*.15)}else{x=r(vw*.1,vw*.9);y=r(vh*.25,vh)}
+  if(Math.random()<.3){x=r(vw*.15,vw*.85);y=r(vh*.1,vh*.9);z=r(3,7)}
+  e.style.cssText='left:'+x+'px;top:'+y+'px;width:'+z+'px;height:'+(z*r(.8,1.25))+'px;opacity:'+r(.55,.95);c.appendChild(e)}
+ for(i=0;i<9;i++){e=document.createElement('div');e.className='s';var L=r(vw*.08,vw*.22),cor=i%3,x0,y0,a;
+  if(cor==0){x0=r(-20,vw*.08);y0=r(0,vh*.3);a=r(-10,35)}else if(cor==1){x0=r(vw*.82,vw);y0=r(0,vh*.35);a=r(150,200)}else{x0=r(vw*.8,vw);y0=r(vh*.75,vh);a=r(170,210)}
+  e.style.cssText='left:'+x0+'px;top:'+y0+'px;width:'+L+'px;height:'+r(3,9)+'px;transform:rotate('+a+'deg);opacity:'+r(.5,.85);c.appendChild(e)}}
+function draw(){BL.textContent=Math.max(0,Math.round(blood));var m=Math.floor(left/60),s=left%60;TM.textContent=m+' мин '+s+' сек.'}
+function show(b,sec,called){blood=+b||B0;left=Math.max(0,+sec||0);var d=left>0?(blood-1500)/left:0;
+ if(!W.classList.contains('on')){splat();W.classList.add('on')}
+ lock=0;setCalled(+called===1);draw();clearInterval(iv);
+ iv=setInterval(function(){if(left>0){left--;blood-=d+r(-3,3);if(blood<1500)blood=1500;draw()}},1000)}
+function setCalled(c){document.getElementById('b2').disabled=c;ST.style.display=c?'block':'none'}
+function hide(){W.classList.remove('on');clearInterval(iv)}
+function click(n){if(lock)return;lock=1;setTimeout(function(){lock=0},1500);em(n)}
+document.getElementById('b1').onclick=function(){click('death:faint')};
+document.getElementById('b2').onclick=function(){click('death:call')};
+document.getElementById('b3').onclick=function(){if(lock)return;lock=1;setTimeout(()=>lock=0,1500);if(window.cef)cef.emit('death:adren','0')};document.getElementById('b4').onclick=function(){click('death:adren')};
+var bridgeBound=false,bridgeTimer=null,readyTimer=null,received=false;
+function bindDeath(){
+ var bus=window.cef;if(bridgeBound)return true;if(!bus||typeof bus.on!=='function'||typeof bus.emit!=='function')return false;
+ bridgeBound=true;clearInterval(bridgeTimer);
+ bus.on('death:show',function(b,s,c,a,as){received=true;clearInterval(readyTimer);show(b,s,c);if(a!==undefined){document.getElementById('b3').disabled=+a<1;document.getElementById('b4').disabled=+as<1;}});
+ bus.on('death:hide',hide);
+ bus.on('death:ping',function(epoch){bus.emit('death:pong',String(epoch));});
+ bus.emit('death:ready','1');
+ if(!received)readyTimer=setInterval(function(){if(received){clearInterval(readyTimer);return;}bus.emit('death:ready','1');},1500);
+ return true;
+}
+if(!bindDeath())bridgeTimer=setInterval(bindDeath,100);
+</script></body></html>

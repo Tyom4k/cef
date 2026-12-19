@@ -1,0 +1,121 @@
+#message {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    position: fixed;
+    left: 50%;
+    bottom: -80px;
+    transform: translateX(-50%);
+    padding: 8px 16px;
+    background: #f0f0f0;
+    border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    color: #1a1a1a;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transition: bottom 0.35s ease, opacity 0.35s ease;
+    white-space: nowrap;
+}
+
+#message.show {
+    bottom: 18vh;
+    opacity: 1;
+}
+
+#key {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 26px;
+    height: 26px;
+    padding: 0 8px;
+    background: #2a2a2ad1;
+    color: #fff;
+    border-radius: 3px;
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 1;
+}
+
+/* --- адаптация --- */
+@media (max-width: 1600px) {
+    #message {
+        font-size: 14px;
+        padding: 7px 14px;
+    }
+    #key {
+        min-width: 24px;
+        height: 24px;
+        font-size: 13px;
+    }
+    #message.show {
+        bottom: 16vh;
+    }
+}
+
+@media (max-width: 1440px) {
+    #message {
+        font-size: 13.5px;
+        padding: 6px 13px;
+        gap: 7px;
+    }
+    #key {
+        min-width: 23px;
+        height: 23px;
+        font-size: 12.5px;
+        padding: 0 7px;
+    }
+    #message.show {
+        bottom: 15vh;
+    }
+}
+
+@media (max-width: 1360px) {
+    #message {
+        font-size: 13px;
+        padding: 6px 12px;
+    }
+    #key {
+        min-width: 22px;
+        height: 22px;
+        font-size: 12px;
+    }
+    #message.show {
+        bottom: 14vh;
+    }
+}
+
+@media (max-width: 1280px) {
+    #message {
+        font-size: 12.5px;
+        padding: 5px 11px;
+        gap: 6px;
+    }
+    #key {
+        min-width: 21px;
+        height: 21px;
+        font-size: 11.5px;
+        padding: 0 6px;
+    }
+    #message.show {
+        bottom: 13vh;
+    }
+}
+
+@media (min-width: 1920px) {
+    #message {
+        font-size: 16px;
+        padding: 9px 18px;
+    }
+    #key {
+        min-width: 28px;
+        height: 28px;
+        font-size: 15px;
+    }
+    #message.show {
+        bottom: 17vh;
+    }
+}

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Склад Организации</title>
+  <link rel="stylesheet" href="css/style.css?theme=20261018legacy2&cefstyle=20261018legacy2">
+  <script src="/lib/vue.min.js?theme=20261018legacy2&cefstyle=20261018legacy2"></script>
+<link rel="stylesheet" href="/Hud/dray-u4.css?v=20261018u4-dialog-old1&theme=20261018legacy2&cefstyle=20261018legacy2"></head>
+<body>
+
+  <div id="app" class="zenettany__viewport">
+    <div 
+      v-show="visible" 
+      class="zenettany__dialog-frame"
+    >
+      <header class="zenettany__header-bar">
+        <h1 class="zenettany__title-main">{{ title }}</h1>
+        <div class="zenettany__close-trigger" @click="closeWarehouse">
+          <span class="zenettany__key-badge">Esc</span>
+          <span class="zenettany__close-label">Закрыть</span>
+        </div>
+      </header>
+
+      <main class="zenettany__grid-container">
+        <div class="zenettany__items-grid">
+          <div 
+            v-for="item in items" 
+            :key="item.id" 
+            class="zenettany__item-card"
+            @click="takeItem(item.id)"
+          >
+            <!-- Изображение предмета -->
+            <div class="zenettany__preview-box">
+              <img 
+                :src="'img/' + item.id + '.png'" 
+                :alt="item.name || ''"
+                class="zenettany__preview-img"
+                @error="onImageError"
+              />
+            </div>
+
+            <!-- Кол-во патронов / материалов (показывается всегда, если есть) -->
+            <div v-if="item.reqs && item.reqs.length" class="zenettany__reqs-wrapper">
+              <div 
+                v-for="(req, idx) in item.reqs" 
+                :key="idx" 
+                class="zenettany__req-badge"
+              >
+                <img 
+                  :src="'img/' + (req.icon || 'ammo') + '.png'" 
+                  class="zenettany__req-icon"
+                  @error="onImageError"
+                />
+                <span class="zenettany__req-count">{{ req.val }}</span>
+              </div>
+            </div>
+
+            <!-- Название предмета (появляется ТОЛЬКО при наведении) -->
+            <div v-if="item.name" class="zenettany__item-title">
+              {{ item.name }}
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/script.js?theme=20261018legacy2&cefstyle=20261018legacy2"></script>
+</body>
+</html>

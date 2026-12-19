@@ -1,0 +1,67 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><title>Создание оружия</title>
+<style>
+@font-face{font-family:'PN';src:url('../css/fonts/ProximaNova-Bold.ttf')}
+@font-face{font-family:'GM';src:url('../css/fonts/Gotham Pro Medium.ttf')}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:100vw;height:100vh;overflow:hidden;background:transparent;font-family:'PN',Arial,sans-serif;user-select:none}
+.dlg{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:linear-gradient(to bottom right,#1a1a1c,#201f24);border:1px solid #444;border-radius:5px;box-shadow:0 0 20px rgba(0,0,0,.5);color:#fff;overflow:hidden;display:none}
+.dlg.on{display:block}
+.hd{padding:14px 22px 8px;display:flex;align-items:center}
+.hd::after{content:"";flex-grow:1;height:1px;background:linear-gradient(to right,rgba(255,255,255,.25),rgba(255,255,255,0));margin:6px 0 0 10px}
+.tt{font-family:'GM',Arial,sans-serif;font-size:25px;color:#e69348;text-transform:uppercase;letter-spacing:.15vh}
+.btns{display:flex;gap:9px;padding:6px 22px 20px}
+.b{flex:1;height:44px;border:0;border-radius:3px;color:#fff;font-family:'PN',Arial,sans-serif;font-size:14px;text-transform:uppercase;cursor:pointer;transition:filter .15s}
+.b:hover{filter:brightness(1.12)}.b:disabled{filter:grayscale(.7) brightness(.6);cursor:default}
+.g{background:linear-gradient(90deg,#2db84d,#5fd85a)}.bl{background:linear-gradient(90deg,#1478d6,#36a2ff)}.gr{background:#3b3b40}
+.toast{position:fixed;left:50%;bottom:9vh;transform:translateX(-50%);background:rgba(20,20,22,.92);border-left:3px solid #e69348;padding:10px 16px;border-radius:3px;font-size:14px;color:#fff;opacity:0;transition:opacity .25s;pointer-events:none;max-width:70vw}
+.toast.on{opacity:1}.toast.ok{border-color:#3ddc84}.toast.er{border-color:#ff5f4a}
+
+.dlg{width:780px}
+.res{display:flex;gap:10px;padding:2px 22px 12px}
+.res div{display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.45);border-radius:3px;padding:6px 12px 6px 6px;font-size:14px}
+.res img{width:34px;height:34px;object-fit:contain}.res b{color:#e69348}
+.gd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 22px 12px;max-height:58vh;overflow-y:auto}.gd::-webkit-scrollbar{width:0}
+.c{position:relative;background:rgba(0,0,0,.45);border:1px solid transparent;border-radius:3px;padding:8px 8px 10px;cursor:pointer;transition:background .15s,border-color .15s}
+.c:hover{background:rgba(255,255,255,.05)}.c.sel{border-color:#e69348;background:rgba(230,147,72,.12)}
+.c .im{height:66px;display:flex;align-items:center;justify-content:center}.c .im img{max-width:100%;max-height:66px;object-fit:contain}
+.c .n{font-size:14px;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c .p{font-size:12px;color:#aaa;margin-top:3px}.c .p b{color:#e69348}.c .p b.no{color:#ff6a55}
+.c .rc{position:absolute;top:6px;right:6px;width:30px;height:30px;border-radius:3px;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center}
+.c .rc img{width:26px;height:26px;object-fit:contain}.c .rc.no{box-shadow:inset 0 0 0 1px #ff6a55}.c .rc.ok{box-shadow:inset 0 0 0 1px #3ddc84}
+.c.lock .im img{filter:grayscale(1) brightness(.55)}
+.inf{padding:0 22px 6px;font-size:13px;color:#bbb;min-height:22px}.inf b{color:#fff}
+</style><link rel="stylesheet" href="/Hud/dray-u4.css?v=20261018u4-dialog-old1&theme=20261018legacy2&cefstyle=20261018legacy2"></head><body>
+<div class="dlg" id="d"><div class="hd"><div class="tt">Создание оружия</div></div>
+<div class="res"><div><img src="/almazing/images/inventory/items/scrap.png">Материалы: <b id="m">0</b> ед.</div><div><img src="/almazing/images/inventory/items/ammo.png">Патроны: <b id="p">0</b> шт.</div></div>
+<div class="gd" id="g"></div>
+<div class="inf" id="inf">Выберите оружие. Для некоторых нужен рецепт в инвентаре.</div>
+<div class="btns"><button class="b g" id="b1" disabled>Создать</button><button class="b gr" id="b3">Закрыть</button></div></div>
+<div class="toast" id="to"></div>
+<script>
+var SEL=-1,D={m:0,p:0,l:[]},TT=0;function $(i){return document.getElementById(i)}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function em(e,v){try{cef.emit(e,v)}catch(x){}}
+var IM='/almazing/images/inventory/items/';
+function get(id){for(var i=0;i<D.l.length;i++)if(D.l[i][0]===id)return D.l[i];return null}
+function draw(){$('m').textContent=D.m;$('p').textContent=D.p;var h='';
+ D.l.forEach(function(x){var id=x[0],n=x[1],mt=x[2],am=x[3],rc=x[4],has=x[5];
+  h+='<div class="c'+(SEL===id?' sel':'')+(has?'':' lock')+'" data-id="'+id+'"><div class="im"><img src="'+IM+'weapons/'+id+'.png"></div><div class="n">'+esc(n)+'</div>'+
+  '<div class="p"><b'+(D.m<mt?' class="no"':'')+'>'+mt+'</b> мат. · до '+am+' пт.</div>'+
+  (rc?'<div class="rc '+(has?'ok':'no')+'" title="'+(has?'Рецепт есть':'Нужен рецепт')+'"><img src="'+IM+'recipe-'+rc+'.png"></div>':'')+'</div>'});
+ $('g').innerHTML=h;var x=get(SEL);
+ if(!x){$('inf').innerHTML='Выберите оружие. Для некоторых нужен рецепт в инвентаре.';$('b1').disabled=true;return}
+ var why=!x[5]?'нужен рецепт «'+esc(x[1])+'» (покупается у продавца рецептов)':D.m<x[2]?'не хватает материалов ('+D.m+' / '+x[2]+')':D.p<1?'нет патронов':'';
+ $('inf').innerHTML='<b>'+esc(x[1])+'</b>: '+x[2]+' ед. материалов, заряжается до '+x[3]+' патронов.'+(why?' <span style="color:#ff6a55">— '+why+'</span>':'');
+ $('b1').disabled=!!why;}
+$('g').onclick=function(e){var c=e.target.closest('.c');if(!c)return;SEL=+c.dataset.id;draw()};
+$('b1').onclick=function(){if(SEL>0)em('craft:make',String(SEL))};
+function cls(){$('d').classList.remove('on');em('craft:close','1')}
+$('b3').onclick=cls;window.addEventListener('keydown',function(e){if(e.key==='Escape')cls()});
+function toast(ok,t){var el=$('to');el.textContent=t.replace(/^\[[^\]]*\]\s*/,'');el.className='toast on '+(ok?'ok':'er');clearTimeout(TT);TT=setTimeout(function(){el.className='toast'},2600)}
+if(typeof cef!=='undefined'){
+ cef.on('craft:data',function(j){try{D=JSON.parse(j)}catch(e){return}$('d').classList.add('on');draw()});
+ cef.on('craft:toast',function(v){v=String(v);var i=v.indexOf('|');toast(v.slice(0,i)==='1',v.slice(i+1))});
+ em('craft:ready','1');
+}else{D={m:70,p:120,l:[[22,'АП Стечкина',15,34,0,1],[24,'Пистолет ТТ',20,35,0,1],[30,'АК-47',60,90,84,0],[33,'ВСС «Винторез»',80,40,78,1]]};$('d').classList.add('on');draw()}
+function fit(){$('d').style.transform='translate(-50%,-50%) scale('+Math.max(.8,innerHeight/800).toFixed(3)+')'}fit();addEventListener('resize',fit);
+</script></body></html>

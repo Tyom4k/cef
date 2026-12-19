@@ -1,0 +1,65 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
+<link rel="stylesheet" href="/lib/montserrat.css?theme=20261018legacy2&cefstyle=20261018legacy2">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:transparent;font-family:Montserrat,Arial,sans-serif;color:#fff;user-select:none}
+#bg{position:fixed;inset:0;background:rgba(5,6,9,.6);opacity:0;transition:.2s}
+#w{position:fixed;left:50%;top:50%;width:1120px;max-width:96vw;height:660px;max-height:92vh;transform:translate(-50%,-46%) scale(.97);opacity:0;transition:.22s;border-radius:22px;background:linear-gradient(160deg,#16181e,#101116 60%);box-shadow:0 0 0 2px #22242b,0 30px 80px rgba(0,0,0,.6);display:flex;overflow:hidden}
+body.on #bg{opacity:1}body.on #w{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#side{width:400px;padding:26px 24px;display:flex;flex-direction:column;border-right:1px solid rgba(255,255,255,.05)}
+h1{font-size:22px;font-weight:800}h1 span{color:#ff9a1a}
+.sub{color:#8d8f96;font-size:13px;margin:4px 0 18px}
+#l{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+.it{display:flex;align-items:center;gap:12px;padding:14px;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.05);cursor:pointer;transition:.12s}
+.it:hover{background:rgba(255,255,255,.07)}.it.s{border-color:#ff9a1a;background:rgba(255,154,26,.1)}
+.it.na{opacity:.4;cursor:default}
+.n{width:34px;height:34px;border-radius:9px;background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0}
+.it.s .n{background:#ff9a1a;color:#1b1206}
+.t{flex:1;min-width:0}.t b{display:block;font-size:14px}.t span{font-size:12px;color:#8d8f96}
+.cur{font-size:10px;font-weight:700;color:#3ecf6e;background:rgba(62,207,110,.12);padding:3px 7px;border-radius:6px}
+.ck{display:flex;align-items:center;gap:10px;margin:14px 0;font-size:13px;color:#cfd0d4;cursor:pointer}
+.ck i{width:20px;height:20px;border-radius:6px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:13px}
+.ck.on i{background:#ff9a1a;color:#1b1206}
+.bt{display:flex;gap:10px}
+.b{flex:1;padding:14px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer;background:rgba(255,255,255,.06);color:#e6e7ea;border:0;font-family:inherit;text-align:center}
+.b:hover{background:rgba(255,255,255,.12)}.b.p{background:#ff9a1a;color:#1b1206}.b.p:hover{background:#ffad42}
+#mp{flex:1;position:relative;overflow:hidden;background:#0d1014}
+#mi{position:absolute;left:0;top:0;transform-origin:0 0;transition:transform .45s ease}
+#mi img{display:block;width:2048px;height:2048px}
+.mk{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:#2a2c33;border:3px solid #fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;box-shadow:0 4px 12px rgba(0,0,0,.6);cursor:pointer}
+.mk.s{background:#ff9a1a;color:#1b1206;width:38px;height:38px;margin:-19px 0 0 -19px;font-size:14px;z-index:2}
+.hint{position:absolute;left:16px;bottom:14px;font-size:11px;color:#a4a6ad;background:rgba(0,0,0,.5);padding:6px 10px;border-radius:7px}
+</style><link rel="stylesheet" href="/Hud/dray-u4.css?v=20261018u4-dialog-old1&theme=20261018legacy2&cefstyle=20261018legacy2"></head><body>
+<div id="bg"></div>
+<div id="w">
+ <div id="side">
+  <h1>Место <span>появления</span></h1>
+  <div class="sub">Выберите, где вы будете появляться в игре</div>
+  <div id="l"></div>
+  <div class="bt"><div class="b" onclick="cl()">Закрыть</div><div class="b p" onclick="pk()">Появиться здесь</div></div>
+ </div>
+ <div id="mp"><div id="mi"><img src="../map/map_veg.jpg?v=1"><div id="mks"></div></div><div class="hint">/spawnmenu — открыть это меню снова</div></div>
+</div>
+<script>
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let D={cur:0,ns:0,l:[]},S=0;
+const w2m=(x,y)=>[(x+3000)*2048/6000,(3000-y)*2048/6000];
+function cl(){cef.emit('spawn:close','1');}
+function pk(){const r=D.l.find(r=>r[0]===S);if(!r||!r[3])return;cef.emit('spawn:pick',S+' 0');}
+function has(r){return r[3]&&(Math.abs(r[4])>1||Math.abs(r[5])>1);}
+function sel(id){const r=D.l.find(r=>r[0]===id);if(!r||!r[3])return;S=id;draw();}
+function draw(){
+ $('l').innerHTML=D.l.map((r,i)=>`<div class="it${r[0]===S?' s':''}${r[3]?'':' na'}" onclick="sel(${r[0]})"><div class="n">${i+1}</div><div class="t"><b>${esc(r[1])}</b><span>${esc(r[2])}</span></div>${r[0]===D.cur?'<span class="cur">ТЕКУЩЕЕ</span>':''}</div>`).join('');
+ let k=1;$('mks').innerHTML=D.l.map((r,i)=>{if(!has(r))return'';const p=w2m(r[4],r[5]);return `<div class="mk${r[0]===S?' s':''}" style="left:${p[0]}px;top:${p[1]}px" onclick="sel(${r[0]})">${i+1}</div>`}).join('');
+ const mp=$('mp'),W=mp.clientWidth,H=mp.clientHeight,r=D.l.find(r=>r[0]===S);
+ let z,cx,cy;if(r&&has(r)){z=1.1;[cx,cy]=w2m(r[4],r[5]);}else{z=Math.max(W,H)/2048;cx=1024;cy=1024;}
+ let tx=W/2-cx*z,ty=H/2-cy*z;tx=Math.min(0,Math.max(W-2048*z,tx));ty=Math.min(0,Math.max(H-2048*z,ty));
+ $('mi').style.transform=`translate(${tx}px,${ty}px) scale(${z})`;}
+cef.on('spawn:data',j=>{try{D=JSON.parse(j)}catch(e){return}
+ S=D.l.some(r=>r[0]===D.cur&&r[3])?D.cur:0;draw();});
+addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();cl();}else if(e.key==='Enter')pk();else if(/^[1-9]$/.test(e.key)){const r=D.l[+e.key-1];if(r)sel(r[0]);}});
+addEventListener('resize',draw);
+requestAnimationFrame(()=>document.body.classList.add('on'));
+cef.emit('spawn:ready','1');
+</script></body></html>

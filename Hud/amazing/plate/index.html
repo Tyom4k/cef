@@ -1,0 +1,87 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
+<link rel="stylesheet" href="/lib/montserrat.css?theme=20261018legacy2&cefstyle=20261018legacy2">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:transparent;font-family:Montserrat,Arial,sans-serif;color:#fff;user-select:none}
+#bg{position:fixed;inset:0;background:rgba(5,6,9,.6);opacity:0;transition:.2s}
+#w{position:fixed;left:50%;top:50%;width:820px;max-width:95vw;transform:translate(-50%,-46%) scale(.97);opacity:0;transition:.22s;border-radius:22px;background:linear-gradient(160deg,#16181e,#101116 60%);box-shadow:0 0 0 2px #22242b,0 30px 80px rgba(0,0,0,.6);padding:28px 30px 26px}
+body.on #bg{opacity:1}body.on #w{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.hd{display:flex;align-items:center;gap:14px}
+h1{font-size:22px;font-weight:800}h1 span{color:#ff9a1a}
+.x{margin-left:auto;width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:24px;color:#a4a6ad}.x:hover{background:rgba(255,255,255,.12);color:#fff}
+.sub{color:#8d8f96;font-size:13px;margin:4px 0 22px}
+.stage{position:relative;display:flex;flex-direction:column;align-items:center;padding:30px 0 22px;border-radius:16px;background:radial-gradient(ellipse at center,rgba(255,154,26,.08),transparent 70%);transition:background .4s}
+.stage.t1{background:radial-gradient(ellipse at center,rgba(58,160,255,.16),transparent 70%)}
+.stage.t2{background:radial-gradient(ellipse at center,rgba(176,90,255,.2),transparent 70%)}
+.stage.t3{background:radial-gradient(ellipse at center,rgba(255,200,40,.28),transparent 70%)}
+.plate{display:flex;align-items:stretch;height:118px;border:4px solid #111;border-radius:12px;background:#f4f4f2;color:#111;box-shadow:0 12px 40px rgba(0,0,0,.55),inset 0 0 0 2px #fff;overflow:hidden}
+.main{display:flex;align-items:flex-end;padding:0 18px 10px;gap:2px}
+.c{width:58px;height:96px;overflow:hidden;position:relative;font-weight:800;text-align:center}
+.c.d{width:62px}
+.c .r{position:absolute;left:0;right:0;top:0;display:flex;flex-direction:column}
+.c .r b{height:96px;line-height:104px;display:block}
+.c.l .r b{font-size:74px}.c.d .r b{font-size:96px;line-height:100px}
+.reg{width:112px;border-left:4px solid #111;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.reg b{font-size:44px;font-weight:800;line-height:1}
+.rus{display:flex;align-items:center;gap:6px;font-size:16px;font-weight:800}
+.fl{width:30px;height:18px;border:1px solid #333;background:linear-gradient(#fff 33.3%,#1c3fc4 33.3% 66.6%,#d52b1e 66.6%)}
+.tier{margin-top:20px;height:34px;padding:0 18px;border-radius:17px;display:flex;align-items:center;font-weight:800;font-size:14px;letter-spacing:.5px;opacity:0;transform:translateY(8px);transition:.3s;background:rgba(255,255,255,.08)}
+.tier.on{opacity:1;transform:none}
+.tier.t1{background:rgba(58,160,255,.2);color:#7cc2ff}.tier.t2{background:rgba(176,90,255,.25);color:#d4a6ff}.tier.t3{background:linear-gradient(90deg,#ffcf3a,#ff9a1a);color:#2a1700;box-shadow:0 0 30px rgba(255,190,40,.6)}
+.cur{color:#8d8f96;font-size:12px;margin-top:10px;min-height:16px}
+.odds{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0}
+.od{padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.05)}
+.od b{display:block;font-size:13px}.od span{font-size:11px;color:#8d8f96}
+.od.t1 b{color:#7cc2ff}.od.t2 b{color:#d4a6ff}.od.t3 b{color:#ffcf3a}
+.bar{display:flex;gap:10px;align-items:center}
+.money{color:#8d8f96;font-size:13px;margin-right:auto}.money b{color:#3ecf6e}
+.b{padding:14px 22px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer;background:rgba(255,255,255,.06);color:#e6e7ea;border:0;font-family:inherit}
+.b:hover{background:rgba(255,255,255,.12)}.b.p{background:#ff9a1a;color:#1b1206}.b.p:hover{background:#ffad42}.b.g{background:#3ecf6e;color:#06210f}.b.g:hover{background:#56dc83}
+.b.dis{opacity:.4;pointer-events:none}.b.hid{display:none}
+#toast{position:fixed;left:50%;bottom:40px;transform:translate(-50%,20px);opacity:0;transition:.2s;padding:12px 20px;border-radius:10px;background:#1d1f25;font-weight:600;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.5);border-left:4px solid #3ecf6e}
+#toast.on{opacity:1;transform:translate(-50%,0)}#toast.bad{border-left-color:#e5383b}
+.hint{color:#6f7178;font-size:11px;margin-top:12px}
+</style><link rel="stylesheet" href="/Hud/dray-u4.css?v=20261018u4-dialog-old1&theme=20261018legacy2&cefstyle=20261018legacy2"></head><body>
+<div id="bg"></div>
+<div id="w">
+ <div class="hd"><h1>Прокрутка <span>номеров</span></h1><div class="x" onclick="cl()">×</div></div>
+ <div class="sub" id="sub">Испытайте удачу — выбейте красивый или блатной номер на свой автомобиль</div>
+ <div class="stage" id="st">
+  <div class="plate"><div class="main" id="pm"></div><div class="reg"><b>DR</b><div class="rus">RUS<i class="fl"></i></div></div></div>
+  <div class="tier" id="tr"></div>
+  <div class="cur" id="cur"></div>
+ </div>
+ <div class="odds"><div class="od"><b>Обычный</b><span>80.5%</span></div><div class="od t1"><b>Красивый</b><span>15% · 111, 100, ААА</span></div><div class="od t2"><b>Блатной</b><span>4% · АМР, ЕКХ, ООО…</span></div><div class="od t3"><b>Легендарный</b><span>0.5% · А001АА, А777АА</span></div></div>
+ <div class="bar"><div class="money" id="mn"></div><button class="b g hid" id="ba" onclick="ap()">Установить номер</button><button class="b p" id="bs" onclick="sp()">Крутить</button></div>
+ <div class="hint">Если закрыть окно, не установив выпавший номер, он сгорит. Номер появится на машине после её переспавна. ESC — закрыть</div>
+</div>
+<div id="toast"></div>
+<script>
+const $=i=>document.getElementById(i);
+const L='АВЕКМНОРСТУХ',D='0123456789',TN=['Обычный','Красивый','Блатной','Легендарный'];
+let S={price:0,money:0,cur:'',car:''},spin=false,pend=null,tt;
+const fm=n=>Number(n).toLocaleString('ru-RU').replace(/,/g,' ')+' ₽';
+const kind=i=>(i>=1&&i<=3)?'d':'l';
+function build(p){const m=$('pm');m.innerHTML='';for(let i=0;i<6;i++){const k=kind(i);const c=document.createElement('div');c.className='c '+k;c.innerHTML='<div class="r"><b>'+(p?p[i]:(k==='d'?'0':'А'))+'</b></div>';m.appendChild(c);}}
+function ui(){$('mn').innerHTML='Баланс: <b>'+fm(S.money)+'</b>';$('bs').textContent=(pend?'Крутить ещё':'Крутить')+' · '+fm(S.price);
+ $('bs').classList.toggle('dis',spin||S.money<S.price);$('ba').classList.toggle('hid',!pend||spin);
+ $('cur').textContent=(S.car?S.car+' · ':'')+(S.cur?'текущий номер: '+S.cur:'номер не установлен');}
+function sp(){if(spin)return;spin=true;pend=null;$('tr').className='tier';$('st').className='stage';ui();cef.emit('plate:spin','1');
+ // крутим барабаны, пока ждём ответ
+ [...$('pm').children].forEach((c,i)=>{const r=c.firstChild,set=kind(i)==='d'?D:L;let h='';for(let j=0;j<40;j++)h+='<b>'+set[Math.random()*set.length|0]+'</b>';r.innerHTML=h;r.style.transition='none';r.style.transform='translateY(0)';});
+ clearTimeout(tt);tt=setTimeout(()=>{if(spin){spin=false;build(null);ui();}},6000);}
+function land(p,t){const cs=[...$('pm').children];cs.forEach((c,i)=>{const r=c.firstChild,set=kind(i)==='d'?D:L;let h='';const n=18+i*5;for(let j=0;j<n;j++)h+='<b>'+set[Math.random()*set.length|0]+'</b>';h+='<b>'+p[i]+'</b>';r.innerHTML=h;r.style.transition='none';r.style.transform='translateY(0)';
+  r.offsetHeight;r.style.transition='transform '+(1.1+i*.35)+'s cubic-bezier(.15,.7,.2,1)';r.style.transform='translateY(-'+(n*96)+'px)';});
+ setTimeout(()=>{spin=false;pend=p;const tr=$('tr');tr.textContent=TN[t]+(t>=2?' номер!':'');tr.className='tier on t'+t;$('st').className='stage t'+t;ui();},1100+5*350+150);}
+function ap(){if(!pend||spin)return;cef.emit('plate:apply',pend);$('ba').classList.add('dis');}
+function cl(){cef.emit('plate:close','1');}
+function toast(ok,t){const e=$('toast');e.textContent=t;e.className=ok?'on':'on bad';clearTimeout(e._t);e._t=setTimeout(()=>e.className=e.className.replace('on',''),2800);}
+cef.on('plate:init',j=>{try{S=JSON.parse(j)}catch(e){return}pend=null;spin=false;$('tr').className='tier';$('st').className='stage';build(S.cur&&S.cur.length===6?S.cur:null);ui();});
+cef.on('plate:result',j=>{let r;try{r=JSON.parse(j)}catch(e){return}clearTimeout(tt);S.money=r.money;land(r.p,r.t);});
+cef.on('plate:applied',p=>{S.cur=String(p);pend=null;$('ba').classList.remove('dis');ui();toast(1,'Номер '+S.cur+' установлен на автомобиль');});
+cef.on('plate:toast',v=>{v=String(v);const i=v.indexOf('|');spin=false;clearTimeout(tt);$('ba').classList.remove('dis');if(v.slice(i+1).indexOf('занят')>=0)pend=null;ui();toast(v.slice(0,i)==='1',v.slice(i+1));});
+addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();cl();}else if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!spin)sp();}});
+build(null);ui();
+requestAnimationFrame(()=>document.body.classList.add('on'));
+cef.emit('plate:ready','1');
+</script></body></html>

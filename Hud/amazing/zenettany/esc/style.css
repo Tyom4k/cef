@@ -1,0 +1,387 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  width: 100%; height: 100%;
+  background: transparent;
+  overflow: hidden;
+  font-family: "Segoe UI Semibold", "Segoe UI", Tahoma, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  cursor: default;
+}
+
+:root {
+  --acc: #3d7fd6;
+  --acc-soft: rgba(61, 127, 214, 0.22);
+  --bg0: #0a0c11;
+  --bg1: #12151d;
+  --bg2: #191d27;
+  --bg3: #212736;
+  --line: rgba(255, 255, 255, 0.07);
+  --txt: #e8ecf4;
+  --txt2: #7f8899;
+}
+
+.esc { position: fixed; inset: 0; color: var(--txt); }
+.esc.is-hidden { display: none; }
+
+/* затемнение игры позади меню */
+.esc-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(1200px 620px at 18% -10%, var(--acc-soft), transparent 70%),
+    linear-gradient(180deg, rgba(5, 6, 9, 0.90), rgba(5, 6, 9, 0.96));
+  backdrop-filter: blur(3px);
+}
+
+/* ============================ ШАПКА ============================ */
+.hdr {
+  position: relative;
+  background: linear-gradient(180deg, var(--bg2), var(--bg1));
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+}
+
+/* диагональная акцентная полоса слева */
+.hdr-accent {
+  position: absolute; top: 0; left: 0; bottom: 0;
+  width: 46%;
+  background: linear-gradient(100deg, var(--acc) 0%, rgba(0, 0, 0, 0) 78%);
+  opacity: 0.17;
+  clip-path: polygon(0 0, 100% 0, 72% 100%, 0 100%);
+  pointer-events: none;
+}
+
+/* техническая сетка */
+.hdr-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  background-size: 34px 34px;
+  pointer-events: none;
+}
+
+.hdr-top {
+  position: relative;
+  display: flex; align-items: center; gap: 28px;
+  padding: 22px 44px 18px;
+}
+
+/* ---- логотип ADEPT ---- */
+.brand { display: flex; align-items: center; gap: 14px; flex: 1 1 auto; }
+
+.brand-mark {
+  width: 52px; height: 52px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 27px; font-weight: 800; letter-spacing: 0;
+  color: #fff;
+  background: linear-gradient(150deg, var(--acc), rgba(0, 0, 0, 0.35));
+  clip-path: polygon(50% 0, 100% 26%, 100% 74%, 50% 100%, 0 74%, 0 26%);
+  box-shadow: 0 0 22px var(--acc-soft);
+}
+
+.brand-name {
+  font-size: 27px; font-weight: 800; letter-spacing: 3.5px; line-height: 1;
+  text-transform: uppercase;
+}
+.brand-name span {
+  color: var(--acc);
+  margin-left: 5px;
+}
+.brand-sub {
+  margin-top: 6px;
+  font-size: 10px; letter-spacing: 4.5px; text-transform: uppercase;
+  color: var(--txt2);
+}
+
+/* ---- AFK ---- */
+.afk {
+  text-align: center;
+  padding: 8px 22px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--acc);
+}
+.afk-label {
+  font-size: 9px; letter-spacing: 2.6px; text-transform: uppercase;
+  color: var(--txt2);
+}
+.afk-time {
+  margin-top: 3px;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 25px; font-weight: 700; letter-spacing: 1px;
+  color: var(--acc);
+}
+
+/* ---- характеристики СИСТЕМЫ ---- */
+.sys { min-width: 260px; text-align: right; }
+.sys-label {
+  font-size: 9px; letter-spacing: 2.6px; text-transform: uppercase;
+  color: var(--acc);
+  margin-bottom: 4px;
+}
+.sys-rows div {
+  font-size: 11px; line-height: 1.55; color: var(--txt2);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+/* ---- навигация ---- */
+.nav {
+  position: relative;
+  display: flex; gap: 4px;
+  padding: 0 44px;
+  border-top: 1px solid var(--line);
+  background: rgba(0, 0, 0, 0.24);
+}
+
+.nav-btn {
+  position: relative;
+  padding: 15px 26px;
+  font: inherit;
+  font-size: 12px; font-weight: 700; letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--txt2);
+  background: none; border: 0; cursor: pointer;
+  transition: color 0.13s, background 0.13s;
+}
+.nav-btn::after {
+  content: "";
+  position: absolute; left: 12px; right: 12px; bottom: 0; height: 2px;
+  background: var(--acc);
+  transform: scaleX(0);
+  transition: transform 0.15s;
+}
+.nav-btn:hover { color: var(--txt); background: rgba(255, 255, 255, 0.035); }
+.nav-btn:hover::after { transform: scaleX(0.55); }
+.nav-btn.active { color: #fff; background: rgba(255, 255, 255, 0.05); }
+.nav-btn.active::after { transform: scaleX(1); }
+.nav-btn.danger:hover { color: #ff8b7a; }
+.nav-btn.danger:hover::after { background: #e5533d; }
+
+/* ============================ ТЕЛО ============================ */
+.body {
+  position: relative;
+  height: calc(100% - 172px);
+  overflow-y: auto;
+  padding: 26px 44px 44px;
+}
+.body::-webkit-scrollbar { width: 8px; }
+.body::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.03); }
+.body::-webkit-scrollbar-thumb { background: var(--acc); opacity: 0.6; }
+
+/* подсказка на главном экране */
+.hint {
+  margin-top: 18vh; text-align: center;
+  font-size: 12px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--txt2);
+}
+.hint b { color: var(--acc); }
+
+/* заголовок раздела */
+.sec {
+  display: flex; align-items: center; gap: 12px;
+  margin: 26px 0 12px;
+  font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--acc);
+}
+.sec::before { content: ""; width: 3px; height: 14px; background: var(--acc); }
+.sec::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+/* строка настройки */
+.row {
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  padding: 12px 18px;
+  margin-bottom: 4px;
+  background: linear-gradient(90deg, var(--bg2), rgba(25, 29, 39, 0.45));
+  border: 1px solid var(--line);
+  border-left: 2px solid transparent;
+  transition: border-color 0.13s, background 0.13s;
+}
+.row:hover {
+  border-left-color: var(--acc);
+  background: linear-gradient(90deg, var(--bg3), rgba(33, 39, 54, 0.45));
+}
+
+.row-label { font-size: 13px; font-weight: 600; color: var(--txt); }
+.row-ctl { flex: 0 0 auto; display: flex; align-items: center; }
+
+/* ---- селектор со стрелками ---- */
+.sel { display: flex; align-items: center; gap: 10px; }
+.sel-btn {
+  width: 26px; height: 26px;
+  display: flex; align-items: center; justify-content: center;
+  font: inherit; font-size: 17px; line-height: 1;
+  color: var(--txt2);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--line);
+  cursor: pointer;
+  transition: 0.12s;
+}
+.sel-btn:hover { color: #fff; background: var(--acc); border-color: var(--acc); }
+.sel-box { width: 234px; text-align: center; }
+.sel-val {
+  font-size: 11px; font-weight: 700; letter-spacing: 1.4px;
+  color: var(--acc);
+}
+.sel-dashes { display: flex; gap: 3px; justify-content: center; margin-top: 6px; }
+.dash { width: 14px; height: 2px; background: rgba(255, 255, 255, 0.14); }
+.dash.on { background: var(--acc); }
+
+/* ---- ползунок ---- */
+.sld { display: flex; align-items: center; gap: 14px; }
+.sld-track {
+  position: relative;
+  width: 234px; height: 5px;
+  background: rgba(255, 255, 255, 0.09);
+}
+.sld-fill { position: absolute; left: 0; top: 0; bottom: 0; background: var(--acc); }
+.sld-track input {
+  position: absolute; left: 0; top: -8px;
+  width: 100%; height: 21px;
+  margin: 0; opacity: 0; cursor: pointer;
+}
+.sld-val {
+  min-width: 54px; text-align: right;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 13px; font-weight: 700; color: var(--acc);
+}
+
+/* ---- выпадающий список ---- */
+.dd { position: relative; width: 234px; }
+.dd-trig {
+  width: 100%;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 8px 12px;
+  font: inherit; font-size: 12px; font-weight: 700; letter-spacing: 1px;
+  color: var(--acc);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--line);
+  cursor: pointer;
+}
+.dd-trig:hover { border-color: var(--acc); }
+.dd-arrow { color: var(--txt2); font-size: 10px; }
+.dd-list {
+  position: absolute; left: 0; right: 0; top: calc(100% + 3px);
+  max-height: 232px; overflow-y: auto;
+  background: var(--bg3);
+  border: 1px solid var(--acc);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+  z-index: 40;
+}
+.dd-list::-webkit-scrollbar { width: 6px; }
+.dd-list::-webkit-scrollbar-thumb { background: var(--acc); }
+.dd-item {
+  padding: 8px 12px;
+  font-size: 12px; letter-spacing: 0.6px;
+  color: var(--txt2);
+  cursor: pointer;
+}
+.dd-item:hover { background: rgba(255, 255, 255, 0.06); color: var(--txt); }
+.dd-item.active { color: #fff; background: var(--acc); }
+
+/* ---- текстовое числовое поле ---- */
+.txt-in {
+  width: 234px;
+  padding: 8px 12px;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 13px; font-weight: 700;
+  text-align: center;
+  color: var(--acc);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--line);
+  outline: none;
+}
+.txt-in:focus { border-color: var(--acc); }
+
+/* ---- выбор цвета ---- */
+.clr { display: flex; align-items: center; gap: 10px; }
+.clr-bar {
+  width: 186px; height: 26px;
+  background: linear-gradient(90deg, #e5533d, #e8b23a, #4ec06a, #3d7fd6, #9a5cd6);
+  border: 1px solid var(--line);
+}
+.clr-in {
+  width: 34px; height: 26px;
+  padding: 0; border: 1px solid var(--line);
+  background: none; cursor: pointer;
+}
+.clr-rst {
+  width: 26px; height: 26px;
+  font: inherit; font-size: 14px;
+  color: var(--txt2);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--line);
+  cursor: pointer;
+}
+.clr-rst:hover { color: #fff; background: var(--acc); border-color: var(--acc); }
+
+/* ---- клавиша бинда ---- */
+.key {
+  min-width: 106px;
+  padding: 8px 16px;
+  font: inherit; font-size: 12px; font-weight: 800; letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: var(--acc);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--line);
+  border-bottom: 2px solid var(--acc);
+  cursor: pointer;
+  transition: 0.12s;
+}
+.key:hover { color: #fff; background: var(--acc); }
+
+/* ============================ ОВЕРЛЕИ ============================ */
+.ov { position: absolute; inset: 0; pointer-events: none; }
+.ov > * { pointer-events: auto; }
+
+.ov-back {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  background: rgba(4, 5, 8, 0.82);
+  backdrop-filter: blur(2px);
+}
+
+.rb-box {
+  padding: 34px 56px;
+  text-align: center;
+  background: linear-gradient(180deg, var(--bg2), var(--bg1));
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--acc);
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.7);
+}
+.rb-title {
+  font-size: 15px; font-weight: 700; letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+.rb-sub {
+  margin-top: 10px;
+  font-size: 20px; font-weight: 800; letter-spacing: 2px;
+  color: var(--acc);
+}
+.rb-hint {
+  margin-top: 16px;
+  font-size: 10px; letter-spacing: 1.8px; text-transform: uppercase;
+  color: var(--txt2);
+}
+
+.cf-title {
+  font-size: 26px; font-weight: 800; letter-spacing: 4px;
+  text-transform: uppercase;
+}
+.cf-acts { display: flex; gap: 16px; margin-top: 28px; }
+.cf-btn {
+  min-width: 138px;
+  padding: 13px 0;
+  font: inherit; font-size: 13px; font-weight: 800; letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--txt);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--line);
+  cursor: pointer;
+  transition: 0.12s;
+}
+.cf-btn.yes:hover { color: #fff; background: #3f9c58; border-color: #3f9c58; }
+.cf-btn.no:hover { color: #fff; background: #b7452f; border-color: #b7452f; }

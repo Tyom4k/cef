@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8"><title>Dray Online — Банкомат</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/lib/montserrat.css?theme=20261018legacy2&cefstyle=20261018legacy2">
+    <style>
+        body {
+            margin: 0; padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            color: white;
+            height: 100vh; overflow: hidden;
+            user-select: none;
+            background: transparent;
+        }
+
+        #atm-main {
+            width: 100%; height: 100%;
+            display: none; /* Будет переключено на flex скриптом */
+            background: radial-gradient(ellipse at center, rgba(0,0,0,.6) 0%, rgba(0,0,0,.35) 55%, rgba(0,0,0,.15) 100%);
+            justify-content: center; align-items: center;
+        }
+
+        #atm-wrapper {
+            display: flex; flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        /* БАЛАНС */
+        .balance-section {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .balance-label {
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            font-size: 14px; font-weight: 500; color: rgba(255, 255, 255, 0.6);
+        }
+        .balance-label svg {
+            width: 14px; height: 14px;
+            fill: rgba(255, 255, 255, 0.6);
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            padding: 4px;
+        }
+        .balance-value {
+            font-size: 32px; font-weight: 800;
+            margin-top: 5px;
+            letter-spacing: 0.5px;
+        }
+
+        /* БЫСТРЫЕ ДЕЙСТВИЯ */
+        .quick-row {
+            display: flex; gap: 15px; margin-bottom: 30px;
+        }
+        .q-item {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 12px 30px; border-radius: 4px;
+            font-size: 12px; font-weight: 600; color: rgba(255, 255, 255, 0.7);
+            cursor: pointer; text-align: center;
+            transition: 0.2s;
+        }
+        .q-item.off { opacity: .35; pointer-events: none; }
+        .sub-info { display:flex; gap:22px; justify-content:center; margin-top:10px; font-size:13px; color:rgba(255,255,255,.55); }
+        .sub-info b { color:#fff; font-weight:700; }
+        #atm-toast { position:fixed; left:50%; bottom:90px; transform:translateX(-50%); padding:13px 24px; border-radius:8px; background:#1d1e21; border-left:4px solid #53c457; font-size:14px; font-weight:600; box-shadow:0 10px 30px rgba(0,0,0,.5); opacity:0; transition:opacity .2s; pointer-events:none; z-index:2000; }
+        #atm-toast.on { opacity:1; } #atm-toast.bad { border-left-color:#f05252; }
+        .modal-hint { font-size:12px; color:rgba(255,255,255,.45); margin:-10px 0 14px; }
+        .q-item:hover {
+            border-color: rgba(255, 255, 255, 0.8);
+            color: #fff;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        /* КАРТОЧКИ МЕНЮ */
+        .cards-grid {
+            display: flex; gap: 15px;
+            justify-content: center;
+            flex-wrap: nowrap;
+        }
+        .card {
+            width: 180px; height: 190px; 
+            background: #2a2b2e; 
+            border-radius: 8px; padding: 20px;
+            display: flex; flex-direction: column;
+            justify-content: space-between;
+            box-sizing: border-box; 
+            transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .card:hover, .card.active {
+            transform: translateY(-5px);
+            background: #323338;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+        }
+        .card:active {
+            transform: translateY(0);
+            filter: brightness(0.8);
+        }
+
+        .icon-circle {
+            width: 45px; height: 45px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .icon-circle svg { width: 20px; height: 20px; fill: #fff; }
+        
+        .bg-green { background-color: #53c457; }
+        .bg-blue { background-color: #3b82f6; }
+        .bg-red { background-color: #f05252; }
+        .bg-orange { background-color: #f5893f; }
+
+        .card-title {
+            font-size: 14px; font-weight: 700; line-height: 1.4; text-align: left;
+            color: #ffffff;
+        }
+
+        /* МОДАЛЬНОЕ ОКНО */
+        #modal-bg {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: none; justify-content: center; align-items: center;
+            z-index: 1000;
+        }
+        .modal-window { background: #1a1a1a; width: 320px; padding: 30px; border-radius: 12px; text-align: center; }
+        #modal-title { font-size: 18px; font-weight: 800; margin-bottom: 20px; }
+        #sum-field { width: 100%; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); padding: 15px; color: #fff; border-radius: 6px; font-size: 14px; text-align: center; margin-bottom: 15px; outline: none; box-sizing: border-box; }
+        .b-confirm-main { width: 100%; background: #c2a03d; border: none; padding: 15px; color: #000; font-weight: 800; border-radius: 6px; cursor: pointer; }
+        .modal-back-btn { margin-top: 20px; cursor: pointer; color: rgba(255,255,255,0.4); font-weight: 700; font-size: 13px; }
+    
+/* Current controls keep the legacy panel's typography and colours. */
+.atm-close{position:fixed;right:40px;top:40px;width:44px;height:44px;border:1px solid rgba(255,255,255,.25);border-radius:8px;background:rgba(255,255,255,.08);color:#fff;font:700 24px Arial;cursor:pointer}
+#atm-details{font-size:14px;color:rgba(255,255,255,.7);line-height:1.5;text-align:center;margin:0 0 20px}#atm-notice{font-size:13px;text-align:center;min-height:20px;margin-bottom:12px}#modal-hint{font-size:13px;color:#bbb;line-height:1.5}#modal-error{font-size:13px;color:#ffadb0}.modal-window label{display:block;font-size:12px;color:#aaa;margin-bottom:8px}.atm-pending [role=button],.atm-pending button{pointer-events:none;opacity:.55}
+@media(max-width:700px){#atm-main{overflow-y:auto;align-items:flex-start}#atm-wrapper{padding:32px 16px 16px}.balance-section{margin:0 0 16px}.quick-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:8px;margin:24px 0}.q-item{padding:14px 8px}.cards-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:12px}.card{width:auto;min-height:148px;height:auto;padding:16px;gap:24px}.atm-close{right:16px;top:16px}.modal-window{max-width:calc(100vw - 32px)}}
+</style>
+<link rel="stylesheet" href="/Hud/dray-u4.css?v=20261018u4-dialog-old1&theme=20261018legacy2&cefstyle=20261018legacy2"></head>
+<body>
+    <div id="atm-main">
+        <div id="atm-wrapper"><button class="atm-close" onclick="closeAtm()" aria-label="Закрыть банкомат">×</button>
+            
+            <div class="balance-section">
+                <div class="balance-label">
+                    <svg viewBox="0 0 24 24"><path d="M8 4h7.5c2.5 0 4.5 2 4.5 4.5S18 13 15.5 13H10v2h5v2h-5v4H8v-4H5v-2h3v-2H5v-2h3V4zm2 2v5h5.5c1.4 0 2.5-1.1 2.5-2.5S16.9 6 15.5 6H10z"/></svg>
+                    Баланс счёта:
+                </div>
+                <div id="bank-balance" class="balance-value">0 ₽</div>
+            </div>
+
+            <p id="atm-details">Загрузка данных счёта…</p><div id="atm-notice" role="status" aria-live="polite"></div><div class="quick-row">
+                <div id="q-withdraw-all" role="button" tabindex="0" class="q-item" onclick="sendAction(1, currentBalance)">Снять 0 ₽</div>
+                <div role="button" tabindex="0" class="q-item" onclick="sendAction(2, 500000)">Положить 500 000 ₽</div>
+                <div role="button" tabindex="0" class="q-item" onclick="sendAction(1, 100000)">Снять 100 000 ₽</div>
+                <div role="button" tabindex="0" class="q-item" onclick="sendAction(2, 100000)">Положить 100 000 ₽</div>
+            </div>
+
+            <div class="cards-grid">
+                <div role="button" tabindex="0" class="card active" onclick="openInput(1)">
+                    <div class="icon-circle bg-green"><svg viewBox="0 0 24 24"><path d="M20 12l-1.41-1.41L13 16.17V4h-2v12.17l-5.58-5.59L4 12l8 8 8-8z"/></svg></div>
+                    <div class="card-title">Снять деньги<br>со счёта</div>
+                </div>
+                <div role="button" tabindex="0" class="card" onclick="openInput(2)">
+                    <div class="icon-circle bg-green"><svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg></div>
+                    <div class="card-title">Положить деньги<br>на счёт</div>
+                </div>
+                <div role="button" tabindex="0" class="card" onclick="sendAction(4, 0)">
+                    <div class="icon-circle bg-blue"><svg viewBox="0 0 24 24"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/></svg></div>
+                    <div class="card-title">Просмотреть<br>свои штрафы</div>
+                </div>
+                <div role="button" tabindex="0" class="card" onclick="openInput(5)">
+                    <div class="icon-circle bg-red"><svg viewBox="0 0 24 24"><path d="M4 12l1.41 1.41L11 7.83V20h2V7.83l5.58 5.59L20 12l-8-8-8 8z"/></svg></div>
+                    <div class="card-title">Оплатить<br>штраф</div>
+                </div>
+                <div role="button" tabindex="0" class="card" onclick="openInput(6)">
+                    <div class="icon-circle bg-red"><svg viewBox="0 0 24 24"><path d="M4 12l1.41 1.41L11 7.83V20h2V7.83l5.58 5.59L20 12l-8-8-8 8z"/></svg></div>
+                    <div class="card-title">Оплатить<br>все штрафы</div>
+                </div>
+                <div role="button" tabindex="0" class="card" onclick="openInput(3)">
+                    <div class="icon-circle bg-orange"><svg viewBox="0 0 24 24"><path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z"/></svg></div>
+                    <div class="card-title">Пополнить<br>баланс телефона</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="modal-bg">
+            <div class="modal-window">
+                <h3 id="modal-title">Действие</h3> 
+                <p id="modal-hint"></p><label for="sum-field">Сумма в рублях</label><input type="text" inputmode="numeric" maxlength="10" id="sum-field" autocomplete="off" placeholder="Например, 1000"><p id="modal-error" role="alert"></p>                
+                <button id="modal-main-btn" class="b-confirm-main" onclick="confirmSum()">Подтвердить</button>
+                <div role="button" tabindex="0" class="modal-back-btn" onclick="closeInput()">Назад</div>
+            </div>
+        </div>
+    </div>
+
+<script src="bank-u3.js?v=20261018u4&theme=20261018legacy2&cefstyle=20261018legacy2"></script></body></html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Dray Online - HUD</title>
+  <link rel="stylesheet" href="assets/css/hud.css?theme=20261018legacy2&cefstyle=20261018legacy2">
+  <script src="/lib/vue.min.js?theme=20261018legacy2&cefstyle=20261018legacy2"></script>
+  <style>[v-cloak] { display: none !important; }</style>
+<link rel="stylesheet" href="/Hud/dray-u4.css?v=20261018u4-dialog-old1&theme=20261018legacy2&cefstyle=20261018legacy2"></head>
+<body>
+  <div id="app" v-cloak>
+    <div class="hud-container" v-if="active">
+      
+      <!-- Верхний разделённый блок -->
+      <div class="top-row">
+        <!-- Бокс 1: Время и Дата -->
+        <div class="glass-panel info-box date-time-box">
+          <span class="time-text">{{ currentTime }}</span>
+          <span class="dot-separator">·</span>
+          <span class="date-text">{{ currentDate }}</span>
+        </div>
+
+        <!-- Бокс 2: Имя и ID -->
+        <div class="glass-panel info-box player-box">
+          <span class="name-text">{{ formattedName }}</span>
+          <div class="id-badge" :class="idClass">{{ id }}</div>
+        </div>
+      </div>
+
+      <!-- Логотип -->
+      <img class="logo-large" src="assets/images/logo.png" alt="" @error="$event.target.style.display='none'" />
+
+      <!-- Оружие -->
+      <div class="weapon-block">
+        <img class="weapon-img" :src="`assets/images/weapons/${weapon}.png`" alt="" @error="$event.target.style.display='none'" />
+        <div class="glass-panel ammo-pill" v-if="isWeaponFire">
+          <span class="ammo-text">{{ ammo }}</span>
+          <img class="ammo-icon" src="assets/images/ammo.png" alt="" @error="$event.target.style.display='none'" />
+        </div>
+      </div>
+
+      <!-- Статусы -->
+      <div class="status-stack">
+        
+        <!-- Броня -->
+        <div class="glass-panel status-pill" v-if="armour > 0">
+          <span class="pill-value">{{ armour }}</span>
+          <img class="status-icon" :src="armourIcon" alt="" @error="$event.target.style.display='none'" />
+        </div>
+
+        <!-- Здоровье (Красный + Голубой) -->
+        <div class="glass-panel status-pill health-pill">
+          <span class="pill-value">{{ health }}</span>
+          
+          <div class="health-bar-container">
+            <div class="health-bar-fill base-hp" :style="{ width: Math.min(100, health) + '%' }"></div>
+            <div class="health-bar-fill extra-hp" v-if="health > 100" :style="{ width: Math.min(100, health - 100) + '%' }"></div>
+          </div>
+
+          <img class="status-icon" :src="healthIcon" alt="" @error="$event.target.style.display='none'" />
+        </div>
+
+        <!-- Розыск -->
+        <div class="glass-panel status-pill" v-if="wanted > 0">
+          <span class="pill-value">{{ wanted }}</span>
+          <img class="status-icon" src="assets/images/wanted.png" alt="" @error="$event.target.style.display='none'" />
+        </div>
+
+        <!-- Деньги -->
+        <div class="glass-panel status-pill money-pill">
+          <span class="pill-value">{{ formatNumber(money) }}</span>
+          <img class="status-icon" src="assets/images/money.png" alt="" @error="$event.target.style.display='none'" />
+        </div>
+      </div>
+
+      <!-- Рулетка -->
+      <div class="roulette-widget" v-if="roulette.visible">
+        <div class="roulette-info">
+          <span class="roulette-timer">{{ rouletteTimeText }}</span>
+          <span class="roulette-subtitle">До бесплатной рулетки</span>
+        </div>
+        <div class="roulette-icon-wrapper">
+          <!-- Иконка подкрашивается через фильтр под точно указнный цвет #a9c926 -->
+          <img class="border-svg" src="assets/images/notify-border.svg" alt="" @error="$event.target.style.display='none'" />
+          <div class="roulette-circle"></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Радар и Подсказки -->
+    <div class="radar-block" v-if="radar.active">
+      <div class="radar-container"></div>
+
+      <div class="location-info" v-if="radar.location || radar.street">
+        <img class="location-icon" src="assets/images/location.svg" alt="" @error="$event.target.style.display='none'" />
+        <div class="location-text">
+          <p class="zone">{{ radar.location }}</p>
+          <p class="street">{{ radar.street }}</p>
+        </div>
+      </div>
+
+      <div class="hints-block" v-if="hints.length > 0">
+        <div class="hint-item" v-for="(hint, index) in hints" :key="index">
+          <div class="hint-key-box">{{ hint.key }}</div>
+          <span class="hint-text">{{ hint.text }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/hud.js?theme=20261018legacy2&cefstyle=20261018legacy2"></script>
+</body>
+</html>

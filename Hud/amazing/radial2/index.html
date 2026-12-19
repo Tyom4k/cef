@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><script src="/Hud/dray-alive.js?v=20261015&theme=20261018legacy2&cefstyle=20261018legacy2"></script><title>Dray Online — действия</title>
+<style>
+@font-face{font-family:G,Arial,sans-serif;src:url('/dialog/fonts/Gilroy-Bold.ttf')}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:transparent;font-family:G,Arial,sans-serif;user-select:none}
+#bg{position:fixed;inset:0;background:radial-gradient(circle at center,rgba(0,0,0,.35),rgba(0,0,0,.6));opacity:0;transition:.18s}
+#bg.on{opacity:1}
+#w{position:fixed;left:50%;top:50%;width:640px;height:640px;transform:translate(-50%,-50%) scale(.92);opacity:0;transition:transform .18s,opacity .18s}
+#w.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+svg{position:absolute;inset:0;overflow:visible}
+.seg path{fill:rgba(22,24,30,.86);stroke:rgba(255,255,255,.07);stroke-width:2;transition:fill .12s;cursor:pointer}
+.seg.h path{fill:#f6c33f}
+.lbl{position:absolute;width:150px;margin-left:-75px;text-align:center;color:#fff;font-size:13px;line-height:1.25;pointer-events:none;transition:color .12s;transform:translateY(-50%)}
+.lbl svg{position:static;display:block;margin:0 auto 7px;width:34px;height:34px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lbl.h{color:#16181e}.lbl.h svg{stroke:#16181e}
+#c{position:absolute;left:50%;top:50%;width:300px;height:300px;margin:-150px 0 0 -150px;border-radius:50%;background:rgba(20,22,28,.93);box-shadow:0 0 0 10px rgba(255,255,255,.03),0 20px 60px rgba(0,0,0,.6);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px}
+#c small{color:#8b8f99;font-size:12px;letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
+#c b{color:#fff;font-size:24px;line-height:1.2;max-height:88px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+#c .k{margin-top:16px;display:flex;flex-direction:column;gap:8px;color:#cfd2da;font-size:13px}
+#c .k span{display:flex;align-items:center;gap:8px;justify-content:center}
+#c .k i{font-style:normal;background:rgba(255,255,255,.1);border-radius:6px;padding:3px 8px;font-size:11px;color:#fff}
+#c input{margin-top:14px;width:210px;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06);color:#fff;font-family:G,Arial,sans-serif;font-size:14px;outline:none;text-align:center}
+#c input:focus{border-color:#f6c33f}
+#pg{position:absolute;left:50%;bottom:-46px;transform:translateX(-50%);color:#cfd2da;font-size:13px;display:flex;gap:10px;align-items:center}
+#pg i{font-style:normal;background:rgba(22,24,30,.86);border-radius:8px;padding:6px 12px;cursor:pointer}
+#cfgb{position:absolute;left:50%;top:-50px;transform:translateX(-50%);background:rgba(22,24,30,.9);color:#cfd2da;font-size:13px;border-radius:10px;padding:8px 16px;cursor:pointer;border:1px solid rgba(255,255,255,.08);white-space:nowrap}
+#cfgb:hover{color:#16181e;background:#f6c33f}
+#ed{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:760px;max-height:86vh;background:#15171c;border:1px solid rgba(255,255,255,.08);border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.7);display:none;flex-direction:column;color:#fff;font-size:14px}
+#ed.on{display:flex}
+#ed h3{padding:20px 24px 6px;font-size:20px}#ed .sb{padding:0 24px 12px;color:#8b8f99;font-size:12px}
+#el{overflow:auto;padding:0 18px 10px;flex:1}
+.ec{background:rgba(255,255,255,.035);border-radius:12px;margin-bottom:8px;padding:6px}
+.er{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px}
+.er:hover{background:rgba(255,255,255,.04)}
+.er.off .nm{opacity:.35;text-decoration:line-through}
+.er .nm{flex:1;display:flex;align-items:center;gap:8px}.er .nm svg{position:static;flex:0 0 18px;width:18px;height:18px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.er.cat .nm{font-size:15px;color:#f6c33f}
+.es{padding-left:26px}
+.eb{background:rgba(255,255,255,.07);border:0;color:#fff;border-radius:7px;width:30px;height:28px;cursor:pointer;font-size:13px;font-family:G,Arial,sans-serif}
+.eb:hover{background:#f6c33f;color:#16181e}.eb.t{width:auto;padding:0 10px}
+.ex{display:flex;gap:8px;padding:10px 24px;border-top:1px solid rgba(255,255,255,.06);align-items:center}
+.ex input{flex:1;padding:9px 11px;border-radius:9px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:#fff;font-family:G,Arial,sans-serif;font-size:13px;outline:none}
+.ex input:focus{border-color:#f6c33f}
+.ef{display:flex;gap:10px;justify-content:flex-end;padding:14px 24px 20px}
+.bt{padding:10px 18px;border-radius:10px;border:0;cursor:pointer;font-family:G,Arial,sans-serif;font-size:14px;background:rgba(255,255,255,.08);color:#fff}
+.bt.y{background:#f6c33f;color:#16181e}.bt:hover{filter:brightness(1.15)}
+</style><link rel="stylesheet" href="/Hud/dray-u4.css?v=20261018u4-dialog-old1&theme=20261018legacy2&cefstyle=20261018legacy2"></head><body>
+<div id="bg"></div>
+<div id="w"><svg id="s" viewBox="0 0 640 640"></svg><div id="L"></div>
+ <div id="c"><small id="ct">Действие</small><b id="cn">Выберите действие</b><div id="ci"></div><div class="k" id="ck"><span><i>ЛКМ</i>Выбрать</span><span><i>ПКМ</i>Назад</span></div></div>
+ <div id="pg"></div><div id="cfgb" onclick="send('/radcfg')">⚙ Настроить меню</div></div>
+<div id="ed"><h3>Настройка меню действий</h3><div class="sb">Скрывайте пункты, меняйте порядок (▲▼) и добавляйте свои команды. Настройка сохраняется в вашем аккаунте.</div><div id="el"></div>
+<div class="ex"><input id="xn" maxlength="24" placeholder="Название (например: Позвонить)"><input id="xc" maxlength="60" placeholder="Команда (например: /call 911)"><button class="eb t" onclick="xAdd()">+ Добавить</button></div>
+<div class="ef"><button class="bt" onclick="edReset()">Сбросить</button><button class="bt" onclick="edCancel()">Отмена</button><button class="bt y" onclick="edSave()">Сохранить</button></div></div>
+<script>
+if(!window.cef)window.cef={on(){},emit(){console.log([].slice.call(arguments))},set_focus(){}};
+const $=i=>document.getElementById(i);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const P={users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>',money:'<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 12h.01M18 12h.01"/>',
+id:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="11" r="2.5"/><path d="M6 17c.6-1.8 1.8-2.5 3-2.5s2.4.7 3 2.5M14 9h4M14 13h4"/>',card:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>',
+cuff:'<circle cx="7" cy="14" r="4"/><circle cx="17" cy="14" r="4"/><path d="M11 14h2M7 10V6M17 10V6"/>',uncuff:'<circle cx="7" cy="14" r="4"/><circle cx="17" cy="14" r="4"/><path d="M7 10V6M17 10V6M3 3l18 18"/>',
+search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',wanted:'<path d="M12 2 4 6v6c0 5 3.5 9 8 10 4.5-1 8-5 8-10V6z"/><path d="M12 8v4M12 16h.01"/>',ticket:'<path d="M4 4h16v16l-3-2-3 2-3-2-3 2-4-2z"/><path d="M8 9h8M8 13h5"/>',
+car:'<path d="M5 17h14v-5l-2-5H7l-2 5z"/><circle cx="8" cy="17" r="2"/><circle cx="16" cy="17" r="2"/>',lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+heart:'<path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/><path d="M12 9v5M9.5 11.5h5"/>',userplus:'<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6.5 7-6.5s7 2.5 7 6.5M19 8v6M16 11h6"/>',
+up:'<path d="m6 15 6-6 6 6"/>',down:'<path d="m6 9 6 6 6-6"/>',fire:'<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6.5 7-6.5 1.5 0 2.8.3 4 .9M16 15l5 5M21 15l-5 5"/>',
+warn:'<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6.5 7-6.5s7 2.5 7 6.5M17 4l5 5M22 4l-5 5"/>',unwarn:'<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6.5 7-6.5s7 2.5 7 6.5M16 8l2 2 4-4"/>',
+menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',gps:'<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',stats:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+engine:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',key:'<circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.3-9.3M17 6l3 3M14 9l2 2"/>',tablet:'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M11 18h2"/>',
+anim:'<circle cx="13" cy="4" r="2"/><path d="m8 21 3-6 3 2v4M6 12l3-4 4 1 3 3 3-1M11 15l-1-6"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',box:'<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/>',
+star:'<path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 1-1 1.7M12 17h.01"/>',
+shield:'<path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/>',crown:'<path d="M3 18h18l-2-11-5 5-2-7-2 7-5-5z"/>',more:'<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>'};
+const ic=n=>`<svg viewBox="0 0 24 24">${P[n]||P.more}</svg>`;
+let ROOT=[],ST=[],CUR=[],PAGE=0,HOV=-1,ASK=null;const PER=8;
+function view(){const all=CUR;if(all.length<=PER)return all;const pages=Math.ceil(all.length/(PER-1));if(PAGE>=pages)PAGE=0;
+ const v=all.slice(PAGE*(PER-1),PAGE*(PER-1)+PER-1);v.push({n:'Ещё ('+(PAGE+1)+'/'+pages+')',ic:'more',_more:1});return v}
+function arc(cx,cy,r1,r2,a1,a2){const p=(r,a)=>[cx+r*Math.cos(a),cy+r*Math.sin(a)];const [x1,y1]=p(r2,a1),[x2,y2]=p(r2,a2),[x3,y3]=p(r1,a2),[x4,y4]=p(r1,a1);const lg=a2-a1>Math.PI?1:0;
+ return `M${x1} ${y1}A${r2} ${r2} 0 ${lg} 1 ${x2} ${y2}L${x3} ${y3}A${r1} ${r1} 0 ${lg} 0 ${x4} ${y4}Z`}
+function render(){const v=view(),n=Math.max(v.length,4),step=Math.PI*2/n,gap=.012;let s='',l='';
+ v.forEach((it,i)=>{const a1=-Math.PI/2-step/2+i*step+gap,a2=a1+step-gap*2,am=(a1+a2)/2;
+  s+=`<g class="seg${HOV==i?' h':''}" data-i="${i}"><path d="${arc(320,320,165,318,a1,a2)}"/></g>`;
+  const x=320+242*Math.cos(am),y=320+242*Math.sin(am);
+  l+=`<div class="lbl${HOV==i?' h':''}" style="left:${x}px;top:${y}px">${ic(it.ic)}${esc(it.n)}</div>`});
+ $('s').innerHTML=s;$('L').innerHTML=l;
+ document.querySelectorAll('.seg').forEach(g=>{g.onmouseenter=()=>{HOV=+g.dataset.i;hl()};g.onclick=()=>pick(+g.dataset.i)});
+ center();}
+function hl(){document.querySelectorAll('.seg').forEach((g,i)=>g.classList.toggle('h',i==HOV));document.querySelectorAll('.lbl').forEach((g,i)=>g.classList.toggle('h',i==HOV));center()}
+function center(){if(ASK)return;const v=view(),it=v[HOV];$('ct').textContent=ST.length?ST[ST.length-1].n:RT;$('cn').textContent=it?it.n:'Выберите действие';$('ci').innerHTML='';$('ck').style.display=''}
+function pick(i){const it=view()[i];if(!it)return;if(it._more){PAGE++;HOV=-1;render();return}
+ if(it.sub){ST.push({n:it.n,items:CUR,page:PAGE});CUR=it.sub;PAGE=0;HOV=-1;render();return}
+ if(it.a){ASK=it;$('ct').textContent=it.n;$('cn').textContent=it.a;$('ck').style.display='none';$('ci').innerHTML='<input id="in" maxlength="64" placeholder="Введите и нажмите Enter">';const e=$('in');e.focus();
+  e.onkeydown=ev=>{if(ev.key=='Enter'&&e.value.trim()){send(it.c+' '+e.value.trim())}else if(ev.key=='Escape'){ASK=null;center()}};return}
+ if(it.c)send(it.c)}
+function send(c){if(PX==='p:'){const m=RT.match(/\[(\d+)\]$/);if(m)c=c.split('{id}').join(m[1]);else if(c.includes('{id}'))return;}cef.emit('radmenu:select',c);hide()}
+function back(){if(ASK){ASK=null;center();return}if(ST.length){const p=ST.pop();CUR=p.items;PAGE=p.page;HOV=-1;render()}else close()}
+function close(){cef.emit('radmenu:close','');hide()}
+function hide(){$('w').classList.remove('on');$('bg').classList.remove('on')}
+let OPEN_AT=0;addEventListener('contextmenu',e=>{e.preventDefault();if(EDOPEN)return;if(Date.now()-OPEN_AT<1500)return;if(!ASK&&!ST.length)return;back()});addEventListener('mouseup',e=>{if(e.button===2)e.preventDefault()});
+addEventListener('keydown',e=>{if(EDOPEN){if(e.key==='Escape')edCancel();return}if(ASK&&e.key!=='Escape')return;if(e.key==='Escape'||e.key==='r'||e.key==='R'||e.key==='к'||e.key==='К'||e.keyCode===82)close()});
+
+let CFG={h:[],o:{},x:[]},RAW=[],EDT=null,EDOPEN=0;
+const kOf=it=>it._u?it._u:(it.c?String(it.c).split(' ')[0]:'cat:'+String(it.n).split(':')[0].split(' [')[0]);
+/* перемещения команд между разделами и свои разделы (настраиваются в TAB -> Меню R) */
+function radBuild(raw,c,px){c=c||{};const m=c.m||{},U=(c.u||[]).filter(u=>u.x===px),X=c.x||[],cats=[],byK={},par={},leaves=[];
+ raw.forEach(it=>{if(it.sub){const k=kOf(it),cc=Object.assign({},it,{sub:[]});cats.push(cc);byK[k]=cc;par[k]=m[px+k]||'root';it.sub.forEach(s=>leaves.push([s,k,0]))}else leaves.push([it,'root',0])});
+ U.forEach(u=>{const cc={n:u.n,ic:u.i||'star',c:'',a:'',sub:[],_u:u.k};cats.push(cc);byK[u.k]=cc;par[u.k]=u.p||'root'});
+ if(X.some(z=>(z.x||'')===px)){const MK='cat:Мои команды';if(!byK[MK]){const cc={n:'Мои команды',ic:'star',c:'',a:'',sub:[]};cats.push(cc);byK[MK]=cc;par[MK]=m[px+MK]||'root'}
+  X.forEach((z,i)=>{if((z.x||'')!==px)return;leaves.push([{n:z.n,ic:z.i||'star',c:z.c,a:'',_x:i},(z.s&&(z.s==='root'||byK[z.s]))?z.s:MK,1])})}
+ const ok=(k,d)=>{let g=d,n=0;while(g&&g!=='root'&&n++<50){if(g===k||!byK[g])return false;g=par[g]}return true};
+ cats.forEach(cc=>{const k=kOf(cc);if(!ok(k,par[k]))par[k]='root'});
+ const rootL=[];leaves.forEach(([it,p0,isx])=>{let d=isx?p0:(m[px+kOf(it)]||p0);if(d!=='root'&&!byK[d])d=p0;if(d==='root')rootL.push(it);else byK[d].sub.push(it)});
+ const rootC=[];cats.forEach(cc=>{const p=par[kOf(cc)];if(p==='root')rootC.push(cc);else byK[p].sub.push(cc)});
+ const res=[];raw.forEach(it=>{if(it.sub){const cc=byK[kOf(it)];if(rootC.includes(cc))res.push(cc)}else{const f=rootL.find(z=>z._x===undefined&&kOf(z)===kOf(it));if(f)res.push(f)}});
+ rootC.forEach(cc=>{if(!res.includes(cc))res.push(cc)});rootL.forEach(z=>{if(!res.includes(z))res.push(z)});
+ return res}
+let PX='';function applyCfg(items,pk,c){c=c||CFG;const h=c.h||[],o=(c.o||{})[pk]||[];let r=items.filter(it=>h.indexOf(PX+kOf(it))<0).map(it=>it.sub?Object.assign({},it,{sub:applyCfg(it.sub,PX+kOf(it),c)}):it).filter(it=>!it.sub||it.sub.length);
+ r=r.map((it,i)=>[it,i]).sort((a,b)=>{let x=o.indexOf(kOf(a[0])),y=o.indexOf(kOf(b[0]));if(x<0)x=1000+a[1];if(y<0)y=1000+b[1];return x-y}).map(a=>a[0]);
+ const rn=c.r||{},ri=c.i||{};r=r.map(it=>{const k=PX+kOf(it);return (!it._u&&it._x===undefined&&(rn[k]||ri[k]))?Object.assign({},it,rn[k]?{n:rn[k]}:{},ri[k]?{ic:ri[k]}:{}):it});
+ return r}
+function sorted(items,pk){const o=(EDT.o||{})[pk]||[];return items.map((it,i)=>[it,i]).sort((a,b)=>{let x=o.indexOf(kOf(a[0])),y=o.indexOf(kOf(b[0]));if(x<0)x=1000+a[1];if(y<0)y=1000+b[1];return x-y}).map(a=>a[0])}
+function edRow(it,pk,cat){const k=kOf(it),off=EDT.h.indexOf(k)>=0;return `<div class="er${cat?' cat':''}${off?' off':''}"><div class="nm">${ic(it.ic)}${esc(String(it.n).split(' [')[0])}</div><button class="eb" onclick="edMv('${pk}','${esc(k)}',-1)">▲</button><button class="eb" onclick="edMv('${pk}','${esc(k)}',1)">▼</button><button class="eb t" style="width:86px" onclick="edTg('${esc(k)}')">${off?'Показать':'Скрыть'}</button></div>`}
+function edDraw(){let h='';sorted(RAW,'root').forEach(it=>{h+='<div class="ec">'+edRow(it,'root',1);if(it.sub){h+='<div class="es">';const pk=kOf(it);sorted(it.sub,pk).forEach(s=>{h+=edRow(s,pk,0)});h+='</div>'}h+='</div>'});
+ if(EDT.x.length){h+='<div class="ec"><div class="er cat"><div class="nm">'+ic('star')+'Мои команды</div></div><div class="es">'+EDT.x.map((z,i)=>`<div class="er"><div class="nm">${esc(z.n)} <span style="color:#8b8f99;font-size:12px">${esc(z.c)}</span></div><button class="eb" onclick="xMv(${i},-1)">▲</button><button class="eb" onclick="xMv(${i},1)">▼</button><button class="eb t" style="width:86px" onclick="xDel(${i})">Удалить</button></div>`).join('')+'</div></div>'}
+ $('el').innerHTML=h}
+function edMv(pk,k,d){let list=pk==='root'?RAW:null;if(!list){const f=(a)=>{for(const it of a){if(kOf(it)===pk)return it.sub;if(it.sub){const r=f(it.sub);if(r)return r}}};list=f(RAW)||[]}
+ const ks=sorted(list,pk).map(kOf);const i=ks.indexOf(k),j=i+d;if(i<0||j<0||j>=ks.length)return;[ks[i],ks[j]]=[ks[j],ks[i]];EDT.o[pk]=ks;edDraw()}
+function edTg(k){const i=EDT.h.indexOf(k);if(i>=0)EDT.h.splice(i,1);else EDT.h.push(k);edDraw()}
+function xAdd(){let n=$('xn').value.trim(),c=$('xc').value.trim();if(!n||!c)return;if(c[0]!=='/')c='/'+c;if(EDT.x.length>=12)return;EDT.x.push({n:n.slice(0,24),c:c.slice(0,60)});$('xn').value='';$('xc').value='';edDraw()}
+function xDel(i){EDT.x.splice(i,1);edDraw()}
+function xMv(i,d){const j=i+d;if(j<0||j>=EDT.x.length)return;[EDT.x[i],EDT.x[j]]=[EDT.x[j],EDT.x[i]];edDraw()}
+function edOpen(){EDT=JSON.parse(JSON.stringify(CFG));EDT.h=EDT.h||[];EDT.o=EDT.o||{};EDT.x=EDT.x||[];EDOPEN=1;$('w').classList.remove('on');$('ed').classList.add('on');edDraw()}
+function edClose(){EDOPEN=0;$('ed').classList.remove('on');ROOT=applyCfg(radBuild(RAW,CFG,PX),PX+'root');ST=[];CUR=ROOT;PAGE=0;HOV=-1;render();$('w').classList.add('on')}
+function edCancel(){edClose()}
+function edReset(){EDT={h:[],o:{},x:[]};edDraw()}
+function edSave(){let s=JSON.stringify(EDT);while(s.length>1500&&Object.keys(EDT.o).length){delete EDT.o[Object.keys(EDT.o)[0]];s=JSON.stringify(EDT)}CFG=EDT;cef.emit('radmenu:cfg',s);edClose()}
+
+const DEFAULT_ITEMS = [
+  {n:'Персонаж', ic:'user', sub:[
+    {n:'Статистика', ic:'stats', c:'/stats'},
+    {n:'Инвентарь', ic:'box', c:'/inv'},
+    {n:'Паспорт', ic:'id', c:'/pass'},
+    {n:'Лицензии', ic:'card', c:'/lic'},
+    {n:'Анимации', ic:'anim', c:'/animmenu'},
+    {n:'Аптечка', ic:'heart', c:'/healme'},
+    {n:'Время', ic:'clock', c:'/time'}
+  ]},
+  {n:'Транспорт', ic:'car', sub:[
+    {n:'Мой транспорт', ic:'car', c:'/mycar'},
+    {n:'Открыть / закрыть', ic:'key', c:'/lock'},
+    {n:'Двигатель', ic:'engine', c:'/engine'},
+    {n:'Гараж', ic:'car', c:'/garage'}
+  ]},
+  {n:'Действия', ic:'heart', sub:[
+    {n:'Аптечка', ic:'heart', c:'/healme'},
+    {n:'Реанимировать', ic:'heart', c:'/cure'},
+    {n:'Маска', ic:'user', c:'/imask'},
+    {n:'Крафт', ic:'box', c:'/craft'}
+  ]},
+  {n:'Организация', ic:'shield', sub:[
+    {n:'Планшет', ic:'tablet', c:'/tablet'},
+    {n:'Рация', ic:'menu', c:'/r', a:'Сообщение'},
+    {n:'Департамент', ic:'menu', c:'/d', a:'Сообщение'},
+    {n:'Список розыска', ic:'wanted', c:'/wanted'}
+  ]},
+  {n:'Навигация', ic:'gps', c:'/gps'},
+  {n:'Меню сервера', ic:'menu', c:'/menu'},
+  {n:'Донат', ic:'star', c:'/donate'},
+  {n:'Помощь', ic:'help', c:'/help'}
+];
+
+let RT='Действие',PMODE=0;
+function onData(j,t,cf){
+  try {
+    let d = {};
+    if(typeof j === 'string') {
+      if(j && j.length > 2) {
+        try { d = JSON.parse(j); } catch(e) { d = {}; }
+      }
+    } else if(j && typeof j === 'object') {
+      d = j;
+    }
+    RT = t ? String(t) : 'Действие';
+    PMODE = (t && String(t).indexOf('[') !== -1) ? 1 : 0;
+    if(cf && typeof cf === 'string' && cf.length > 2) {
+      try { const z = JSON.parse(cf); if(z && typeof z === 'object') CFG = z; } catch(e){}
+    }
+    if (d.items && Array.isArray(d.items) && d.items.length > 0) {
+      RAW = d.items;
+    } else {
+      RAW = DEFAULT_ITEMS;
+    }
+    PX = (RT === 'Транспорт') ? 'v:' : (PMODE ? 'p:' : '');
+    ROOT = applyCfg(radBuild(RAW, CFG, PX), PX + 'root');
+    EDOPEN = 0;
+    $('ed').classList.remove('on');
+    ST = [];
+    CUR = ROOT;
+    PAGE = 0;
+    HOV = -1;
+    ASK = null;
+    OPEN_AT = Date.now();
+    render();
+    $('w').classList.add('on');
+    $('bg').classList.add('on');
+  } catch(err) {
+    console.error('radmenu error:', err);
+  }
+}
+cef.on('radmenu:data',function(){try{cef.emit('radmenu:ack','1')}catch(e){}return onData.apply(this,arguments)});
+cef.emit('radmenu:ready','1');setTimeout(()=>{if(!ROOT.length)cef.emit('radmenu:ready','1')},1000);
+</script></body></html>

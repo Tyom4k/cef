@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Музыкальный плеер</title>
+    <link rel="stylesheet" href="/lib/material-icons.css?theme=20261018legacy2&cefstyle=20261018legacy2">
+    <link rel="stylesheet" href="styles.css?v=20261018av8">
+    <style>.songs-list .dray-music-section{flex-shrink:0;padding:12px 16px 6px;font-size:12px;font-weight:700;letter-spacing:.04em;color:#b98cff}.songs-list .item-box.dray-pending{opacity:.5;cursor:default}.songs-list .dray-pending .name span:last-child{font-size:11px}</style>
+<link rel="stylesheet" href="/Hud/dray-u4.css?v=20261018u4-dialog-old1&theme=20261018legacy2&cefstyle=20261018legacy2"></head>
+<body>
+    <div class="music-player" id="musicPlayer" style="display: none;">
+        <div class="clickable-zone" id="backgroundZone"></div>
+        <div class="wrapper">
+            <div class="amazing-bg"></div>
+            <div class="status-bg" id="statusBg"></div>
+            <div class="songs-list" id="songsList"></div>
+            <div class="no-songs" id="noSongs">
+                <span>Нет аудиозаписей</span>
+                <span>Загрузите песни в Личном кабинете на нашем сайте. Пожалуйста, соблюдайте правила проекта при указывании названия песни</span>
+                <div class="no-songs__button" id="uploadSongs">
+                    <span>ЗАГРУЗИТЬ</span>
+                    <i class="material-icons">open_in_new</i>
+                </div>
+            </div>
+            <div class="playlist-buttons" id="playlistButtons">
+                <div class="button" id="saveButton" title="Текущий порядок песен отличается от Вашего основного. Вы можете сохранить этот порядок песен или отменить">
+                    <i class="material-icons">save</i>
+                    <span>Сохранить</span>
+                </div>
+                <div class="button cancel" id="cancelButton" title="Отменить изменения порядка песен">
+                    <i class="material-icons">cancel</i>
+                    <span>Отменить</span>
+                </div>
+            </div>
+            <div class="controls" id="controls">
+                <app-song-name id="songName">
+                    <div class="animated-icon" id="animatedIcon">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                    <div class="text">
+                        <span id="songTitle">Выберите</span>
+                        <span>—</span>
+                        <span id="songSubtitle">песню из списка</span>
+                    </div>
+                </app-song-name>
+                <div class="track">
+                    <span id="currentTime">00:00</span>
+                    <app-slider id="trackSlider" class="slider">
+                        <div class="progress" id="trackProgress"></div>
+                    </app-slider>
+                    <span id="totalTime">00:00</span>
+                </div>
+                <div class="media">
+                    <div class="repeat-type" id="repeatMode" title="Режим повтора">
+                        <i class="material-icons">repeat</i>
+                    </div>
+                    <div class="play-buttons">
+                        <div class="rewind" id="prevSong">
+                            <i class="material-icons">skip_previous</i>
+                        </div>
+                        <div class="play_pause" id="playPause">
+                            <i class="material-icons">play_circle</i>
+                        </div>
+                        <div class="rewind" id="nextSong">
+                            <i class="material-icons">skip_next</i>
+                        </div>
+                    </div>
+                    <div class="shuffle" id="shuffleButton" title="Перемешать">
+                        <i class="material-icons">shuffle</i>
+                    </div>
+                </div>
+                <div class="volume-container">
+                    <i class="material-icons">volume_up</i>
+                    <app-slider id="volumeSlider" class="slider">
+                        <div class="progress" id="volumeProgress"></div>
+                    </app-slider>
+                </div>
+            </div>
+            <div class="footer">
+                <div id="addSong" style="cursor:pointer;padding:10px;color:#ddd;font-size:12px;white-space:nowrap" title="Добавить аудиозапись">+ Добавить</div>
+                <div class="power-off" id="stopButton">
+                    <i class="material-icons">power_off</i>
+                    <span>Выключить</span>
+                </div>
+                <div class="cloud-load" id="loadSongs" title="Обновить список песен. Сделайте это, если загрузили или удалили песню, невыходя из игры">
+                    <i class="material-icons">cloud_download</i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js?v=20261018av8"></script>
+</body>
+</html>

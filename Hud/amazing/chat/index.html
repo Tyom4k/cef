@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dray Chat CEF</title>
+    <link rel="stylesheet" href="assets/chat.css?theme=20261018legacy2&cefstyle=20261018legacy2">
+    <script src="/lib/vue.min.js?theme=20261018legacy2&cefstyle=20261018legacy2"></script>
+<link rel="stylesheet" href="/Hud/dray-u4.css?v=20261018u4-dialog-old1&theme=20261018legacy2&cefstyle=20261018legacy2"></head>
+<body>
+
+<div class="chat-wrap" :style="containerStyle" v-cloak>
+    <div class="chat-messages" ref="chatMessages" :style="chatStyle">
+        <div v-for="message in chatMessages"
+             :key="message.id"
+             class="chat-message"
+             :style="{ fontWeight: settings.fontWeight }"
+             :class="{fading: message.fading}">
+            <span class="msg-time" :style="{ color: '#' + message.color }" v-if="settings.showTime">{{ message.time }}</span>
+            <span class="badge-x2" v-if="message.count > 1">x{{ message.count }}</span>
+            
+            <span class="msg-text-content" v-html="message.text"></span>
+        </div>
+    </div>
+
+    <div class="input-row" v-show="chatShowInput">
+        <input id="chat-input"
+               type="text"
+               v-model="chatInput"
+               @input="filterCommands"
+               @keydown="handleKeyDown"
+               spellcheck="false"
+               autocomplete="off"
+               placeholder="">
+        
+        <div class="input-actions">
+            <span class="gear-btn" @click="chatShowSettings = !chatShowSettings">⚙</span>
+            <span class="lang-ind">{{ lang }}</span>
+        </div>
+    </div>
+
+    <div class="hints-area" v-if="chatShowInput && settings.showHints && showHintsBox">
+        <template v-if="!currentActiveCommand">
+            <div v-for="(cmd, index) in chatFilteredCommands"
+                 :key="cmd.name"
+                 class="hint-row"
+                 :class="{ 'hint-selected': selectedHintIndex === index }"
+                 @click="selectCommand(cmd.name)"
+                 @mouseenter="selectedHintIndex = index">
+                <div class="cmd-badge" :class="cmd.isAdmin ? 'admin-cmd' : 'user-cmd'">{{ cmd.name }}</div>
+                <div class="cmd-args-list" v-if="settings.showArgs && cmd.args">
+                    <div v-for="arg in cmd.args" :key="arg.name" class="arg-item">{{ arg.name }}</div>
+                </div>
+                <span v-else-if="cmd.desc" class="hint-desc">{{ cmd.desc }}</span>
+            </div>
+        </template>
+
+        <template v-else-if="currentActiveCommand">
+            <div class="hint-row active-cmd-row">
+                <div class="cmd-badge" :class="currentActiveCommand.isAdmin ? 'admin-cmd' : 'user-cmd'">
+                    {{ currentActiveCommand.name }}
+                </div>
+                <div class="cmd-args-list" v-if="settings.showArgs && currentActiveCommand.args">
+                    <div v-for="(arg, index) in currentActiveCommand.args" 
+                         :key="index" 
+                         class="arg-item" 
+                         :class="{ 'arg-active': getCurrentArgIndex() === index, 'arg-filled': getArgValue(index) !== null }">
+                        <template v-if="getArgValue(index) !== null">
+                            {{ arg.name }}: <span class="arg-value">{{ getArgValue(index) }}</span>
+                        </template>
+                        <template v-else>
+                            {{ arg.name }}
+                        </template>
+                    </div>
+                </div>
+                <span v-else-if="currentActiveCommand.desc" class="hint-desc">{{ currentActiveCommand.desc }}</span>
+            </div>
+
+            <div class="options-list" v-if="currentArgOptions && currentArgOptions.length > 0">
+                <div v-for="(opt, index) in currentArgOptions"
+                     :key="opt.value"
+                     class="opt-row"
+                     :class="{ 'opt-selected': selectedHintIndex === index }"
+                     @click="selectOption(opt.name)"
+                     @mouseenter="selectedHintIndex = index">
+                    <span class="opt-val">{{ opt.value }}</span>
+                    <span class="opt-name">{{ opt.name }}</span>
+                </div>
+            </div>
+        </template>
+    </div>
+
+    <transition name="fade">
+        <div class="settings-modal" v-if="chatShowSettings">
+            <div class="settings-header">
+                <span>⚙ Настройки чата</span>
+                <span class="close-settings" @click="chatShowSettings = false">✕</span>
+            </div>
+
+            <div class="settings-grid">
+                <div class="grid-col">
+                    <label class="custom-checkbox">
+                        <input type="checkbox" v-model="settings.showHints" @change="saveSettings">
+                        <span class="checkmark"></span>
+                        Подсказки команд
+                    </label>
+
+                    <label class="custom-checkbox">
+                        <input type="checkbox" v-model="settings.showArgs" @change="saveSettings">
+                        <span class="checkmark"></span>
+                        Аргументы команд
+                    </label>
+
+                   <label class="custom-checkbox">
+                        <input type="checkbox" v-model="settings.autoOpacity" @change="saveSettings">
+                        <span class="checkmark"></span>
+                        Авто-прозрачность
+                    </label>
+
+                    <label class="custom-checkbox">
+                        <input type="checkbox" v-model="settings.showTime" @change="saveSettings">
+                        <span class="checkmark"></span>
+                        Время сообщений
+                    </label>
+
+                    <div class="select-group">
+                        <div class="slider-label">Шрифт</div>
+                        <div class="custom-select" @click="fontDropdownOpen = !fontDropdownOpen">
+                            <span>{{ settings.fontFamily }}</span>
+                            <div class="dropdown-list" v-if="fontDropdownOpen">
+                                <div v-for="font in fontList" 
+                                     :key="font" 
+                                     class="dropdown-item"
+                                     @click.stop="selectFont(font)">
+                                    {{ font }}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid-col">
+                    <div class="slider-group">
+                        <div class="slider-label">Ширина ({{ settings.chatWidth }}px)</div>
+                        <input type="range" min="300" max="900" v-model="settings.chatWidth" @input="saveSettings">
+                    </div>
+
+                    <div class="slider-group">
+                        <div class="slider-label">Высота ({{ settings.chatHeight }}vh)</div>
+                        <input type="range" min="10" max="60" v-model="settings.chatHeight" @input="saveSettings">
+                    </div>
+
+                    <div class="slider-group">
+                        <div class="slider-label">Размер шрифта ({{ settings.fontSize }}px)</div>
+                        <input type="range" min="8" max="22" v-model="settings.fontSize" @input="saveSettings">
+                    </div>
+
+                    <div class="slider-group">
+                        <div class="slider-label">Жирность ({{ settings.fontWeight }})</div>
+                        <input type="range" min="100" max="900" step="100" v-model="settings.fontWeight" @input="saveSettings">
+                    </div>
+
+                    <div class="slider-group">
+                        <span class="slider-label">Прозрачность чата</span>
+                        <input type="range" min="0.1" max="1" step="0.05" 
+                            v-model.number="settings.chatOpacity"
+                            @input="updateSettings">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </transition>
+
+</div>
+
+<script src="assets/chat.js?theme=20261018legacy2&cefstyle=20261018legacy2"></script>
+</body>
+</html>

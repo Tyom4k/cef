@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<script src="/Hud/dray-close.js?v=2&theme=20261018legacy2&cefstyle=20261018legacy2"></script>
+<meta charset="UTF-8">
+<title>Удостоверение</title>
+<link rel="stylesheet" href="/lib/montserrat.css?theme=20261018legacy2&cefstyle=20261018legacy2">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100vw;height:100vh;background:transparent;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.udo-wrap{display:none;transform-origin:center center}
+.udo-wrap.active{display:block;animation:udoFade .18s ease-out}@keyframes udoFade{from{opacity:0}to{opacity:1}}
+@keyframes udoIn{from{opacity:0;transform:scale(var(--s,1)) translateY(15px)}to{opacity:1;transform:scale(var(--s,1))}}
+.card{position:relative;display:block;border-radius:10px;box-shadow:0 18px 50px rgba(0,0,0,.55)}
+.card img.bg{display:block;border-radius:10px}
+.f{position:absolute;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.serif{font-family:"Times New Roman",Georgia,serif}
+.sans{font-family:Montserrat,Arial,sans-serif}
+/* ФСБ 991x380 */
+#fsb .num-l{left:79px;top:322px;width:80px;text-align:center;font-weight:700;font-size:15px;line-height:15px;color:#33393c}
+#fsb .num-r{left:836px;top:113px;font-weight:700;font-size:15px;color:#637e8a}
+#fsb .name{left:510px;top:158px;width:440px;text-align:center;font-weight:700;font-size:21px;color:#2f3436}
+#fsb .otdel{left:588px;top:214px;width:360px;font-weight:700;font-size:16px;color:#2f3436}
+#fsb .rank{left:528px;top:310px;width:360px;white-space:normal;font-size:14px;line-height:17px;color:#1f2426;max-height:36px}
+#fsb .lnum{left:409px;top:330px;font-weight:700;font-size:14px;color:#3b4244}
+/* МВД 991x380 */
+#mvd .mkv{left:381px;top:222px;font-size:21px;color:#8b3150}
+#mvd .num-r{left:848px;top:92px;font-size:19px;color:#8b3150}
+#mvd .lnum{left:160px;top:300px;width:78px;text-align:center;font-size:15px;color:#4d4a52}
+#mvd .till{left:332px;top:304px;width:112px;text-align:center;font-size:13px;color:#4d4a52}
+#mvd .name{left:538px;top:172px;width:390px;font-weight:700;font-size:17px;color:#2e2b33}
+#mvd .otdel{left:590px;top:202px;width:330px;font-size:15px;color:#2e2b33}
+#mvd .rank{left:540px;top:309px;width:230px;font-style:italic;font-weight:700;font-size:13.5px;color:#2e2b33}
+#mvd .date{left:575px;top:330px;width:115px;text-align:center;font-size:12px;color:#4d4a52}
+/* Универсальный 900x481 */
+#uni .v{left:540px;width:330px;font-weight:600;font-size:15px;color:#2b2838;line-height:20px}
+#uni .surname{top:147px}#uni .name{top:177px}#uni .sex{top:207px}
+#uni .org{top:276px}#uni .rank{top:307px}#uni .otdel{top:337px}
+#uni .num{left:95px;top:428px;font-size:13px;font-weight:600;color:#5a5668}
+.hint{position:fixed;bottom:4vh;left:0;right:0;text-align:center;font:600 14px Montserrat,Arial,sans-serif;color:#fff;text-shadow:0 2px 6px #000;opacity:.85}
+.hint b{display:inline-block;padding:2px 8px;margin:0 4px;border-radius:4px;background:rgba(255,255,255,.18)}
+.f{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}.card img.bg{image-rendering:auto}#mvd .rank{white-space:normal;max-height:38px;line-height:16px}#fsb .name,#mvd .name{white-space:normal;line-height:1.1;max-height:44px}@media(prefers-reduced-motion:reduce){.udo-wrap.active{animation:none}}</style>
+<link rel="stylesheet" href="/Hud/dray-u4.css?v=20261018u4-dialog-old1&theme=20261018legacy2&cefstyle=20261018legacy2"></head>
+<body>
+
+<div class="udo-wrap" id="udo-fsb">
+  <div class="card" id="fsb">
+    <img class="bg" src="fsb_c.png?v=2" srcset="fsb_c@2x.png?v=20261018u4 2x" width="991" height="380">
+    <div class="f serif num-l" data-k="num"></div>
+    <div class="f serif num-r" data-k="num2"></div>
+    <div class="f serif name" data-k="fio"></div>
+    <div class="f serif otdel" data-k="otdel"></div>
+    <div class="f sans rank" data-k="rank"></div>
+    <div class="f serif lnum" data-k="lnumFsb"></div>
+  </div>
+</div>
+
+<div class="udo-wrap" id="udo-mvd">
+  <div class="card" id="mvd">
+    <img class="bg" src="mvd_c.png?v=2" srcset="mvd_c@2x.png?v=20261018u4 2x" width="991" height="380">
+    <div class="f sans mkv" data-k="num"></div>
+    <div class="f sans num-r" data-k="num"></div>
+    <div class="f sans lnum" data-k="lnumMvd"></div>
+    <div class="f sans till" data-k="till"></div>
+    <div class="f serif name" data-k="fio"></div>
+    <div class="f serif otdel" data-k="otdel"></div>
+    <div class="f serif rank" data-k="rank"></div>
+    <div class="f serif date" data-k="issued"></div>
+  </div>
+</div>
+
+<div class="udo-wrap" id="udo-uni">
+  <div class="card" id="uni">
+    <img class="bg" id="uni-bg" src="pravikudo.png" width="900" height="481">
+    <div class="f sans v surname" data-k="surname"></div>
+    <div class="f sans v name" data-k="first"></div>
+    <div class="f sans v sex" data-k="sex"></div>
+    <div class="f sans v org" data-k="fracname"></div>
+    <div class="f sans v rank" data-k="rank"></div>
+    <div class="f sans v otdel" data-k="otdel"></div>
+    <div class="f sans num" data-k="numUni"></div>
+  </div>
+</div>
+
+<div class="hint" id="hint" style="display:none">Нажмите <b>ESC</b> чтобы закрыть</div>
+
+<script>
+var MONTHS=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+function fmtDate(d){return d.getDate()+' '+MONTHS[d.getMonth()]+' '+d.getFullYear()+' г.';}
+function pad(n,l){n=String(n);while(n.length<l)n='0'+n;return n;}
+/* фракции мода: 1 Администрация, 2 ППС, 3 ДПС, 4 ФСБ, 5 Больница, 10 ТРК, 11 Воинская часть */
+var UNI_BG={1:'pravikudo.png',5:'essudo.png',10:'pravikudo.png',11:'udovch.png'};
+function kind(f){if(f===4)return'fsb';if(f===2||f===3)return'mvd';if(UNI_BG[f])return'uni';return'';}
+function fit(el,w,h){var s=Math.min(1,(innerWidth*0.92)/w,(innerHeight*0.85)/h);el.style.zoom=s;el.style.transform='none';}
+function showUdo(d){
+  document.querySelectorAll('.udo-wrap').forEach(function(x){x.classList.remove('active');});
+  var f=+d.frac||0,k=kind(f);if(!k)return;
+  var nm=String(d.name||'').split('_'),uid=+d.uid||0,now=new Date();
+  var issued=new Date(now.getTime()),till=new Date(now.getTime());till.setFullYear(till.getFullYear()+5);
+  var otd=String(d.otdel||'');if(!otd||otd==='-')otd='Отсутствует';
+  var v={
+    num:pad(uid,5), num2:pad(uid,5),
+    fio:(nm[0]||'')+(nm[1]?' '+nm[1]:''), surname:nm[1]||nm[0]||'', first:nm[1]?nm[0]:'',
+    otdel:otd, rank:String(d.rank||'—'), fracname:String(d.fracname||''),
+    sex:String(d.sex||'Мужской'),
+    lnumFsb:'МО-'+pad(uid%10000,4), lnumMvd:'Б-'+pad(uid%10000,4),
+    issued:d.issued||(pad(issued.getDate(),2)+'.'+pad(issued.getMonth()+1,2)+'.'+issued.getFullYear()), till:d.till||(pad(till.getDate(),2)+'.'+pad(till.getMonth()+1,2)+'.'+till.getFullYear()),
+    numUni:'Удостоверение № '+pad(uid,6)
+  };
+  /* В SA-MP ник «Имя_Фамилия»: Фамилия = вторая часть, Имя = первая */
+  var wrap=document.getElementById('udo-'+k);
+  if(k==='uni'){var bg=document.getElementById('uni-bg');bg.src=UNI_BG[f];bg.srcset=UNI_BG[f].replace('.png','@2x.png')+'?v=20261018u4 2x';}
+  wrap.querySelectorAll('[data-k]').forEach(function(e){e.textContent=v[e.getAttribute('data-k')]||'';e.title=e.textContent;});
+  wrap.classList.add('active');
+  fit(wrap,k==='uni'?900:991,k==='uni'?481:380);
+  document.getElementById('hint').style.display='block';
+}
+window.showUdo=showUdo;window.addEventListener('resize',function(){var e=document.querySelector('.udo-wrap.active');if(e)fit(e,e.id==='udo-uni'?900:991,e.id==='udo-uni'?481:380);});
+document.addEventListener('keydown',function(e){if((e.key==='Escape'||e.keyCode===27)&&typeof cef!=='undefined')cef.emit('udo:close','1');});
+if(typeof cef!=='undefined'){
+  cef.on('udo:show',function(json){try{showUdo(JSON.parse(json));}catch(e){}});
+  window.addEventListener('load',function(){cef.emit('udo:ready','1');});
+}else{
+  showUdo({frac:+(location.hash.slice(1)||4),name:'Ivan_Petrov',uid:14761,rank:'Сотрудник отдела "К"',otdel:'Отдел собственной безопасности',fracname:'ФСБ',sex:'Мужской'});
+}
+</script>
+</body>
+</html>

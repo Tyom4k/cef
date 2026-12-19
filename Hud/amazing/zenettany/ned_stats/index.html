@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>Property Info</title>
+    <link rel="stylesheet" type="text/css" href="main.css?theme=20261018legacy2&cefstyle=20261018legacy2">
+    <link href="/lib/montserrat.css?theme=20261018legacy2&cefstyle=20261018legacy2" rel="stylesheet">
+<link rel="stylesheet" href="/Hud/dray-u4.css?v=20261018u4-dialog-old1&theme=20261018legacy2&cefstyle=20261018legacy2"></head>
+<body>
+
+    <!-- Главный контейнер недвижимости -->
+    <div class="property-wrapper" id="bizInfoContainer">
+        <!-- Тень и линии фона из PNG файла -->
+        <div class="property-bg-overlay"></div>
+
+        <div class="property-content">
+            <!-- Шапка с названием и иконкой НА ФОНЕ ЗА НИМ -->
+            <div class="property-header">
+                <h2 id="station-type">КВАРТИРА</h2>
+                
+                <div class="title-with-icon">
+                    <h1 id="station-name">№2</h1>
+                    <!-- Иконка сзади текста -->
+                    <div class="property-icon-box">
+                        <img id="prop-icon" src="img/build-flat.svg" alt="icon">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Статус с неоновым свечением -->
+            <div class="property-status">
+                <span id="status-text" class="status-glow red">З А К Р Ы Т О</span>
+            </div>
+
+            <!-- Сетка из 4 колонок характеристик -->
+            <div class="property-stats">
+                <div class="stat-item" id="stat-col-1">
+                    <span id="stat-val-1" class="stat-value">Andrey_Pligin</span>
+                    <span id="stat-lbl-1" class="stat-label">Владелец</span>
+                </div>
+                <div class="stat-item" id="stat-col-2">
+                    <span id="stat-val-2" class="stat-value">№92</span>
+                    <span id="stat-lbl-2" class="stat-label">Парадная</span>
+                </div>
+                <div class="stat-item" id="stat-col-3">
+                    <span id="stat-val-3" class="stat-value">250 000 <span class="ruble">₽</span></span>
+                    <span id="stat-lbl-3" class="stat-label">Цена</span>
+                </div>
+                <div class="stat-item" id="stat-col-4">
+                    <span id="stat-val-4" class="stat-value">375 <span class="ruble">₽</span></span>
+                    <span id="stat-lbl-4" class="stat-label">Оплата в час</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js?theme=20261018legacy2&cefstyle=20261018legacy2"></script>
+</body>
+</html>

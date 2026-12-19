@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Dray Online - HUD</title>
+  <link rel="stylesheet" href="assets/css/hud.css?v=20261018u4&theme=20261018legacy2&cefstyle=20261018legacy2">
+  <!-- CEF-диалоги и уведомления (cefdialog / ShowNotify в моде) -->
+  <link rel="stylesheet" href="/Hud/amazing/Hud/assets/css/stylesheet.css?theme=20261018legacy2&cefstyle=20261018legacy2">
+  <!-- old dialogs.css disabled -->
+  <link rel="stylesheet" href="/Hud/assets/css/dialogs2.css?v=1&theme=20261018legacy2&cefstyle=20261018legacy2">
+  <link rel="stylesheet" href="/Hud/amazing/css/notification.css?v=20261015b&theme=20261018legacy2&cefstyle=20261018legacy2">
+  <link rel="stylesheet" href="/lib/material-icons.css?theme=20261018legacy2&cefstyle=20261018legacy2">
+  <script src="/lib/vue.min.js?theme=20261018legacy2&cefstyle=20261018legacy2"></script>
+  <style>[v-cloak] { display: none !important; }</style>
+  <style>@font-face { font-family: "Proxima Nova Rg"; src: url("/dialog/fonts/ProximaNova-Regular.ttf") format("truetype"); }</style>
+<style id="dray-nobf">*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}</style>
+<link rel="stylesheet" href="/Hud/dray-palette.css?v=1&theme=20261018legacy2&cefstyle=20261018legacy2">
+<link rel="stylesheet" href="/Hud/dray-u4.css?v=20261018dialog-select2&theme=20261018legacy2&cefstyle=20261018legacy2"><style id="dray-report-style">.report-box{display:flex!important;align-items:center;gap:8px;padding-left:10px!important}.report-label{font-size:11px;font-weight:800;letter-spacing:.08em;color:rgba(255,255,255,.76)}.report-count{min-width:24px;text-align:center;background:#ffcc18!important;color:#171717!important;font-variant-numeric:tabular-nums}</style>
+</head>
+<body>
+  <div id="app" v-cloak>
+    <div class="hud-container" v-if="active">
+
+      <div class="top-row">
+        <div class="glass-panel info-box report-box" v-if="typeof reports !== 'undefined' && reports >= 0" title="Активные репорты">
+          <span class="report-label">REPORT</span>
+          <div class="id-badge report-count">{{ reports }}</div>
+        </div>
+        <div class="glass-panel info-box date-time-box">
+          <span class="time-text">{{ currentTime }}</span>
+          <span class="dot-separator">·</span>
+          <span class="date-text">{{ currentDate }}</span>
+        </div>
+
+        <div class="glass-panel info-box player-box">
+          <span class="name-text">{{ formattedName }}</span>
+          <div class="id-badge" :class="idClass">{{ id }}</div>
+        </div>
+      </div>
+
+      <img class="logo-large" src="assets/images/logo.png?v=dray1" alt="" @error="$event.target.style.display='none'" />
+
+      <div class="weapon-block">
+        <img class="weapon-img" :src="`assets/images/weapons/${weapon}.png`" alt="" @error="$event.target.style.display='none'" />
+        <div class="glass-panel ammo-pill" v-if="isWeaponFire">
+          <span class="ammo-text">{{ ammo }}</span>
+          <img class="ammo-icon" src="assets/images/ammo.png" alt="" @error="$event.target.style.display='none'" />
+        </div>
+      </div>
+
+      <div class="status-stack">
+        
+        <div class="glass-panel status-pill" v-if="armour > 0">
+          <span class="pill-value">{{ armour }}</span>
+          <img class="status-icon" :src="armourIcon" alt="" @error="$event.target.style.display='none'" />
+        </div>
+
+        <div class="glass-panel status-pill health-pill">
+          <span class="pill-value">{{ health }}</span>
+          
+          <div class="health-bar-container">
+            <div class="health-bar-fill base-hp" :style="{ width: Math.min(100, health) + '%' }"></div>
+            <div class="health-bar-fill extra-hp" v-if="health > 100" :style="{ width: Math.min(100, health - 100) + '%' }"></div>
+          </div>
+
+          <img class="status-icon" :src="healthIcon" alt="" @error="$event.target.style.display='none'" />
+        </div>
+
+        <div class="glass-panel status-pill" v-if="wanted > 0">
+          <span class="pill-value">{{ wanted }}</span>
+          <img class="status-icon" src="assets/images/wanted.png" alt="" @error="$event.target.style.display='none'" />
+        </div>
+
+        <div class="glass-panel status-pill money-pill">
+          <span class="pill-value">{{ formatNumber(money) }}</span>
+          <img class="status-icon" src="assets/images/money.png" alt="" @error="$event.target.style.display='none'" />
+        </div>
+      </div>
+
+      <div class="roulette-widget" v-if="roulette.visible">
+        <div class="roulette-info">
+          <span class="roulette-timer">{{ rouletteTimeText }}</span>
+          <span class="roulette-subtitle">{{ roulette.rolls > 0 ? "Рулетка · TAB → Призы" : "До бесплатной рулетки" }}</span>
+        </div>
+        <div class="roulette-icon-wrapper">
+          <img class="border-svg" src="assets/images/notify-border.svg" alt="" @error="$event.target.style.display='none'" />
+          <div class="roulette-circle"></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="radar-block" v-if="radar.active">
+      <div class="radar-container"></div>
+
+      <div class="location-info" v-if="radar.location || radar.street">
+        <img class="location-icon" src="assets/images/location.svg" alt="" @error="$event.target.style.display='none'" />
+        <div class="location-text">
+          <p class="zone">{{ radar.location }}</p>
+          <p class="street">{{ radar.street }}</p>
+        </div>
+      </div>
+
+      <div class="hints-block" v-if="hints.length > 0">
+        <div class="hint-item" v-for="(hint, index) in hints" :key="index">
+          <div class="hint-key-box">{{ hint.key }}</div>
+          <span class="hint-text">{{ hint.text }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="myNotifyContainer" class="myNotifyWrapper"></div>
+
+  <script src="assets/js/hud.js?v=20261021-hud-report-fix1&theme=20261018legacy2&cefstyle=20261018legacy2"></script>
+  <script src="assets/js/dialogs.js?u4=20261018u4&v=4&theme=20261018legacy2&cefstyle=20261018legacy2"></script>
+  <script src="/Hud/amazing/script/notifications.js?v=20261015b&theme=20261018legacy2&cefstyle=20261018legacy2"></script>
+  <script src="/Hud/bridge.js?v=20261021-hud-recover1"></script>
+  <script src="/Hud/bizinfo.js?v=2&theme=20261018legacy2&cefstyle=20261018legacy2"></script>
+  <script src="/Hud/caraudio-hud.js?v=20261018rb1"></script>
+  <script src="/Hud/dray-hud.js?u4=20261018u4&v=20261016-followup&theme=20261018legacy2&cefstyle=20261018legacy2"></script>
+  <script src="/Hud/dray-dl.js?v=3&theme=20261018legacy2&cefstyle=20261018legacy2"></script>
+<script src="/Hud/dray-scooter-hud.js?v=20261018u4&theme=20261018legacy2&cefstyle=20261018legacy2"></script>
+<script src="/Hud/dray-green-zone.js?v=20261017z1&theme=20261018legacy2&cefstyle=20261018legacy2"></script>
+</body>
+</html>

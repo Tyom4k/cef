@@ -1,0 +1,114 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+}
+
+body {
+    background: url('./output/skin-selector.png') no-repeat center center fixed;
+    background-size: cover;
+    overflow: hidden;
+    width: 100vw;
+    height: 100vh;
+    color: #ffffff;
+}
+
+.ui-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    pointer-events: none;
+    padding: 30px 45px;
+}
+
+.controls-hint {
+    position: absolute;
+    bottom: 30px;
+    left: 40px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    pointer-events: auto;
+}
+
+.hint-btn {
+    width: 28px;
+    height: 28px;
+    background: rgba(20, 20, 25, 0.45);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1;
+    padding: 0;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hint-btn svg {
+    display: block;
+    pointer-events: none;
+}
+
+.hint-btn:hover {
+    background: rgba(255, 255, 255, 0.25);
+    border-color: rgba(255, 255, 255, 0.5);
+    transform: scale(1.08);
+}
+
+.hint-text {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.75);
+    line-height: 1.25;
+    max-width: 150px;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+    letter-spacing: 0.2px;
+}
+
+.arrows-group {
+    display: flex;
+    gap: 6px;
+    margin-left: 10px;
+}
+
+.select-button {
+    position: absolute;
+    bottom: 30px;
+    right: 40px;
+    background: #ffffff;
+    color: #0d0e12;
+    border: none;
+    padding: 10px 40px;
+    font-size: 13px;
+    font-weight: 700;
+    border-radius: 4px;
+    cursor: pointer;
+    pointer-events: auto;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.35);
+    transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.select-button:hover {
+    background: #f0f0f0;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+}
+
+.select-button:active {
+    transform: translateY(0);
+}
+.ward-cnt{position:absolute;top:30px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:9px 20px;border-radius:30px;background:rgba(20,20,25,.45);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.2);text-shadow:0 1px 3px rgba(0,0,0,.9)}
+.ward-cnt span{font-size:10px;letter-spacing:2px;color:rgba(255,255,255,.7);font-weight:700}
+.ward-cnt b{font-size:15px;font-weight:700}
+.ward-cnt small{font-size:11px;color:rgba(255,255,255,.6)}

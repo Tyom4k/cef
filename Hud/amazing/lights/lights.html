@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { width:100vw; height:100vh; background:transparent; overflow:hidden; pointer-events:none; }
+
+/* Полоска под лобовым — снизу по центру */
+.lights {
+    position: fixed;
+    bottom: 22%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 38%;
+    height: 6px;
+    display: flex;
+    gap: 3px;
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.left  { flex: 1; background: #0055ff; opacity: 0; transition: opacity 0.07s; }
+.right { flex: 1; background: #ff1111; opacity: 0; transition: opacity 0.07s; }
+
+/* Блик-свечение */
+.glow-left {
+    position: fixed;
+    bottom: 18%;
+    left: 25%;
+    width: 22%;
+    height: 80px;
+    background: radial-gradient(ellipse at 50% 100%, rgba(0,85,255,0.3) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.07s;
+}
+.glow-right {
+    position: fixed;
+    bottom: 18%;
+    right: 25%;
+    width: 22%;
+    height: 80px;
+    background: radial-gradient(ellipse at 50% 100%, rgba(255,17,17,0.3) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.07s;
+}
+</style>
+<link rel="stylesheet" href="/Hud/dray-u4.css?v=20261018u4-dialog-old1&theme=20261018legacy2&cefstyle=20261018legacy2"></head>
+<body>
+<div class="lights">
+    <div class="left"  id="bl"></div>
+    <div class="right" id="br"></div>
+</div>
+<div class="glow-left"  id="gl"></div>
+<div class="glow-right" id="gr"></div>
+
+<script>
+let timer = null;
+let phase = 0;
+
+const bl = document.getElementById('bl');
+const br = document.getElementById('br');
+const gl = document.getElementById('gl');
+const gr = document.getElementById('gr');
+
+function tick() {
+    phase = (phase + 1) % 4;
+    bl.style.opacity = gl.style.opacity = (phase === 0) ? '1' : '0';
+    br.style.opacity = gr.style.opacity = (phase === 2) ? '1' : '0';
+}
+
+function start() {
+    if(timer) return;
+    phase = 0;
+    timer = setInterval(tick, 140);
+}
+
+function stop() {
+    clearInterval(timer);
+    timer = null;
+    bl.style.opacity = br.style.opacity = '0';
+    gl.style.opacity = gr.style.opacity = '0';
+}
+
+if (typeof cef !== 'undefined') {
+    cef.on('police:lights_on',  start);
+    cef.on('police:lights_off', stop);
+} else {
+    start();
+}
+</script>
+</body>
+</html>
