@@ -1,4 +1,6 @@
 <!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>&#1052;&#1077;&#1089;&#1090;&#1086; &#1087;&#1086;&#1103;&#1074;&#1083;&#1077;&#1085;&#1080;&#1103;</title>
 <link rel="stylesheet" href="/cef/lib/montserrat.css?theme=20261018legacy2&cefstyle=20261018legacy2">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -6,60 +8,128 @@ html,body{width:100%;height:100%;overflow:hidden;background:transparent;font-fam
 #bg{position:fixed;inset:0;background:rgba(5,6,9,.6);opacity:0;transition:.2s}
 #w{position:fixed;left:50%;top:50%;width:1120px;max-width:96vw;height:660px;max-height:92vh;transform:translate(-50%,-46%) scale(.97);opacity:0;transition:.22s;border-radius:22px;background:linear-gradient(160deg,#16181e,#101116 60%);box-shadow:0 0 0 2px #22242b,0 30px 80px rgba(0,0,0,.6);display:flex;overflow:hidden}
 body.on #bg{opacity:1}body.on #w{opacity:1;transform:translate(-50%,-50%) scale(1)}
-#side{width:400px;padding:26px 24px;display:flex;flex-direction:column;border-right:1px solid rgba(255,255,255,.05)}
+#side{width:400px;flex-shrink:0;padding:26px 24px;display:flex;flex-direction:column;border-right:1px solid rgba(255,255,255,.05)}
 h1{font-size:22px;font-weight:800}h1 span{color:#ff9a1a}
 .sub{color:#8d8f96;font-size:13px;margin:4px 0 18px}
-#l{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+#l{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding-right:4px;margin-bottom:6px}
+#l::-webkit-scrollbar{width:5px}#l::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15);border-radius:4px}
 .it{display:flex;align-items:center;gap:12px;padding:14px;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.05);cursor:pointer;transition:.12s}
 .it:hover{background:rgba(255,255,255,.07)}.it.s{border-color:#ff9a1a;background:rgba(255,154,26,.1)}
-.it.na{opacity:.4;cursor:default}
+.it.na{opacity:.4;cursor:not-allowed}
 .n{width:34px;height:34px;border-radius:9px;background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0}
 .it.s .n{background:#ff9a1a;color:#1b1206}
 .t{flex:1;min-width:0}.t b{display:block;font-size:14px}.t span{font-size:12px;color:#8d8f96}
-.cur{font-size:10px;font-weight:700;color:#3ecf6e;background:rgba(62,207,110,.12);padding:3px 7px;border-radius:6px}
-.ck{display:flex;align-items:center;gap:10px;margin:14px 0;font-size:13px;color:#cfd0d4;cursor:pointer}
-.ck i{width:20px;height:20px;border-radius:6px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:13px}
-.ck.on i{background:#ff9a1a;color:#1b1206}
-.bt{display:flex;gap:10px}
+.cur{font-size:10px;font-weight:700;color:#3ecf6e;background:rgba(62,207,110,.12);padding:3px 7px;border-radius:6px;white-space:nowrap}
+.bt{display:flex;gap:10px;margin-top:10px}
 .b{flex:1;padding:14px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer;background:rgba(255,255,255,.06);color:#e6e7ea;border:0;font-family:inherit;text-align:center}
 .b:hover{background:rgba(255,255,255,.12)}.b.p{background:#ff9a1a;color:#1b1206}.b.p:hover{background:#ffad42}
 #mp{flex:1;position:relative;overflow:hidden;background:#0d1014}
-#mi{position:absolute;left:0;top:0;transform-origin:0 0;transition:transform .45s ease}
-#mi img{display:block;width:2048px;height:2048px}
+#mi{position:absolute;left:0;top:0;width:2048px;height:2048px;transform-origin:0 0;transition:transform .45s ease;
+ background-color:#10151c;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:128px 128px}
+#mi img{position:absolute;left:0;top:0;display:block;width:2048px;height:2048px;pointer-events:none;-webkit-user-drag:none}
+#mks{position:absolute;left:0;top:0;width:2048px;height:2048px}
 .mk{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:#2a2c33;border:3px solid #fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;box-shadow:0 4px 12px rgba(0,0,0,.6);cursor:pointer}
 .mk.s{background:#ff9a1a;color:#1b1206;width:38px;height:38px;margin:-19px 0 0 -19px;font-size:14px;z-index:2}
 .hint{position:absolute;left:16px;bottom:14px;font-size:11px;color:#a4a6ad;background:rgba(0,0,0,.5);padding:6px 10px;border-radius:7px}
-</style><link rel="stylesheet" href="/cef/Hud/dray-u4.css?v=20261018u4-dialog-old1&theme=20261018legacy2&cefstyle=20261018legacy2"></head><body>
+</style></head><body>
 <div id="bg"></div>
 <div id="w">
  <div id="side">
-  <h1>Место <span>появления</span></h1>
-  <div class="sub">Выберите, где вы будете появляться в игре</div>
+  <h1>&#1052;&#1077;&#1089;&#1090;&#1086; <span>&#1087;&#1086;&#1103;&#1074;&#1083;&#1077;&#1085;&#1080;&#1103;</span></h1>
+  <div class="sub">&#1042;&#1099;&#1073;&#1077;&#1088;&#1080;&#1090;&#1077;, &#1075;&#1076;&#1077; &#1074;&#1099; &#1073;&#1091;&#1076;&#1077;&#1090;&#1077; &#1087;&#1086;&#1103;&#1074;&#1083;&#1103;&#1090;&#1100;&#1089;&#1103; &#1074; &#1080;&#1075;&#1088;&#1077;</div>
   <div id="l"></div>
-  <div class="bt"><div class="b" onclick="cl()">Закрыть</div><div class="b p" onclick="pk()">Появиться здесь</div></div>
+  <div class="bt"><div class="b" id="bc">&#1047;&#1072;&#1082;&#1088;&#1099;&#1090;&#1100;</div><div class="b p" id="bp">&#1055;&#1086;&#1103;&#1074;&#1080;&#1090;&#1100;&#1089;&#1103; &#1079;&#1076;&#1077;&#1089;&#1100;</div></div>
  </div>
- <div id="mp"><div id="mi"><img src="../map/map_veg.jpg?v=1"><div id="mks"></div></div><div class="hint">/spawnmenu — открыть это меню снова</div></div>
+ <div id="mp"><div id="mi"><img id="mimg" alt=""><div id="mks"></div></div><div class="hint">/spawnmenu &#8212; &#1086;&#1090;&#1082;&#1088;&#1099;&#1090;&#1100; &#1101;&#1090;&#1086; &#1084;&#1077;&#1085;&#1102; &#1089;&#1085;&#1086;&#1074;&#1072;</div></div>
 </div>
 <script>
-const $=i=>document.getElementById(i);
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let D={cur:0,ns:0,l:[]},S=0;
-const w2m=(x,y)=>[(x+3000)*2048/6000,(3000-y)*2048/6000];
-function cl(){cef.emit('spawn:close','1');}
-function pk(){const r=D.l.find(r=>r[0]===S);if(!r||!r[3])return;cef.emit('spawn:pick',S+' 0');}
-function has(r){return r[3]&&(Math.abs(r[4])>1||Math.abs(r[5])>1);}
-function sel(id){const r=D.l.find(r=>r[0]===id);if(!r||!r[3])return;S=id;draw();}
+(function(){
+var $=function(i){return document.getElementById(i)};
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+
+/* \u041d\u0430\u0437\u0432\u0430\u043d\u0438\u044f \u0438 \u043e\u043f\u0438\u0441\u0430\u043d\u0438\u044f \u0437\u0430\u0448\u0438\u0442\u044b \u0437\u0434\u0435\u0441\u044c, \u0447\u0442\u043e\u0431\u044b \u043a\u043e\u0434\u0438\u0440\u043e\u0432\u043a\u0430 \u0441\u0435\u0440\u0432\u0435\u0440\u0430 (cp1251) \u043d\u0435 \u043f\u0440\u0435\u0432\u0440\u0430\u0449\u0430\u043b\u0430 \u0440\u0443\u0441\u0441\u043a\u0438\u0439 \u0432 "???" */
+var INFO={
+ 0:['\u0412\u043e\u043a\u0437\u0430\u043b','\u041e\u0441\u043d\u043e\u0432\u043d\u0430\u044f \u0442\u043e\u0447\u043a\u0430 \u043f\u043e\u044f\u0432\u043b\u0435\u043d\u0438\u044f'],
+ 1:['\u0412\u0430\u0448 \u0434\u043e\u043c','\u041f\u043e\u044f\u0432\u043b\u0435\u043d\u0438\u0435 \u0432\u043e\u0437\u043b\u0435 \u0432\u0430\u0448\u0435\u0433\u043e \u0434\u043e\u043c\u0430'],
+ 2:['\u041e\u0440\u0433\u0430\u043d\u0438\u0437\u0430\u0446\u0438\u044f','\u041f\u043e\u044f\u0432\u043b\u0435\u043d\u0438\u0435 \u043d\u0430 \u0431\u0430\u0437\u0435 \u0432\u0430\u0448\u0435\u0439 \u043e\u0440\u0433\u0430\u043d\u0438\u0437\u0430\u0446\u0438\u0438'],
+ 3:['\u041f\u043e\u0441\u043b\u0435\u0434\u043d\u044f\u044f \u043f\u043e\u0437\u0438\u0446\u0438\u044f','\u0422\u0430\u043c, \u0433\u0434\u0435 \u0432\u044b \u0432\u044b\u0448\u043b\u0438 \u0438\u0437 \u0438\u0433\u0440\u044b'],
+ };
+/* \u0437\u0430\u043f\u0430\u0441\u043d\u044b\u0435 \u043a\u043e\u043e\u0440\u0434\u0438\u043d\u0430\u0442\u044b, \u0435\u0441\u043b\u0438 \u0441\u0435\u0440\u0432\u0435\u0440 \u043d\u0435 \u043f\u0440\u0438\u0441\u043b\u0430\u043b \u0441\u0432\u043e\u0438 */
+var POS={0:[1935.9,2140.58]};
+
+var D={cur:0,l:[]},S=0,ready=false;
+var inCef=(typeof cef!=='undefined'&&cef&&typeof cef.emit==='function');
+function emit(n,v){try{if(inCef)cef.emit(n,String(v))}catch(e){}}
+
+/* \u043a\u0430\u0440\u0442\u0430: \u0435\u0441\u043b\u0438 \u043a\u0430\u0440\u0442\u0438\u043d\u043a\u0430 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u0430, \u043e\u0441\u0442\u0430\u0451\u0442\u0441\u044f \u0441\u0435\u0442\u043a\u0430 */
+var img=$('mimg');
+img.onerror=function(){img.style.display='none'};
+var srcs=['../map/map_veg.jpg?v=1','/cef/Hud/amazing/map/map_veg.jpg','/cef/map/map_veg.jpg'],si=0;
+img.onerror=function(){si++;if(si<srcs.length)img.src=srcs[si];else img.style.display='none'};
+img.src=srcs[0];
+
+function w2m(x,y){return[(x+3000)*2048/6000,(3000-y)*2048/6000]}
+function norm(r){ /* [id,name,desc,avail,x,y] -> \u043e\u0431\u044a\u0435\u043a\u0442 */
+ var id=+r[0],inf=INFO[id]||['\u0422\u043e\u0447\u043a\u0430 '+id,''];
+ var nm=r[1]&&String(r[1]).indexOf('?')<0?r[1]:inf[0];
+ var ds=r[2]&&String(r[2]).indexOf('?')<0?r[2]:inf[1];
+ var x=+r[4]||0,y=+r[5]||0;
+ if(Math.abs(x)<=1&&Math.abs(y)<=1&&POS[id]){x=POS[id][0];y=POS[id][1]}
+ return{id:id,name:nm,desc:ds,ok:!!(+r[3]),x:x,y:y,has:(Math.abs(x)>1||Math.abs(y)>1)};
+}
+function items(){return D.l.map(norm)}
+function find(id){var a=items();for(var i=0;i<a.length;i++)if(a[i].id===id)return a[i];return null}
+
+function cl(){emit('spawn:close','1')}
+function pk(){var r=find(S);if(!r||!r.ok)return;emit('spawn:pick',S+' 0')}
+function sel(id){var r=find(id);if(!r||!r.ok)return;S=id;draw()}
+
 function draw(){
- $('l').innerHTML=D.l.map((r,i)=>`<div class="it${r[0]===S?' s':''}${r[3]?'':' na'}" onclick="sel(${r[0]})"><div class="n">${i+1}</div><div class="t"><b>${esc(r[1])}</b><span>${esc(r[2])}</span></div>${r[0]===D.cur?'<span class="cur">ТЕКУЩЕЕ</span>':''}</div>`).join('');
- let k=1;$('mks').innerHTML=D.l.map((r,i)=>{if(!has(r))return'';const p=w2m(r[4],r[5]);return `<div class="mk${r[0]===S?' s':''}" style="left:${p[0]}px;top:${p[1]}px" onclick="sel(${r[0]})">${i+1}</div>`}).join('');
- const mp=$('mp'),W=mp.clientWidth,H=mp.clientHeight,r=D.l.find(r=>r[0]===S);
- let z,cx,cy;if(r&&has(r)){z=1.1;[cx,cy]=w2m(r[4],r[5]);}else{z=Math.max(W,H)/2048;cx=1024;cy=1024;}
- let tx=W/2-cx*z,ty=H/2-cy*z;tx=Math.min(0,Math.max(W-2048*z,tx));ty=Math.min(0,Math.max(H-2048*z,ty));
- $('mi').style.transform=`translate(${tx}px,${ty}px) scale(${z})`;}
-cef.on('spawn:data',j=>{try{D=JSON.parse(j)}catch(e){return}
- S=D.l.some(r=>r[0]===D.cur&&r[3])?D.cur:0;draw();});
-addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();cl();}else if(e.key==='Enter')pk();else if(/^[1-9]$/.test(e.key)){const r=D.l[+e.key-1];if(r)sel(r[0]);}});
+ var a=items();
+ $('l').innerHTML=a.map(function(r,i){
+  return '<div class="it'+(r.id===S?' s':'')+(r.ok?'':' na')+'" data-id="'+r.id+'"><div class="n">'+(i+1)+'</div><div class="t"><b>'+esc(r.name)+'</b><span>'+esc(r.desc)+(r.ok?'':' (\u043d\u0435\u0434\u043e\u0441\u0442\u0443\u043f\u043d\u043e)')+'</span></div>'+(r.id===D.cur?'<span class="cur">\u0422\u0415\u041a\u0423\u0429\u0415\u0415</span>':'')+'</div>';
+ }).join('');
+ $('mks').innerHTML=a.map(function(r,i){
+  if(!r.has||!r.ok)return'';var p=w2m(r.x,r.y);
+  return '<div class="mk'+(r.id===S?' s':'')+'" data-id="'+r.id+'" style="left:'+p[0]+'px;top:'+p[1]+'px">'+(i+1)+'</div>';
+ }).join('');
+ var mp=$('mp'),W=mp.clientWidth||700,H=mp.clientHeight||600,r=find(S),z,c;
+ if(r&&r.has){z=1.1;c=w2m(r.x,r.y)}else{z=Math.max(W,H)/2048;c=[1024,1024]}
+ var tx=W/2-c[0]*z,ty=H/2-c[1]*z;
+ tx=Math.min(0,Math.max(W-2048*z,tx));ty=Math.min(0,Math.max(H-2048*z,ty));
+ $('mi').style.transform='translate('+tx+'px,'+ty+'px) scale('+z+')';
+}
+
+function onData(j){
+ var o=j;
+ if(typeof j==='string'){try{o=JSON.parse(j)}catch(e){return}}
+ if(!o||!o.l)return;
+ D=o;D.cur=+D.cur||0;
+ var a=items();
+ var curOk=a.some(function(r){return r.id===D.cur&&r.ok});
+ S=curOk?D.cur:(a.filter(function(r){return r.ok})[0]||{id:0}).id;
+ draw();
+}
+
+/* \u043a\u043b\u0438\u043a\u0438 \u0447\u0435\u0440\u0435\u0437 \u0434\u0435\u043b\u0435\u0433\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435 (\u0431\u0435\u0437 inline onclick) */
+$('l').addEventListener('click',function(e){var t=e.target.closest('.it');if(t)sel(+t.getAttribute('data-id'))});
+$('l').addEventListener('dblclick',function(e){var t=e.target.closest('.it');if(t){sel(+t.getAttribute('data-id'));pk()}});
+$('mks').addEventListener('click',function(e){var t=e.target.closest('.mk');if(t)sel(+t.getAttribute('data-id'))});
+$('bc').addEventListener('click',cl);
+$('bp').addEventListener('click',pk);
+addEventListener('keydown',function(e){
+ if(e.key==='Escape'){e.preventDefault();cl()}
+ else if(e.key==='Enter')pk();
+ else if(/^[1-9]$/.test(e.key)){var r=items()[+e.key-1];if(r)sel(r.id)}
+});
 addEventListener('resize',draw);
-requestAnimationFrame(()=>document.body.classList.add('on'));
-cef.emit('spawn:ready','1');
+requestAnimationFrame(function(){document.body.classList.add('on')});
+
+if(inCef){
+ cef.on('spawn:data',onData);
+ emit('spawn:ready','1');
+}else{ /* \u043e\u0442\u043a\u0440\u044b\u0442\u043e \u0432 \u043e\u0431\u044b\u0447\u043d\u043e\u043c \u0431\u0440\u0430\u0443\u0437\u0435\u0440\u0435: \u0434\u0435\u043c\u043e-\u0434\u0430\u043d\u043d\u044b\u0435 */
+ onData({cur:0,l:[[0,'','',1,0,0],[1,'','',1,2000,1100],[2,'','',0,0,0],[3,'','',1,-300,600]]});
+}
+})();
 </script></body></html>
